@@ -42,13 +42,14 @@ def to_record(s):
 
 def notif_html(s, resp) -> str:
     p = resp.predictions
-    chips = f'<span class="mini-chip">Intent: {esc(resp.intent.subtype_label)}</span>'
-    chips += "".join(f'<span class="mini-chip">{esc(v["target"].split()[0])}: '
-                     f'{esc(resp.decision_label if k == "decision" else v["label"])}</span>'
-                     for k, v in p.items() if not (k == "decision" and resp.is_statement))
-    if resp.is_statement:
-        chips += f'<span class="mini-chip">Reaction: {esc(resp.intent.subtype_label)}</span>'
+    routed = (f"Reaction: {resp.reaction.label}" if resp.is_statement else f"Decision: {p['decision']['label']}")
+    labels = [f"Type: {resp.message_type.type}", routed, f"Style: {p['style']['label']}",
+              f"Length: {p['length']['label']}", f"Continue: {p['continuation']['label']}"]
+    chips = "".join(f'<span class="mini-chip">{esc(x)}</span>' for x in labels)
     score = resp.replies[0]["msg_sim"]
+    if resp.warning:
+        chips += ('<div class="muted" style="font-size:0.68rem;margin-top:3px">Low confidence — no real '
+                  'statement replies from Sean yet</div>')
     return f"""
     <div class="notif">
       <div class="notif-head"><span><span class="app-icon" style="background:#22C55E">✉</span>MESSAGES</span>
@@ -107,11 +108,10 @@ with right:
     st.markdown(
         "- The **suggested reply is retrieved**, never written: it's a real message Sean sent before, chosen "
         "because its original incoming text is the closest match among replies with the predicted Decision.\n"
-        "- **Statements get a reaction, not Accept/Reject.** Rules detect whether the text is an invite, a "
-        "check-in question or a statement (good news, thanks, an update…) and statements are answered from the "
-        "statement reply bank.
-"
-        "- The chips are the detected intent plus the classifier outputs (Decision, Style, Length, whether he keeps the "
+        "- **Statements get a Reaction, not Accept/Reject.** The Message Type step decides whether the text is an "
+        "invite, request, question or a statement; statements get a Reaction (Hype, Sympathy, …). Sean has no real "
+        "replies to statements in the data yet, so those suggestions are marked low confidence.\n"
+        "- The chips are the Message Type plus the routed classifier outputs (Decision, Style, Length, whether he keeps the "
         "conversation going).\n"
         "- Nothing is sent automatically — the twin only *suggests*.")
     st.page_link("app_pages/7_email_twin.py", label="Open the Email twin prototype", icon=":material/mail:")

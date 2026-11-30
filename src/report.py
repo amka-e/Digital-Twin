@@ -4,6 +4,10 @@ from __future__ import annotations
 from .data import ROOT
 
 LIMITATIONS = [
+    "**Where the data is too thin.** The dataset is almost all invitations and requests (counts in the Message "
+    "Type section): the type classifier can only learn the types with 8+ rows, everything else comes from rules. "
+    "Reaction has no real labeled rows yet, so it is rule-based and statement replies are low-confidence until "
+    "80–150 real statement replies are collected (see README).",
     "**Tiny, imbalanced sample.** 290 messages from one person; minority classes are very small "
     "(e.g. Long replies = 11, Formal = 13, Delay = 27), so the held-out test set has only a handful "
     "of examples of them and per-class scores swing a lot between splits.",
@@ -66,5 +70,31 @@ def write_results_md(metrics: dict) -> None:
                   "Retrieval pool: same Message Type + same Decision/Reaction, widened when fewer than 3 replies "
                   "match. The dataset has no real statement replies yet, so statements always fall back to "
                   "Sean's replies to other kinds of messages (shown with a low-confidence warning)."]
+    if any("context_comparison" in t for t in metrics["targets"].values()):
+        lines += ["", "## Text only vs text + context (macro-F1)", "",
+                  "CV = stratified 5-fold on the train split (context given). 'Hidden' = held-out test rows with every "
+                  "context field set to Unknown. Dropout = each training row duplicated with context fields hidden "
+                  f"at p={m.get('dropout_rate', 0.4)} (training folds only).", "",
+                  "| Target | Model | CV | Test (context given) | Test (context hidden) |", "|---|---|---|---|---|"]
+        names = {"baseline": "Majority baseline", "text_only": "Text only", "full_no_dropout": "Text + context",
+                 "full_dropout": "Text + context + dropout (used)"}
+        for t in metrics["targets"].values():
+            for k, n in names.items():
+                r = t["context_comparison"][k]
+                sd = f" ± {r['cv_macro_f1_std']:.3f}" if "cv_macro_f1_std" in r else ""
+                lines.append(f"| {t['label']} | {n} | {r['cv_macro_f1']:.3f}{sd} | {r['test_macro_f1']:.3f} | "
+                             f"{r['test_macro_f1_no_context']:.3f} |")
+    if "message_type" in metrics:
+        mt = metrics["message_type"]
+        lines += ["", "## Message Type", "",
+                  "Rule labels per type: " + ", ".join(f"{k} {v}" for k, v in mt["counts"].items()) + "."]
+        if "best_model" in mt:
+            lines.append(f"Classifier (learnable types: {', '.join(mt['learnable'])}): {mt['best_model']}, CV macro-F1 "
+                         f"{mt['best_cv_macro_f1']:.3f}, test macro-F1 {mt['test_macro_f1']:.3f} (baseline "
+                         f"{mt['test_baseline_macro_f1']:.3f}). With rule fallback {mt['end_to_end_accuracy']:.0%} of "
+                         f"test messages get their labeled type; rules decided {mt['fallback_rate']:.0%}. Labels come "
+                         "from the rules, so this mostly measures imitation of the rules.")
+    if "reaction" in metrics:
+        lines += ["", f"**Reaction:** {metrics['reaction']['status']}."]
     lines += ["", "## Limitations", ""] + [f"{i}. {s}" for i, s in enumerate(LIMITATIONS, 1)] + [""]
     (ROOT / "RESULTS.md").write_text("\n".join(lines), encoding="utf-8")

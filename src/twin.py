@@ -165,7 +165,7 @@ class TwinEngine:
         self.reply_tokens = [tokens(r) for r in self.df["Actual Res Msg"]]
         counts = Counter(t for toks in self.reply_tokens for t in toks)
         self.rare_tokens = {t for t, c in counts.items() if c == 1}
-        self.n_statement_rows = int(np.isin(self._type, list(REACTION_TYPES)).sum())
+        self.n_statement_rows = int((self._reaction != "").sum())  # real statement rows (with a Reaction label)
 
     # ---------- classification ----------
     def predict(self, record: dict) -> tuple[dict, str]:
@@ -245,8 +245,8 @@ class TwinEngine:
                                             preds["length"]["label"], k=k, exclude_ids=exclude_ids, weights=weights)
         warning = ""
         if is_statement and tier > 0:
-            warning = (f"No real statement replies from Sean yet ({self.n_statement_rows} statement rows in the "
-                       "data), so these are his closest replies to other kinds of messages — low confidence. "
+            warning = (f"Not enough real statement replies from Sean yet ({self.n_statement_rows} labeled statement "
+                       "rows), so these are his closest replies to other kinds of messages — low confidence. "
                        "Add his real statement replies to data/statements_template.csv to fix this.")
         elif tier == 2:
             warning = "Very few matching replies — searched the whole corpus, so the match may be weak."

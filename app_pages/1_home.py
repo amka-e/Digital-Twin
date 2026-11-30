@@ -28,13 +28,13 @@ else:
 st.subheader("How the twin thinks")
 st.markdown("""
 <div class="pipeline">
-  <div class="pipe-step"><b>1 · Incoming message + context</b><span>Who sent it, invite type, hype, importance, cost, time, Sean's status · rules tag it as invite, question or statement</span></div>
+  <div class="pipe-step"><b>1 · Message Type</b><span>Invitation, request, question — or a statement, banter, greeting? Classifier + rule fallback; only the message is required</span></div>
   <div class="pipe-arrow">→</div>
-  <div class="pipe-step"><b>2 · Features</b><span>One-hot categories · scaled numbers · TF-IDF of the message (words + character n-grams)</span></div>
+  <div class="pipe-step"><b>2 · Features</b><span>TF-IDF of the message · optional context (one-hot / scaled, 'Unknown' allowed)</span></div>
   <div class="pipe-arrow">→</div>
-  <div class="pipe-step"><b>3 · Classifiers</b><span>Decision · Style · Length · Continuation (best of LR, SVM, RF, NB, GB per target)</span></div>
+  <div class="pipe-step"><b>3 · Routed classifiers</b><span>Invites → Decision; statements → Reaction · plus Style, Length, Continuation (text-only model if no context)</span></div>
   <div class="pipe-arrow">→</div>
-  <div class="pipe-step"><b>4 · Retrieval</b><span>Invites: rank Sean's real replies by similarity, context, style &amp; length · statements: pick a reaction from the reply bank</span></div>
+  <div class="pipe-step"><b>4 · Retrieval</b><span>Sean's real replies with the same type + decision/reaction, ranked by similarity, style &amp; length</span></div>
   <div class="pipe-arrow">→</div>
   <div class="pipe-step"><b>5 · Twin's reply</b><span>Top match + 2 alternatives, each with a similarity score</span></div>
 </div>

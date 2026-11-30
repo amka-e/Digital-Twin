@@ -72,13 +72,13 @@ else:
 
     from src.ui import AMBER, SLATE, _style
 
-    names = {"random": "Random reply (same predicted Decision)", "v1": "v1: group + message similarity",
-             "tuned": "v2: tuned hybrid ranking"}
-    colors = {"random": "#CBD5E1", "v1": SLATE, "tuned": INDIGO}
+    names = {"random": "Random reply (same pool)", "v1": "v1: group + message similarity",
+             "tuned_no_type": "v2: tuned ranking, Decision-only pool", "tuned": "v3: tuned ranking + Message Type pool"}
+    colors = {"random": "#CBD5E1", "v1": SLATE, "tuned_no_type": "#A5B4FC", "tuned": INDIGO}
     measures = [("reply_similarity", "Reply text similarity"), ("style_match", "Same style"),
                 ("length_match", "Same length"), ("decision_match", "Same decision")]
     fig = go.Figure()
-    for k in ("random", "v1", "tuned"):
+    for k in [k for k in names if k in ret["test"]]:
         vals = [ret["test"][k][m] for m, _ in measures]
         fig.add_bar(name=names[k], x=[lbl for _, lbl in measures], y=vals, marker_color=colors[k],
                     text=[f"{v:.2f}" for v in vals], textposition="outside", cliponaxis=False)
@@ -105,8 +105,82 @@ else:
         ex = pd.DataFrame(ret["examples"])[["incoming", "sean", "v1", "tuned", "v1_sim", "tuned_sim"]]
         ex.columns = ["Incoming", "Sean actually said", "v1 reply", "v2 reply", "v1 sim", "v2 sim"]
         st.dataframe(ex, hide_index=True, width="stretch")
-    ic = ret["intent_check"]
-    st.caption(f"Intent rules: {ic['invitation']}/{ic['n']} dataset messages are detected as invitations/requests — "
-               "the dataset has no plain statements, which is why statements use a separate reply bank. "
-               + ("Disagreements: " + "; ".join(f"“{o['msg']}” → {o['subtype']}" for o in ic["other"])
-                  if ic["other"] else ""))
+    st.caption("v3 is what the app uses. The Message Type filter changes almost nothing on these held-out rows "
+               "because nearly all of them are invitations or requests — it matters for statements, once real "
+               "statement replies exist.")
+
+# ---------------- text only vs text + context ----------------
+st.divider()
+st.subheader("Do we need context? Text only vs text + context")
+cmp_rows = []
+for key, t in metrics["targets"].items():
+    cc = t.get("context_comparison")
+    if not cc:
+        continue
+    for vname, vlabel in [("baseline", "Majority baseline"), ("text_only", "Text only"),
+                          ("full_no_dropout", "Text + context (no dropout)"),
+                          ("full_dropout", "Text + context + dropout (used)")]:
+        r = cc[vname]
+        cmp_rows.append({"Target": t["label"], "Model": vlabel, "CV macro-F1": r["cv_macro_f1"],
+                         "CV sd": r.get("cv_macro_f1_std"), "Test macro-F1 (context given)": r["test_macro_f1"],
+                         "Test macro-F1 (context hidden)": r["test_macro_f1_no_context"]})
+if not cmp_rows:
+    st.info("Retrain the models to compute this comparison.")
+else:
+    import plotly.graph_objects as go
+
+    from src.ui import _style
+
+    cmp = pd.DataFrame(cmp_rows)
+    colors = {"Majority baseline": "#CBD5E1", "Text only": "#0D9488", "Text + context (no dropout)": "#A5B4FC",
+              "Text + context + dropout (used)": INDIGO}
+    a, b = st.columns(2)
+    for col, measure, title in [(a, "CV macro-F1", "Stratified 5-fold CV (context given)"),
+                                (b, "Test macro-F1 (context hidden)", "Held-out test, all context hidden")]:
+        fig = go.Figure()
+        for model, color in colors.items():
+            sub = cmp[cmp["Model"] == model]
+            fig.add_bar(name=model, x=sub["Target"], y=sub[measure], marker_color=color,
+                        text=[f"{v:.2f}" for v in sub[measure]], textposition="outside", cliponaxis=False)
+        fig = _style(fig, 360)
+        fig.update_layout(barmode="group", title=title, showlegend=True, legend=dict(orientation="h", y=-0.2, x=0))
+        fig.update_yaxes(range=[0, 1.05])
+        col.plotly_chart(fig, width="stretch", key=f"ctx_{measure}")
+    st.markdown(
+        "- **When context is hidden**, a model trained only on full rows falls apart (often *below* the "
+        "baseline) because it has never seen 'Unknown'. Context dropout fixes most of that, and the **text-only "
+        "model** is the safest choice — so the twin switches to it when every context field is Unknown.\n"
+        "- **When context is given**, compare the two 'Text + context' bars: that is the cost (or gain) of training "
+        "with dropout. Small differences are within the CV spread (sd column below).")
+    with st.expander("All numbers"):
+        st.dataframe(cmp, hide_index=True, width="stretch")
+
+# ---------------- message type + reaction ----------------
+st.divider()
+st.subheader("Message Type and Reaction")
+mt = metrics.get("message_type")
+if mt:
+    a, b = st.columns([1, 1.3])
+    with a:
+        counts = pd.DataFrame({"Message Type": list(mt["counts"]), "rows": list(mt["counts"].values())})
+        st.markdown("**Labeled rows per type** (rules + hand corrections)")
+        st.dataframe(counts, hide_index=True, width="stretch")
+    with b:
+        if "families" in mt:
+            st.markdown(f"**Classifier** — learns only types with ≥{mt['min_examples']} rows: "
+                        f"{', '.join(mt['learnable'])}")
+            st.dataframe(pd.DataFrame(mt["families"]), hide_index=True, width="stretch")
+            st.markdown(
+                f"Chosen: **{mt['best_model']}** · test macro-F1 **{mt['test_macro_f1']:.2f}** "
+                f"(baseline {mt['test_baseline_macro_f1']:.2f}). With the rule fallback, "
+                f"**{mt['end_to_end_accuracy']:.0%}** of the {mt['n_test']} test messages get their labeled type; "
+                f"the rules decided **{mt['fallback_rate']:.0%}** of them.")
+        else:
+            st.markdown(f"**Classifier:** {mt['status']}")
+    st.caption("Honest caveat: the labels come from the rule labeler (until someone hand-corrects "
+               "data/message_types_for_review.csv), so these scores mostly measure how well the classifier "
+               "imitates the rules. Types with almost no rows can only come from the rules.")
+rx = metrics.get("reaction")
+if rx:
+    st.markdown(f"**Reaction:** {rx['status']}. Real statement rows per reaction: "
+                + ", ".join(f"{k} {v}" for k, v in rx["counts"].items()))

@@ -13,7 +13,8 @@ is_default = path.resolve() == DEFAULT_DATA_PATH.resolve()
 st.caption(f"Active file: `{path.relative_to(ROOT) if path.is_relative_to(ROOT) else path.name}` · "
            f"{len(df)} rows · {'default dataset' if is_default else 'uploaded dataset'}")
 
-tab_table, tab_balance, tab_log, tab_upload = st.tabs(["Browse", "Class balance", "Cleaning log", "Replace dataset"])
+tab_table, tab_balance, tab_types, tab_log, tab_upload = st.tabs(
+    ["Browse", "Class balance", "Message types", "Cleaning log", "Replace dataset"])
 
 with tab_table:
     f1, f2, f3, f4 = st.columns(4)
@@ -60,6 +61,31 @@ with tab_log:
     st.dataframe(df.groupby(["Communication Style", STYLE_MODEL_COL]).size().rename("rows").reset_index(),
                  hide_index=True)
     st.caption("Gender is kept in the table but deliberately **not** used as a model feature.")
+
+with tab_types:
+    from src.message_type import MESSAGE_TYPES, REVIEW_PATH, label_dataset
+
+    lab = label_dataset(df[df["Id"] < 10000])
+    counts = df["Message Type"].value_counts().reindex(MESSAGE_TYPES, fill_value=0)
+    a, b = st.columns([1, 1.4])
+    a.plotly_chart(class_balance_fig(df["Message Type"], "Message Type (rules + hand corrections)"),
+                   width="stretch")
+    with b:
+        st.markdown(
+            "Every message is labeled by transparent rules (question marks, wh-words, invite phrases like "
+            "*wanna / come / let's / can you*, emotion words, emojis). The dataset is almost entirely invitations "
+            "and requests — **statements, banter and greetings barely appear**, which is why the twin treats them "
+            "with rules and low-confidence replies until real examples are added.")
+        st.dataframe(counts.rename("rows").reset_index().rename(columns={"index": "Message Type"}),
+                     hide_index=True, width="stretch")
+        st.download_button("Download labels for hand-correction (CSV)",
+                           lab[["Id", "Invitation Type", "Incoming Msg", "Rule Type", "Rule Cues",
+                                "Corrected Type"]].to_csv(index=False).encode("utf-8"),
+                           file_name=REVIEW_PATH.name, mime="text/csv", icon=":material/download:")
+        st.caption(f"Fill in 'Corrected Type' with one of: {', '.join(MESSAGE_TYPES)}. Save it as "
+                   f"data/{REVIEW_PATH.name} and retrain; corrections override the rules.")
+    st.dataframe(lab[["Id", "Incoming Msg", "Rule Type", "Rule Cues", "Corrected Type"]], hide_index=True,
+                 width="stretch", height=320)
 
 with tab_upload:
     st.markdown("Upload an updated `.xlsx` / `.csv` with the same 17 columns. It is validated and cleaned "

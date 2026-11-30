@@ -24,6 +24,10 @@ with st.expander("Search space (hyperparameter grid)"):
     st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
     st.caption("Imbalance handling: class_weight='balanced' for LR, SVM and RF; balanced sample weights for "
                "Gradient Boosting; Complement NB is designed for skewed classes.")
+    st.caption("Each target gets two models from this grid: text + context (trained with context dropout — "
+               "every row duplicated with each context field hidden 40% of the time, training folds only) and "
+               "text only. Plus a Message Type classifier and, once real statement data exists, a Reaction "
+               "classifier. Takes about 1–2 minutes.")
 
 df, _ = get_data()
 path = active_data_path()

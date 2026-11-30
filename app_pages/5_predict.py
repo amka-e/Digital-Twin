@@ -1,108 +1,121 @@
 import numpy as np
 import streamlit as st
 
-from src.data import ORDINAL_LEVELS, TARGETS
-from src.twin import SOURCE_LABELS
+from src.data import ORDINAL_LEVELS, TARGETS, UNKNOWN
+from src.message_type import CONFIDENCE_THRESHOLD
 from src.ui import chip, esc, get_metrics, header, prob_fig, require_models, tone_for
 
 header("Page 5", "Predict & compare",
-       "Describe a message Sean receives — an invite, a question or just a statement. Rules detect the intent, "
-       "classifiers predict how he'd respond, and retrieval finds the reply.")
+       "Type any message Sean might get — an invite, a question or just a statement. Only the message is "
+       "required; add context if you know it.")
 
 engine = require_models()
 metrics = get_metrics()
 df = engine.df
 
-EXAMPLES = {
-    "— pick an example —": None,
-    "Best friend, gaming night before an exam": dict(Relationship="Best Friend", **{"Invitation Type": "Gaming"},
-        hype="High", imp="Low", size=5, cost=0.0, time="Weekday", status="Busy", ctx="Pre-Exam",
-        msg="yo valorant tonight? we need a 5th"),
-    "New friend, lunch after class": dict(Relationship="New Friend", **{"Invitation Type": "Dining"},
-        hype="Medium", imp="Low", size=4, cost=15.0, time="Weekday", status="Idle", ctx="Mid-day",
-        msg="Wanna grab food after class?"),
-    "Professor, meeting request": dict(Relationship="Professor", **{"Invitation Type": "Meeting"},
-        hype="Medium", imp="Critically High", size=2, cost=0.0, time="Weekday", status="Idle", ctx="Class",
-        msg="Could you come by my office tomorrow to discuss your project?"),
-    "Girlfriend, weekend plans": dict(Relationship="Girlfriend", **{"Invitation Type": "Hangout"},
-        hype="High", imp="High", size=2, cost=40.0, time="Weekend", status="Idle", ctx="Night",
-        msg="Can we go out this weekend? I miss you"),
-    "Friend asking a favor while busy": dict(Relationship="Friend", **{"Invitation Type": "Favor"},
-        hype="Medium", imp="Medium", size=2, cost=0.0, time="Weekday", status="Busy", ctx="Project",
-        msg="Can you help me move some boxes later today?"),
-    "Statement: friend shares good news": dict(Relationship="Friend", **{"Invitation Type": "Chatting"},
-        hype="High", imp="Medium", size=2, cost=0.0, time="Weekday", status="Idle", ctx="Mid-day",
-        msg="I got the internship!!"),
-    "Statement: best friend venting": dict(Relationship="Best Friend", **{"Invitation Type": "Chatting"},
-        hype="Low", imp="Medium", size=2, cost=0.0, time="Weekday", status="Busy", ctx="Night",
-        msg="ugh I failed my stats midterm"),
-    "Statement: friend says thanks": dict(Relationship="Friend", **{"Invitation Type": "Favor"},
-        hype="Medium", imp="Low", size=2, cost=0.0, time="Weekday", status="Idle", ctx="Mid-day",
-        msg="thanks for helping me move yesterday"),
-    "Statement: professor update": dict(Relationship="Professor", **{"Invitation Type": "Meeting"},
-        hype="Medium", imp="High", size=2, cost=0.0, time="Weekday", status="Idle", ctx="Class",
-        msg="The meeting has been moved to 3pm tomorrow"),
-    "Check-in: girlfriend asks about your day": dict(Relationship="Girlfriend", **{"Invitation Type": "Chatting"},
-        hype="Medium", imp="Medium", size=2, cost=0.0, time="Weekday", status="Idle", ctx="Night",
-        msg="how was your day?"),
-}
+UNK = "Unknown / not needed"
+CAT_FIELDS = {"f_rel": "Relationship", "f_inv": "Invitation Type", "f_time": "Time", "f_status": "Status",
+              "f_ctx": "Context"}
+EXAMPLES = [
+    ("Invite", "yo valorant tonight? we need a 5th"),
+    ("Invite", "wanna grab food after class?"),
+    ("Question", "what time is the exam tmr?"),
+    ("Statement", "I failed my midterm"),
+    ("Statement", "bro guess what happened"),
+    ("Statement", "that movie was mid"),
+]
 
-def apply_example():
-    ex = EXAMPLES[st.session_state["example"]]
-    if ex is None:
-        return
-    st.session_state.update({
-        "f_rel": ex["Relationship"], "f_inv": ex["Invitation Type"], "f_hype": ex["hype"], "f_imp": ex["imp"],
-        "f_size": ex["size"], "f_cost": ex["cost"], "f_time": ex["time"], "f_status": ex["status"],
-        "f_ctx": ex["ctx"], "f_msg": ex["msg"],
-    })
+
+def reset_context():
+    for k in list(CAT_FIELDS) + ["f_hype", "f_imp"]:
+        st.session_state[k] = UNK
+    st.session_state.pop("f_size", None)  # numbers reset to their blank (Unknown) default
+    st.session_state.pop("f_cost", None)
+
+
+def use_example(msg: str):
+    reset_context()
+    st.session_state["f_msg"] = msg
+    st.session_state["run_example"] = True
+
+
+if "f_msg" not in st.session_state:
+    st.session_state["f_msg"] = ""
+    reset_context()
+
+st.markdown("**Quick try** <span class='muted'>(fills only the message — context stays Unknown)</span>",
+            unsafe_allow_html=True)
+cols = st.columns(len(EXAMPLES))
+for col, (kind, msg) in zip(cols, EXAMPLES):
+    col.button(f"{kind}: {msg}", key=f"ex_{msg}", on_click=use_example, args=(msg,), width="stretch")
 
 
 def options(col):
-    return df[col].value_counts().index.tolist()
+    return [UNK] + df.loc[df[col] != UNKNOWN, col].value_counts().index.tolist()
 
-
-DEFAULTS = {"f_rel": "Best Friend", "f_inv": "Gaming", "f_hype": "High", "f_imp": "Low", "f_size": 5,
-            "f_cost": 0.0, "f_time": "Weekday", "f_status": "Busy", "f_ctx": "Pre-Exam",
-            "f_msg": "yo valorant tonight? we need a 5th"}
-for k, v in DEFAULTS.items():
-    st.session_state.setdefault(k, v)
-st.selectbox("Quick-fill", list(EXAMPLES), key="example", on_change=apply_example)
 
 with st.form("predict"):
-    c1, c2, c3, c4 = st.columns(4)
-    rel = c1.selectbox("Relationship", options("Relationship"), key="f_rel")
-    inv = c2.selectbox("Invitation Type", options("Invitation Type"), key="f_inv")
-    hype = c3.selectbox("Event Hype", ORDINAL_LEVELS, key="f_hype")
-    imp = c4.selectbox("Importance", ORDINAL_LEVELS, key="f_imp")
-    c1, c2, c3, c4, c5 = st.columns(5)
-    size = c1.number_input("Event Size (people)", 1, 5000, key="f_size")
-    cost = c2.number_input("Estimated Cost ($, 0 = none)", 0.0, 5000.0, step=5.0, key="f_cost")
-    time_ = c3.selectbox("Time", options("Time"), key="f_time")
-    status = c4.selectbox("Sean's Status", options("Status"), key="f_status")
-    ctx = c5.selectbox("Context", options("Context"), key="f_ctx")
-    msg = st.text_area("Incoming message", key="f_msg", height=80)
+    msg = st.text_area("Incoming message (required)", key="f_msg", height=80,
+                       placeholder="e.g. 'bro guess what happened' or 'wanna play badminton tmr?'")
+    with st.expander("Context — optional. Leave anything you don't know as “Unknown / not needed”.", expanded=False):
+        c1, c2, c3, c4 = st.columns(4)
+        c1.selectbox("Relationship", options("Relationship"), key="f_rel")
+        c2.selectbox("Invitation Type", options("Invitation Type"), key="f_inv")
+        c3.selectbox("Event Hype", [UNK] + ORDINAL_LEVELS, key="f_hype")
+        c4.selectbox("Importance", [UNK] + ORDINAL_LEVELS, key="f_imp")
+        c1, c2, c3, c4, c5 = st.columns(5)
+        c1.number_input("Event Size (people)", 1, 5000, value=None, key="f_size", placeholder="Unknown")
+        c2.number_input("Estimated Cost ($, 0 = free)", 0.0, 5000.0, value=None, step=5.0, key="f_cost",
+                        placeholder="Unknown")
+        c3.selectbox("Time", options("Time"), key="f_time")
+        c4.selectbox("Sean's Status", options("Status"), key="f_status")
+        c5.selectbox("Context", options("Context"), key="f_ctx")
     submitted = st.form_submit_button("Ask the twin", type="primary", icon=":material/send:")
 
 
-def render_intent(resp):
-    it = resp.intent
-    tone = "teal" if it.intent == "invitation" else "amber"
-    cues = ", ".join(f"“{c}”" for c in it.cues[:4]) or "none"
-    st.markdown(f"**Message intent** &nbsp;{chip(it.label, tone)} {chip(it.subtype_label, 'slate')}"
-                f"<br><span class='muted'>Rule: {esc(it.rule)} · cues: {esc(cues)}</span>", unsafe_allow_html=True)
+def current_record() -> dict:
+    ss = st.session_state
+    val = lambda k: None if ss.get(k) in (None, UNK) else ss[k]  # noqa: E731
+    return {"Relationship": val("f_rel"), "Invitation Type": val("f_inv"), "Event Hype": val("f_hype"),
+            "Importance": val("f_imp"), "Event Size": val("f_size"), "Estimated Cost": val("f_cost"),
+            "Time": val("f_time"), "Status": val("f_status"), "Context": val("f_ctx"), "Incoming Msg": ss["f_msg"]}
+
+
+# ---------------- rendering ----------------
+def render_message_type(resp):
+    mt = resp.message_type
+    if mt.source == "classifier":
+        conf = f"{mt.confidence:.0%} classifier confidence"
+    else:
+        conf = "rule-based"
+    mode_tone = "teal" if resp.context_mode == "text + context" else "slate"
+    st.markdown(
+        f"**1 · Message Type** &nbsp;{chip(mt.type, 'amber' if resp.is_statement else 'teal')} "
+        f"<span class='muted'>{conf} → routed to <b>{mt.routed_to}</b></span> &nbsp; "
+        f"{chip('Predicted from: ' + resp.context_mode, mode_tone)}<br>"
+        f"<span class='muted'>{esc(mt.why)} Rule: {esc(mt.rule)}"
+        + (f" · cues: {esc(', '.join(mt.cues[:4]))}" if mt.cues else "") + "</span>",
+        unsafe_allow_html=True)
+    if mt.probs:
+        probs = " · ".join(f"{k} {v:.0%}" for k, v in sorted(mt.probs.items(), key=lambda kv: -kv[1]))
+        st.caption(f"Classifier probabilities ({len(mt.probs)} learnable types; threshold "
+                   f"{CONFIDENCE_THRESHOLD:.0%}): {probs}")
 
 
 def render_predictions(resp, actual: dict | None = None, prefix: str = "live"):
-    preds = resp.predictions
-    render_intent(resp)
+    st.markdown("**2 · Routed predictions**")
     cols = st.columns(4)
-    for col, (key, p) in zip(cols, preds.items()):
+    for col, (key, p) in zip(cols, resp.predictions.items()):
         with col:
             if key == "decision" and resp.is_statement:
-                st.markdown(f"**{p['target']}**<br>{chip(resp.decision_label, 'amber')}", unsafe_allow_html=True)
-                st.caption("Accept / Reject / Delay only applies to invitations. For a statement the twin "
-                           "reacts instead, using the statement reply bank.")
+                r = resp.reaction
+                st.markdown(f"**Decision**<br>{chip(resp.decision_label, 'slate')}<br><br>"
+                            f"**Reaction**<br>{chip(r.label, 'amber')}", unsafe_allow_html=True)
+                if r.source == "rules":
+                    st.caption(f"Rule-based — there aren't enough real statement replies to train a Reaction "
+                               f"model yet. Rule: {r.rule}" + (f" (cues: {', '.join(r.cues[:3])})" if r.cues else ""))
+                else:
+                    st.caption(f"Reaction classifier, {r.confidence:.0%} confident.")
                 continue
             label = p["label"]
             line = f"**{p['target']}**<br>{chip(label, tone_for(label))}"
@@ -111,76 +124,73 @@ def render_predictions(resp, actual: dict | None = None, prefix: str = "live"):
                 line += f"<br><span class='muted'>Sean: <b>{esc(actual[key])}</b> {'✅' if ok else '❌'}</span>"
             st.markdown(line, unsafe_allow_html=True)
             st.plotly_chart(prob_fig(p["probs"]), width="stretch", key=f"p_{prefix}_{key}")
-    kinds = {p["kind"] for p in preds.values()}
-    if any(k != "probability" for k in kinds):
-        st.caption("Bars for Linear SVM are relative confidence (softmax of decision scores), not calibrated probabilities.")
-
-
-def reply_meta(r) -> str:
-    if r["kind"] == "statement":
-        src = SOURCE_LABELS.get(r["source"], r["source"])
-        return (f"bank match {r['msg_sim']:.2f} to “{esc(r['matched_incoming'])}” · {esc(r['relationship'])} · "
-                f"<b>{esc(src)}</b>")
-    spec = "reusable" if r["specificity"] == 0 else f"specific details {r['specificity']:.0%}"
-    return (f"score {r['score']:.2f} · message similarity {r['msg_sim']:.2f} · context match "
-            f"{r['context_match']:.0%} · {spec} · originally to “{esc(r['matched_incoming'])}” "
-            f"({esc(r['relationship'])})")
+    if any(p["kind"] != "probability" for p in resp.predictions.values()):
+        st.caption("Bars for Linear SVM are relative confidence (softmax of decision scores), not calibrated "
+                   "probabilities.")
 
 
 def render_replies(message, resp, actual_reply: str | None = None):
+    st.markdown("**3 · Twin's reply** <span class='muted'>(retrieved from Sean's real replies — never "
+                "generated)</span>", unsafe_allow_html=True)
+    if resp.warning:
+        st.warning(resp.warning, icon=":material/info:")
     left, right = st.columns(2)
     with left:
-        st.markdown("**Incoming**")
         st.markdown(f'<div class="bubble-in">{esc(message)}</div>', unsafe_allow_html=True)
-        st.markdown("<br>**Twin's reply** <span class='muted'>(retrieved, not generated)</span>", unsafe_allow_html=True)
         top = resp.replies[0]
-        st.markdown(f'<div class="bubble-out">{esc(top["reply"])}</div>', unsafe_allow_html=True)
-        st.markdown(f"<span class='muted'>{reply_meta(top)}</span>", unsafe_allow_html=True)
+        st.markdown(f'<div class="bubble-out" style="margin-top:0.6rem">{esc(top["reply"])}</div>',
+                    unsafe_allow_html=True)
+        st.markdown(f"<span class='muted'>score {top['score']:.2f} · " + " · ".join(map(esc, top["why"])) +
+                    f"<br>Originally Sean's reply to “{esc(top['matched_incoming'])}” "
+                    f"({esc(top['relationship'])}, {esc(top['message_type'])})</span>", unsafe_allow_html=True)
         if actual_reply is not None:
             st.markdown("<br>**What Sean actually said**", unsafe_allow_html=True)
             st.markdown(f'<div class="bubble-real">{esc(actual_reply)}</div>', unsafe_allow_html=True)
     with right:
         st.markdown("**Alternatives**")
         for r in resp.replies[1:]:
-            st.markdown(f'<div class="alt-reply">“{esc(r["reply"])}”<br><span class="muted">{reply_meta(r)}'
-                        f'</span></div>', unsafe_allow_html=True)
+            st.markdown(f'<div class="alt-reply">“{esc(r["reply"])}”<br><span class="muted">score {r["score"]:.2f} · '
+                        + " · ".join(map(esc, r["why"])) + f'<br>to “{esc(r["matched_incoming"])}”</span></div>',
+                        unsafe_allow_html=True)
         for n in resp.notes:
             st.caption(n)
 
 
-if submitted or "last_record" in st.session_state:
-    record = {"Relationship": rel, "Invitation Type": inv, "Event Hype": hype, "Importance": imp,
-              "Event Size": float(size), "Estimated Cost": float(cost) if cost > 0 else np.nan,
-              "Time": time_, "Status": status, "Context": ctx, "Incoming Msg": msg}
-    if submitted:
-        st.session_state["last_record"] = record
+run = submitted or st.session_state.pop("run_example", False)
+if run:
+    st.session_state["last_record"] = current_record()
+if "last_record" in st.session_state:
     record = st.session_state["last_record"]
-    if not record["Incoming Msg"].strip():
+    if not str(record["Incoming Msg"]).strip():
         st.warning("Type an incoming message first.")
     else:
         resp = engine.respond(record)
         st.divider()
+        render_message_type(resp)
+        st.write("")
         render_predictions(resp)
+        st.write("")
         render_replies(record["Incoming Msg"], resp)
 
 # ---------------- held-out test ----------------
 st.divider()
 st.subheader("Test on a held-out row")
 st.caption("Picks a random row from the test split — the classifiers never saw it, and its own reply is removed "
-           "from the retrieval pool — then compares the twin with what Sean really did.")
+           "from the retrieval pool — then compares the twin with what Sean really did (full context given).")
 test_ids = metrics["meta"]["test_ids"]
 if st.button("Draw a held-out message", icon=":material/casino:"):
     rng = np.random.default_rng(42 + st.session_state.get("draws", 0))
     st.session_state["draws"] = st.session_state.get("draws", 0) + 1
     st.session_state["heldout_id"] = int(rng.choice(test_ids))
 
-if "heldout_id" in st.session_state:
+if "heldout_id" in st.session_state and (df["Id"] == st.session_state["heldout_id"]).any():
     row = df[df["Id"] == st.session_state["heldout_id"]].iloc[0]
     record = engine.record_from_row(row)
     resp = engine.respond(record, exclude_ids=(int(row["Id"]),))
     ctx_chips = " ".join(chip(f"{k}: {row[k]}", "slate") for k in
                          ["Relationship", "Invitation Type", "Event Hype", "Importance", "Time", "Status", "Context"])
     st.markdown(f"Row **#{row['Id']}** &nbsp; {ctx_chips}", unsafe_allow_html=True)
+    render_message_type(resp)
     actual = {k: str(row[spec["column"]]) for k, spec in TARGETS.items()}
     render_predictions(resp, actual=actual, prefix="heldout")
     render_replies(row["Incoming Msg"], resp, actual_reply=row["Actual Res Msg"])

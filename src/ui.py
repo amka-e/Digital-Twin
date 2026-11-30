@@ -107,9 +107,16 @@ def _cached_clean(path: str, mtime: float):
     return res.df, res.log
 
 
+def _data_mtime(p: Path) -> float:
+    """Main file + the hand-correction and statements files, so edits to either refresh the cache."""
+    from .data import STATEMENTS_PATH
+    from .message_type import REVIEW_PATH
+    return max(f.stat().st_mtime for f in (p, STATEMENTS_PATH, REVIEW_PATH) if f.exists())
+
+
 def get_data(path: Path | None = None):
     p = Path(path) if path else active_data_path()
-    return _cached_clean(str(p), p.stat().st_mtime)
+    return _cached_clean(str(p), _data_mtime(p))
 
 
 @st.cache_data(show_spinner=False)
@@ -141,7 +148,7 @@ def get_engine() -> TwinEngine | None:
     path = trained_data_path(metrics)
     mt = max(f.stat().st_mtime for f in MODELS_DIR.rglob("*.joblib"))
     extra = RETRIEVAL_PATH.stat().st_mtime if RETRIEVAL_PATH.exists() else 0.0
-    return _cached_engine(mt, str(path), path.stat().st_mtime, extra)
+    return _cached_engine(mt, str(path), _data_mtime(path), extra)
 
 
 def require_models() -> TwinEngine:
