@@ -51,12 +51,15 @@ CONTEXT_INPUTS = ["Relationship", "Invitation Type", "Event Hype", "Importance",
                   "Time", "Status", "Context"]
 
 
+UNKNOWN_TOKENS = {"", UNKNOWN, "Unknown / not needed", "nan", "None"}
+
+
 def is_unknown(value) -> bool:
     if value is None:
         return True
     if isinstance(value, float) and np.isnan(value):
         return True
-    return str(value).strip() in ("", UNKNOWN, "Unknown / not needed", "nan", "None")
+    return str(value).strip() in UNKNOWN_TOKENS
 
 
 TARGETS = {
@@ -120,17 +123,31 @@ def relationship_group(rel: str) -> str:
     return RELATIONSHIP_GROUPS.get(rel, "Other")
 
 
+def _is_unknown_token(v) -> bool:
+    return isinstance(v, str) and v.strip() in UNKNOWN_TOKENS
+
+
 def add_derived(df: pd.DataFrame) -> pd.DataFrame:
-    """Numeric model features. Works on the cleaned dataset and on single form inputs."""
+    """Numeric model features. Works on the cleaned dataset and on single form inputs.
+
+    A blank cost in the dataset means "no cost" (has_cost = 0). The string "Unknown" (from the
+    form or from context-dropout augmentation) means "not given": those features become NaN and
+    are filled by the model's imputer, which also adds a was-missing indicator.
+    """
     out = df.copy()
-    cost = pd.to_numeric(out["Estimated Cost"], errors="coerce")
-    out["has_cost"] = cost.notna().astype(int)
+    raw_cost = out["Estimated Cost"]
+    unk_cost = raw_cost.map(_is_unknown_token).astype(bool)
+    cost = pd.to_numeric(raw_cost.where(~unk_cost), errors="coerce")
+    out["has_cost"] = cost.notna().astype(float)
     out["Estimated Cost"] = cost.fillna(0.0)
     out["log_cost"] = np.log1p(out["Estimated Cost"].clip(lower=0))
-    out["log_event_size"] = np.log1p(pd.to_numeric(out["Event Size"], errors="coerce").fillna(2).clip(lower=1))
-    order = {lvl: i for i, lvl in enumerate(ORDINAL_LEVELS)}
-    out["hype_ord"] = out["Event Hype"].map(order).fillna(1).astype(int)
-    out["importance_ord"] = out["Importance"].map(order).fillna(1).astype(int)
+    out.loc[unk_cost, ["has_cost", "log_cost"]] = np.nan
+    size = pd.to_numeric(out["Event Size"].where(~out["Event Size"].map(_is_unknown_token).astype(bool)),
+                         errors="coerce")
+    out["log_event_size"] = np.log1p(size.clip(lower=1))
+    order = {lvl: float(i) for i, lvl in enumerate(ORDINAL_LEVELS)}
+    out["hype_ord"] = out["Event Hype"].map(order)
+    out["importance_ord"] = out["Importance"].map(order)
     return out
 
 
@@ -197,6 +214,8 @@ def clean(raw: pd.DataFrame) -> CleanResult:
     note("Rare feature values", "Categorical features",
          "Values seen < 3 times are pooled into an 'infrequent' bucket by the one-hot encoder", 0)
 
+    for col in CAT_FEATURES + ["Event Hype", "Importance"]:
+        df[col] = df[col].where(df[col].notna() & (df[col].astype(str).str.strip() != ""), UNKNOWN)
     df["Relationship Group"] = df["Relationship"].map(relationship_group)
     df["Id"] = pd.to_numeric(df["Id"], errors="coerce").astype(int)
     df = df.reset_index(drop=True)
@@ -246,7 +265,13 @@ def load_clean(source=None, statements_path: Path | None = STATEMENTS_PATH) -> C
 
 
 def make_input_frame(record: dict) -> pd.DataFrame:
-    """Turn one form submission into a model-ready single-row frame."""
-    row = pd.DataFrame([record])
+    """Turn one form submission into a model-ready single-row frame. Any context field may be Unknown."""
+    rec = dict(record)
+    for c in CONTEXT_INPUTS:
+        if is_unknown(rec.get(c)):
+            rec[c] = UNKNOWN
+    if rec["Estimated Cost"] != UNKNOWN and float(rec["Estimated Cost"]) == 0:
+        rec["Estimated Cost"] = np.nan  # $0 on the form = no cost, like a blank cost in the dataset
+    row = pd.DataFrame([rec])
     row["Incoming Msg"] = row["Incoming Msg"].map(strip_quotes)
     return add_derived(row)[FEATURE_COLUMNS]

@@ -23,6 +23,7 @@ import pandas as pd
 import sklearn
 from sklearn.base import clone
 from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
 from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import GradientBoostingClassifier, RandomForestClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -36,7 +37,7 @@ from sklearn.preprocessing import MinMaxScaler, OneHotEncoder
 from sklearn.svm import LinearSVC
 from sklearn.utils.class_weight import compute_sample_weight
 
-from .data import (CAT_FEATURES, DEFAULT_DATA_PATH, FEATURE_COLUMNS, NUM_FEATURES, ROOT,
+from .data import (CAT_FEATURES, DECISION_CLASSES, DEFAULT_DATA_PATH, FEATURE_COLUMNS, NUM_FEATURES, ROOT, UNKNOWN,
                    STYLE_MODEL_COL, TARGETS, TEXT_FEATURE)
 
 SEED = 42
@@ -64,8 +65,9 @@ def build_preprocessor() -> ColumnTransformer:
     return ColumnTransformer(
         [
             ("cat", OneHotEncoder(handle_unknown="infrequent_if_exist", min_frequency=3), CAT_FEATURES),
-            # MinMax keeps every feature >= 0, which Complement NB requires.
-            ("num", MinMaxScaler(clip=True), NUM_FEATURES),
+            # Unknown numbers -> median + a was-missing indicator; MinMax keeps every feature >= 0 (Complement NB).
+            ("num", Pipeline([("impute", SimpleImputer(strategy="median", add_indicator=True)),
+                              ("scale", MinMaxScaler(clip=True))]), NUM_FEATURES),
             ("text", text, TEXT_FEATURE),
         ],
         sparse_threshold=1.0,
@@ -190,26 +192,131 @@ def _per_class(y_true, y_pred, labels) -> list[dict]:
              "f1": round(rep[c]["f1-score"], 3), "support": int(rep[c]["support"])} for c in labels]
 
 
+DROPOUT_RATE = 0.4
+# context field -> model columns it controls (masking a field sets all of them to Unknown / NaN)
+CONTEXT_FIELD_COLUMNS = {
+    "Relationship": ["Relationship"], "Invitation Type": ["Invitation Type"], "Time": ["Time"],
+    "Status": ["Status"], "Context": ["Context"], "Event Size": ["log_event_size"],
+    "Estimated Cost": ["log_cost", "has_cost"], "Event Hype": ["hype_ord"], "Importance": ["importance_ord"],
+}
+
+
+def mask_context(X: pd.DataFrame, mask: dict[str, np.ndarray] | None = None) -> pd.DataFrame:
+    """Set context fields to Unknown (categorical) / NaN (numeric). mask=None masks everything."""
+    out = X.copy()
+    for field_name, cols in CONTEXT_FIELD_COLUMNS.items():
+        rows = np.ones(len(out), bool) if mask is None else mask[field_name]
+        for c in cols:
+            out.loc[out.index[rows], c] = UNKNOWN if c in CAT_FEATURES else np.nan
+    return out
+
+
+def augment_context_dropout(X: pd.DataFrame, y: pd.Series, rate: float = DROPOUT_RATE,
+                            seed: int = SEED) -> tuple[pd.DataFrame, pd.Series]:
+    """Originals + one copy of every row where each context field is masked with probability `rate`."""
+    rng = np.random.default_rng(seed)
+    mask = {f: rng.random(len(X)) < rate for f in CONTEXT_FIELD_COLUMNS}
+    X_aug = pd.concat([X, mask_context(X, mask)], ignore_index=True)
+    y_aug = pd.concat([y, y], ignore_index=True)
+    return X_aug, y_aug
+
+
+def target_rows(df: pd.DataFrame, key: str) -> np.ndarray:
+    """Rows usable for a target (Decision excludes statement rows, whose Decision is N/A)."""
+    y = df[TARGETS[key]["column"]]
+    ok = y.notna() & (y.astype(str).str.strip() != "")
+    if key == "decision":
+        ok &= y.isin(DECISION_CLASSES)
+    return ok.to_numpy()
+
+
+VARIANTS = {
+    "full": {"prep": "full", "dropout": True, "label": "Text + context (with context dropout)"},
+    "text_only": {"prep": "text", "dropout": False, "label": "Text only"},
+}
+
+
+def _prep(kind: str) -> ColumnTransformer:
+    return build_preprocessor() if kind == "full" else text_only_preprocessor()
+
+
+def _make(kind: str, clf) -> Pipeline:
+    return Pipeline([("prep", _prep(kind)), ("clf", clf)])
+
+
+def _cv_grid(kind: str, dropout: bool, X_train, y_train, grid, on_fold) -> list[dict]:
+    """Stratified CV over the grid; augmentation is applied to the training folds only."""
+    skf = StratifiedKFold(n_splits=N_FOLDS, shuffle=True, random_state=SEED)
+    scores = {(fam, i): {"acc": [], "f1": []} for fam, cfgs in grid.items() for i in range(len(cfgs))}
+    for fold, (tr, va) in enumerate(skf.split(X_train, y_train)):
+        Xtr, ytr = X_train.iloc[tr], y_train.iloc[tr]
+        if dropout:
+            Xtr, ytr = augment_context_dropout(Xtr, ytr, seed=SEED + fold)
+        prep = _prep(kind)
+        Ztr = prep.fit_transform(Xtr)
+        Zva = prep.transform(X_train.iloc[va])
+        yva = y_train.iloc[va]
+        for fam, cfgs in grid.items():
+            for i, (_, clf) in enumerate(cfgs):
+                pred = _fit(clone(clf), Ztr, ytr).predict(Zva)
+                scores[(fam, i)]["acc"].append(accuracy_score(yva, pred))
+                scores[(fam, i)]["f1"].append(f1_score(yva, pred, average="macro", zero_division=0))
+        on_fold(fold)
+    families = []
+    for fam, cfgs in grid.items():
+        best_i = max(range(len(cfgs)), key=lambda i: np.mean(scores[(fam, i)]["f1"]))
+        s = scores[(fam, best_i)]
+        families.append({
+            "model": fam, "params": cfgs[best_i][0],
+            "cv_macro_f1": round(float(np.mean(s["f1"])), 4), "cv_macro_f1_std": round(float(np.std(s["f1"])), 4),
+            "cv_accuracy": round(float(np.mean(s["acc"])), 4), "cv_accuracy_std": round(float(np.std(s["acc"])), 4),
+            "grid_size": len(cfgs), "_idx": best_i,
+        })
+    return families
+
+
+def _cv_single(kind: str, dropout: bool, clf, X_train, y_train) -> dict:
+    skf = StratifiedKFold(n_splits=N_FOLDS, shuffle=True, random_state=SEED)
+    f1s = []
+    for fold, (tr, va) in enumerate(skf.split(X_train, y_train)):
+        Xtr, ytr = X_train.iloc[tr], y_train.iloc[tr]
+        if dropout:
+            Xtr, ytr = augment_context_dropout(Xtr, ytr, seed=SEED + fold)
+        pipe = fit_pipeline(_make(kind, clone(clf)), Xtr, ytr)
+        f1s.append(f1_score(y_train.iloc[va], pipe.predict(X_train.iloc[va]), average="macro", zero_division=0))
+    return {"cv_macro_f1": round(float(np.mean(f1s)), 4), "cv_macro_f1_std": round(float(np.std(f1s)), 4)}
+
+
+def _macro(y, pred) -> float:
+    return round(float(f1_score(y, pred, average="macro", zero_division=0)), 4)
+
+
 def train_all(df: pd.DataFrame, data_path: Path | str = DEFAULT_DATA_PATH,
               progress: Callable[[float, str], None] | None = None) -> dict:
-    """Train, compare and save models for every target. Returns the metrics dict."""
+    """Train, compare and save models for every target. Returns the metrics dict.
+
+    Per target: a full model (text + context, trained with context dropout) and a text-only
+    model, each chosen from the same model grid by stratified 5-fold CV macro-F1. For the
+    chosen full configuration we also measure the same model without dropout, and every model
+    on the test set with all context hidden, to show what dropout costs and buys.
+    """
     np.random.seed(SEED)
     progress = progress or (lambda frac, msg: None)
     MODELS_DIR.mkdir(exist_ok=True)
+    TEXT_MODELS_DIR.mkdir(exist_ok=True)
     t0 = time.time()
 
     train_idx, test_idx = split_indices(df)
     X = df[FEATURE_COLUMNS]
-    X_train, X_test = X.iloc[train_idx], X.iloc[test_idx]
     grid = model_grid()
     n_configs = sum(len(v) for v in grid.values())
-    total_steps = len(TARGETS) * (N_FOLDS + 3)
+    total_steps = len(TARGETS) * (2 * N_FOLDS + 4)
     step = 0
 
     metrics = {
         "meta": {
             "trained_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "seed": SEED, "test_size": TEST_SIZE, "n_folds": N_FOLDS,
+            "seed": SEED, "test_size": TEST_SIZE, "n_folds": N_FOLDS, "dropout_rate": DROPOUT_RATE,
             "n_rows": int(len(df)), "n_train": int(len(train_idx)), "n_test": int(len(test_idx)),
             "train_ids": df["Id"].iloc[train_idx].astype(int).tolist(),
             "test_ids": df["Id"].iloc[test_idx].astype(int).tolist(),
@@ -222,83 +329,91 @@ def train_all(df: pd.DataFrame, data_path: Path | str = DEFAULT_DATA_PATH,
 
     for key, spec in TARGETS.items():
         label = spec["label"]
+        rows = target_rows(df, key)
+        tr_k, te_k = train_idx[rows[train_idx]], test_idx[rows[test_idx]]
+        X_train, X_test = X.iloc[tr_k], X.iloc[te_k]
         y = df[spec["column"]].astype(str)
-        y_train, y_test = y.iloc[train_idx], y.iloc[test_idx]
-        classes = sorted(y.unique())
+        y_train, y_test = y.iloc[tr_k], y.iloc[te_k]
+        classes = sorted(y.iloc[np.where(rows)[0]].unique())
+        X_test_masked = mask_context(X_test)
 
-        # --- Stratified CV on train; preprocessing fit inside each fold (no leakage) ---
-        skf = StratifiedKFold(n_splits=N_FOLDS, shuffle=True, random_state=SEED)
-        scores = {(fam, i): {"acc": [], "f1": []} for fam, cfgs in grid.items() for i in range(len(cfgs))}
-        for fold, (tr, va) in enumerate(skf.split(X_train, y_train)):
-            prep = build_preprocessor()
-            Xtr = prep.fit_transform(X_train.iloc[tr])
-            Xva = prep.transform(X_train.iloc[va])
-            ytr, yva = y_train.iloc[tr], y_train.iloc[va]
-            for fam, cfgs in grid.items():
-                for i, (_, clf) in enumerate(cfgs):
-                    model = _fit(clone(clf), Xtr, ytr)
-                    pred = model.predict(Xva)
-                    scores[(fam, i)]["acc"].append(accuracy_score(yva, pred))
-                    scores[(fam, i)]["f1"].append(f1_score(yva, pred, average="macro", zero_division=0))
+        variant_results = {}
+        for vname, v in VARIANTS.items():
+            def on_fold(fold, vname=vname):
+                nonlocal step
+                step += 1
+                progress(step / total_steps, f"{label}: {VARIANTS[vname]['label']} — CV fold {fold + 1}/{N_FOLDS}")
+
+            families = _cv_grid(v["prep"], v["dropout"], X_train, y_train, grid, on_fold)
+            Xfit, yfit = (augment_context_dropout(X_train, y_train) if v["dropout"] else (X_train, y_train))
+            fitted = {}
+            for fam_row in families:
+                pipe = fit_pipeline(_make(v["prep"], clone(grid[fam_row["model"]][fam_row["_idx"]][1])), Xfit, yfit)
+                pred = pipe.predict(X_test)
+                fam_row["test_macro_f1"] = _macro(y_test, pred)
+                fam_row["test_accuracy"] = round(float(accuracy_score(y_test, pred)), 4)
+                fitted[fam_row["model"]] = pipe
+            best = max((f for f in families if f["model"] != BASELINE),
+                       key=lambda f: (f["cv_macro_f1"], f["cv_accuracy"]))
+            variant_results[vname] = {"families": families, "best": best, "fitted": fitted}
             step += 1
-            progress(step / total_steps, f"{label}: CV fold {fold + 1}/{N_FOLDS}")
+            progress(step / total_steps, f"{label}: {v['label']} — refit + test")
 
-        families = []
-        for fam, cfgs in grid.items():
-            best_i = max(range(len(cfgs)), key=lambda i: np.mean(scores[(fam, i)]["f1"]))
-            s = scores[(fam, best_i)]
-            families.append({
-                "model": fam, "params": cfgs[best_i][0],
-                "cv_macro_f1": round(float(np.mean(s["f1"])), 4), "cv_macro_f1_std": round(float(np.std(s["f1"])), 4),
-                "cv_accuracy": round(float(np.mean(s["acc"])), 4), "cv_accuracy_std": round(float(np.std(s["acc"])), 4),
-                "grid_size": len(cfgs), "_idx": best_i,
-            })
-
-        # --- Refit each family's best config on train; score once on test ---
-        fitted = {}
-        for fam_row in families:
-            pipe = fit_pipeline(make_pipeline(clone(grid[fam_row["model"]][fam_row["_idx"]][1])), X_train, y_train)
-            pred = pipe.predict(X_test)
-            fam_row["test_macro_f1"] = round(float(f1_score(y_test, pred, average="macro", zero_division=0)), 4)
-            fam_row["test_accuracy"] = round(float(accuracy_score(y_test, pred)), 4)
-            fitted[fam_row["model"]] = pipe
-        step += 1
-        progress(step / total_steps, f"{label}: refit + test evaluation")
-
-        candidates = [f for f in families if f["model"] != BASELINE]
-        best = max(candidates, key=lambda f: (f["cv_macro_f1"], f["cv_accuracy"]))
-        best_pipe = fitted[best["model"]]
-        test_pred = best_pipe.predict(X_test)
-        baseline = next(f for f in families if f["model"] == BASELINE)
+        full, text = variant_results["full"], variant_results["text_only"]
+        best, best_pipe = full["best"], full["fitted"][full["best"]["model"]]
+        text_pipe = text["fitted"][text["best"]["model"]]
         joblib.dump(best_pipe, MODELS_DIR / f"{key}.joblib")
+        joblib.dump(text_pipe, TEXT_MODELS_DIR / f"{key}.joblib")
+        test_pred = best_pipe.predict(X_test)
+        baseline = next(f for f in full["families"] if f["model"] == BASELINE)
 
-        # --- Explainability ---
-        lr_pipe = fitted["Logistic Regression"]
-        rf_pipe = fitted["Random Forest"]
-        top = lr_top_features(lr_pipe)
+        # Same chosen configuration trained WITHOUT dropout: does dropout hurt full-context accuracy?
+        best_clf = grid[best["model"]][best["_idx"]][1]
+        no_drop_cv = _cv_single("full", False, best_clf, X_train, y_train)
+        no_drop_pipe = fit_pipeline(_make("full", clone(best_clf)), X_train, y_train)
+        step += 1
+        progress(step / total_steps, f"{label}: dropout comparison")
+        comparison = {
+            "baseline": {"cv_macro_f1": baseline["cv_macro_f1"], "test_macro_f1": baseline["test_macro_f1"],
+                         "test_macro_f1_no_context": baseline["test_macro_f1"]},
+            "text_only": {"model": text["best"]["model"], "params": text["best"]["params"],
+                          "cv_macro_f1": text["best"]["cv_macro_f1"],
+                          "cv_macro_f1_std": text["best"]["cv_macro_f1_std"],
+                          "test_macro_f1": text["best"]["test_macro_f1"],
+                          "test_macro_f1_no_context": _macro(y_test, text_pipe.predict(X_test_masked))},
+            "full_no_dropout": {"model": best["model"], **no_drop_cv,
+                                "test_macro_f1": _macro(y_test, no_drop_pipe.predict(X_test)),
+                                "test_macro_f1_no_context": _macro(y_test, no_drop_pipe.predict(X_test_masked))},
+            "full_dropout": {"model": best["model"], "cv_macro_f1": best["cv_macro_f1"],
+                             "cv_macro_f1_std": best["cv_macro_f1_std"], "test_macro_f1": best["test_macro_f1"],
+                             "test_macro_f1_no_context": _macro(y_test, best_pipe.predict(X_test_masked))},
+        }
+
+        # --- Explainability (full model families) ---
+        top = lr_top_features(full["fitted"]["Logistic Regression"])
         step += 1
         progress(step / total_steps, f"{label}: permutation importance (Random Forest)")
-        perm = rf_permutation_importance(rf_pipe, X_test, y_test)
-        step += 1
-        progress(step / total_steps, f"{label}: done")
+        perm = rf_permutation_importance(full["fitted"]["Random Forest"], X_test, y_test)
 
-        for f in families:
-            f.pop("_idx")
+        for vr in variant_results.values():
+            for f in vr["families"]:
+                f.pop("_idx", None)
         metrics["targets"][key] = {
             "label": label, "column": spec["column"], "classes": classes,
-            "class_counts": {c: int((y == c).sum()) for c in classes},
+            "class_counts": {c: int((y.iloc[np.where(rows)[0]] == c).sum()) for c in classes},
             "test_class_counts": {c: int((y_test == c).sum()) for c in classes},
-            "families": families,
+            "families": full["families"], "text_only_families": text["families"],
             "best_model": best["model"], "best_params": best["params"],
             "best_cv_macro_f1": best["cv_macro_f1"],
             "test": {
                 "accuracy": round(float(accuracy_score(y_test, test_pred)), 4),
-                "macro_f1": round(float(f1_score(y_test, test_pred, average="macro", zero_division=0)), 4),
+                "macro_f1": _macro(y_test, test_pred),
                 "baseline_accuracy": baseline["test_accuracy"],
                 "baseline_macro_f1": baseline["test_macro_f1"],
                 "per_class": _per_class(y_test, test_pred, classes),
                 "confusion_matrix": confusion_matrix(y_test, test_pred, labels=classes).tolist(),
             },
+            "context_comparison": comparison,
             "lr_top_features": top,
             "rf_permutation_importance": perm,
         }

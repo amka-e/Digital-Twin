@@ -1,9 +1,10 @@
 {
   "meta": {
-    "trained_at": "2026-11-30T22:58:34+00:00",
+    "trained_at": "2026-11-30T23:40:03+00:00",
     "seed": 42,
     "test_size": 0.25,
     "n_folds": 5,
+    "dropout_rate": 0.4,
     "n_rows": 290,
     "n_train": 217,
     "n_test": 73,
@@ -304,7 +305,7 @@
     "data_path": "data\\Digital_Twin_Dataset_1.xlsx",
     "sklearn_version": "1.7.2",
     "n_configs_per_target": 15,
-    "train_seconds": 41.4
+    "train_seconds": 75.2
   },
   "targets": {
     "decision": {
@@ -342,30 +343,30 @@
         {
           "model": "Logistic Regression",
           "params": {
-            "C": 3.0,
+            "C": 0.3,
             "class_weight": "balanced"
           },
-          "cv_macro_f1": 0.6721,
-          "cv_macro_f1_std": 0.0732,
-          "cv_accuracy": 0.8247,
-          "cv_accuracy_std": 0.0543,
+          "cv_macro_f1": 0.6173,
+          "cv_macro_f1_std": 0.1079,
+          "cv_accuracy": 0.7877,
+          "cv_accuracy_std": 0.0745,
           "grid_size": 4,
-          "test_macro_f1": 0.569,
-          "test_accuracy": 0.7671
+          "test_macro_f1": 0.6205,
+          "test_accuracy": 0.8082
         },
         {
           "model": "Linear SVM",
           "params": {
-            "C": 0.3,
+            "C": 0.03,
             "class_weight": "balanced"
           },
-          "cv_macro_f1": 0.6674,
-          "cv_macro_f1_std": 0.0947,
-          "cv_accuracy": 0.8478,
-          "cv_accuracy_std": 0.0348,
+          "cv_macro_f1": 0.608,
+          "cv_macro_f1_std": 0.1318,
+          "cv_accuracy": 0.8062,
+          "cv_accuracy_std": 0.0668,
           "grid_size": 4,
-          "test_macro_f1": 0.5694,
-          "test_accuracy": 0.7808
+          "test_macro_f1": 0.557,
+          "test_accuracy": 0.7945
         },
         {
           "model": "Random Forest",
@@ -374,26 +375,26 @@
             "min_samples_leaf": 3,
             "class_weight": "balanced_subsample"
           },
-          "cv_macro_f1": 0.4056,
-          "cv_macro_f1_std": 0.0217,
-          "cv_accuracy": 0.7097,
-          "cv_accuracy_std": 0.0229,
+          "cv_macro_f1": 0.37,
+          "cv_macro_f1_std": 0.0285,
+          "cv_accuracy": 0.6591,
+          "cv_accuracy_std": 0.0328,
           "grid_size": 2,
-          "test_macro_f1": 0.4678,
-          "test_accuracy": 0.7534
+          "test_macro_f1": 0.3754,
+          "test_accuracy": 0.6575
         },
         {
           "model": "Complement NB",
           "params": {
-            "alpha": 0.3
+            "alpha": 0.1
           },
-          "cv_macro_f1": 0.4597,
-          "cv_macro_f1_std": 0.0755,
-          "cv_accuracy": 0.7465,
-          "cv_accuracy_std": 0.0527,
+          "cv_macro_f1": 0.4604,
+          "cv_macro_f1_std": 0.1051,
+          "cv_accuracy": 0.687,
+          "cv_accuracy_std": 0.0398,
           "grid_size": 3,
-          "test_macro_f1": 0.4303,
-          "test_accuracy": 0.7397
+          "test_macro_f1": 0.5117,
+          "test_accuracy": 0.7123
         },
         {
           "model": "Gradient Boosting",
@@ -405,53 +406,142 @@
             "max_features": "sqrt",
             "sample_weight": "balanced"
           },
-          "cv_macro_f1": 0.4061,
-          "cv_macro_f1_std": 0.0558,
-          "cv_accuracy": 0.6732,
-          "cv_accuracy_std": 0.0333,
+          "cv_macro_f1": 0.3983,
+          "cv_macro_f1_std": 0.0927,
+          "cv_accuracy": 0.6774,
+          "cv_accuracy_std": 0.0502,
           "grid_size": 1,
-          "test_macro_f1": 0.4196,
-          "test_accuracy": 0.6849
+          "test_macro_f1": 0.4272,
+          "test_accuracy": 0.726
+        }
+      ],
+      "text_only_families": [
+        {
+          "model": "Baseline (majority)",
+          "params": {
+            "strategy": "most_frequent"
+          },
+          "cv_macro_f1": 0.2778,
+          "cv_macro_f1_std": 0.0018,
+          "cv_accuracy": 0.7144,
+          "cv_accuracy_std": 0.008,
+          "grid_size": 1,
+          "test_macro_f1": 0.2742,
+          "test_accuracy": 0.6986
+        },
+        {
+          "model": "Logistic Regression",
+          "params": {
+            "C": 3.0,
+            "class_weight": "balanced"
+          },
+          "cv_macro_f1": 0.3443,
+          "cv_macro_f1_std": 0.0662,
+          "cv_accuracy": 0.599,
+          "cv_accuracy_std": 0.0237,
+          "grid_size": 4,
+          "test_macro_f1": 0.3364,
+          "test_accuracy": 0.6027
+        },
+        {
+          "model": "Linear SVM",
+          "params": {
+            "C": 0.3,
+            "class_weight": "balanced"
+          },
+          "cv_macro_f1": 0.3276,
+          "cv_macro_f1_std": 0.053,
+          "cv_accuracy": 0.6404,
+          "cv_accuracy_std": 0.0357,
+          "grid_size": 4,
+          "test_macro_f1": 0.3564,
+          "test_accuracy": 0.6575
+        },
+        {
+          "model": "Random Forest",
+          "params": {
+            "n_estimators": 200,
+            "min_samples_leaf": 1,
+            "class_weight": "balanced_subsample"
+          },
+          "cv_macro_f1": 0.2852,
+          "cv_macro_f1_std": 0.0252,
+          "cv_accuracy": 0.6727,
+          "cv_accuracy_std": 0.0183,
+          "grid_size": 2,
+          "test_macro_f1": 0.3468,
+          "test_accuracy": 0.7123
+        },
+        {
+          "model": "Complement NB",
+          "params": {
+            "alpha": 0.1
+          },
+          "cv_macro_f1": 0.3905,
+          "cv_macro_f1_std": 0.0866,
+          "cv_accuracy": 0.5669,
+          "cv_accuracy_std": 0.0378,
+          "grid_size": 3,
+          "test_macro_f1": 0.4311,
+          "test_accuracy": 0.6438
+        },
+        {
+          "model": "Gradient Boosting",
+          "params": {
+            "n_estimators": 150,
+            "learning_rate": 0.1,
+            "max_depth": 2,
+            "subsample": 0.8,
+            "max_features": "sqrt",
+            "sample_weight": "balanced"
+          },
+          "cv_macro_f1": 0.3588,
+          "cv_macro_f1_std": 0.0422,
+          "cv_accuracy": 0.6037,
+          "cv_accuracy_std": 0.0164,
+          "grid_size": 1,
+          "test_macro_f1": 0.3769,
+          "test_accuracy": 0.6712
         }
       ],
       "best_model": "Logistic Regression",
       "best_params": {
-        "C": 3.0,
+        "C": 0.3,
         "class_weight": "balanced"
       },
-      "best_cv_macro_f1": 0.6721,
+      "best_cv_macro_f1": 0.6173,
       "test": {
-        "accuracy": 0.7671,
-        "macro_f1": 0.569,
+        "accuracy": 0.8082,
+        "macro_f1": 0.6205,
         "baseline_accuracy": 0.6986,
         "baseline_macro_f1": 0.2742,
         "per_class": [
           {
             "class": "Accept",
-            "precision": 0.939,
-            "recall": 0.902,
-            "f1": 0.92,
+            "precision": 0.94,
+            "recall": 0.922,
+            "f1": 0.931,
             "support": 51
           },
           {
             "class": "Delay",
-            "precision": 0.2,
+            "precision": 0.286,
             "recall": 0.286,
-            "f1": 0.235,
+            "f1": 0.286,
             "support": 7
           },
           {
             "class": "Reject",
-            "precision": 0.571,
-            "recall": 0.533,
-            "f1": 0.552,
+            "precision": 0.625,
+            "recall": 0.667,
+            "f1": 0.645,
             "support": 15
           }
         ],
         "confusion_matrix": [
           [
-            46,
-            2,
+            47,
+            1,
             3
           ],
           [
@@ -461,155 +551,176 @@
           ],
           [
             1,
-            6,
-            8
+            4,
+            10
           ]
         ]
+      },
+      "context_comparison": {
+        "baseline": {
+          "cv_macro_f1": 0.2778,
+          "test_macro_f1": 0.2742,
+          "test_macro_f1_no_context": 0.2742
+        },
+        "text_only": {
+          "model": "Complement NB",
+          "params": {
+            "alpha": 0.1
+          },
+          "cv_macro_f1": 0.3905,
+          "cv_macro_f1_std": 0.0866,
+          "test_macro_f1": 0.4311,
+          "test_macro_f1_no_context": 0.4311
+        },
+        "full_no_dropout": {
+          "model": "Logistic Regression",
+          "cv_macro_f1": 0.6098,
+          "cv_macro_f1_std": 0.0924,
+          "test_macro_f1": 0.5709,
+          "test_macro_f1_no_context": 0.2807
+        },
+        "full_dropout": {
+          "model": "Logistic Regression",
+          "cv_macro_f1": 0.6173,
+          "cv_macro_f1_std": 0.1079,
+          "test_macro_f1": 0.6205,
+          "test_macro_f1_no_context": 0.3424
+        }
       },
       "lr_top_features": {
         "Accept": [
           {
-            "feature": "hype_ord",
-            "weight": 1.9267
-          },
-          {
-            "feature": "Context = Study",
-            "weight": 1.7929
+            "feature": "Context = Night",
+            "weight": 0.9328
           },
           {
             "feature": "importance_ord",
-            "weight": 1.6999
+            "weight": 0.8881
           },
           {
-            "feature": "Context = Night",
-            "weight": 1.3029
+            "feature": "hype_ord",
+            "weight": 0.8794
           },
           {
-            "feature": "Status = Idle",
-            "weight": 1.2817
-          },
-          {
-            "feature": "Relationship = Girlfriend",
-            "weight": 1.2336
+            "feature": "Context = Study",
+            "weight": 0.762
           },
           {
             "feature": "Relationship = Best Friend",
-            "weight": 1.1432
+            "weight": 0.7555
           },
           {
-            "feature": "Invitation Type = Chatting",
-            "weight": 0.7039
+            "feature": "Status = Idle",
+            "weight": 0.6581
+          },
+          {
+            "feature": "Relationship = Girlfriend",
+            "weight": 0.5562
+          },
+          {
+            "feature": "Relationship = Professor",
+            "weight": 0.3912
           }
         ],
         "Delay": [
           {
-            "feature": "Relationship = Romantic Interest",
-            "weight": 1.2964
-          },
-          {
             "feature": "Relationship = Close Friend",
-            "weight": 1.1691
+            "weight": 0.8499
           },
           {
             "feature": "Context = Tired",
-            "weight": 0.893
+            "weight": 0.5575
           },
           {
-            "feature": "Invitation Type = Dining",
-            "weight": 0.8384
+            "feature": "Time = Weekend",
+            "weight": 0.4919
           },
           {
-            "feature": "Context = Late",
-            "weight": 0.7267
+            "feature": "Relationship = Romantic Interest",
+            "weight": 0.4687
           },
           {
             "feature": "Status = Busy",
-            "weight": 0.7179
+            "weight": 0.46
           },
           {
-            "feature": "word \"afternoon at\"",
-            "weight": 0.7068
+            "feature": "Invitation Type = Unknown",
+            "weight": 0.4085
           },
           {
-            "feature": "word \"play this\"",
-            "weight": 0.7068
+            "feature": "word \"play today\"",
+            "weight": 0.3958
+          },
+          {
+            "feature": "word \"drink\"",
+            "weight": 0.3847
           }
         ],
         "Reject": [
           {
             "feature": "Relationship = New Friend",
-            "weight": 1.1901
+            "weight": 0.6614
           },
           {
             "feature": "Relationship = Friend",
-            "weight": 1.0404
-          },
-          {
-            "feature": "Invitation Type = Badminton",
-            "weight": 1.027
-          },
-          {
-            "feature": "Context = Pre-Exam",
-            "weight": 0.7572
-          },
-          {
-            "feature": "has_cost",
-            "weight": 0.7055
-          },
-          {
-            "feature": "Context = Class",
-            "weight": 0.6593
+            "weight": 0.6397
           },
           {
             "feature": "Invitation Type = Gaming",
-            "weight": 0.6083
+            "weight": 0.42
           },
           {
             "feature": "log_event_size",
-            "weight": 0.57
+            "weight": 0.3639
+          },
+          {
+            "feature": "Context = Class",
+            "weight": 0.3607
+          },
+          {
+            "feature": "Context = Hangout",
+            "weight": 0.3604
+          },
+          {
+            "feature": "Invitation Type = Badminton",
+            "weight": 0.3396
+          },
+          {
+            "feature": "word \"coming\"",
+            "weight": 0.3087
           }
         ]
       },
       "rf_permutation_importance": [
         {
-          "feature": "Status",
-          "mean": 0.0744,
-          "std": 0.0164
-        },
-        {
-          "feature": "Incoming Msg",
-          "mean": 0.0285,
-          "std": 0.056
+          "feature": "log_event_size",
+          "mean": 0.0205,
+          "std": 0.0103
         },
         {
           "feature": "Context",
-          "mean": 0.0124,
-          "std": 0.0106
+          "mean": 0.0198,
+          "std": 0.01
         },
         {
-          "feature": "hype_ord",
-          "mean": 0.0081,
-          "std": 0.004
+          "feature": "Status",
+          "mean": 0.0192,
+          "std": 0.0065
         },
         {
-          "feature": "importance_ord",
-          "mean": 0.006,
-          "std": 0.0178
+          "feature": "Incoming Msg",
+          "mean": 0.0029,
+          "std": 0.0543
         },
         {
           "feature": "Invitation Type",
-          "mean": 0.0027,
-          "std": 0.0062
-        },
-        {
-          "feature": "log_event_size",
-          "mean": 0.002,
-          "std": 0.004
+          "mean": 0.0,
+          "std": 0.0
         },
         {
           "feature": "Time",
-          "mean": 0.0007,
-          "std": 0.0014
+          "mean": 0.0,
+          "std": 0.0
         },
         {
           "feature": "log_cost",
@@ -622,9 +733,19 @@
           "std": 0.0
         },
         {
+          "feature": "hype_ord",
+          "mean": 0.0,
+          "std": 0.0
+        },
+        {
           "feature": "Relationship",
-          "mean": -0.0069,
-          "std": 0.0115
+          "mean": -0.0035,
+          "std": 0.031
+        },
+        {
+          "feature": "importance_ord",
+          "mean": -0.0063,
+          "std": 0.0109
         }
       ]
     },
@@ -669,27 +790,27 @@
             "C": 0.3,
             "class_weight": "balanced"
           },
-          "cv_macro_f1": 0.5651,
-          "cv_macro_f1_std": 0.0792,
-          "cv_accuracy": 0.6124,
-          "cv_accuracy_std": 0.0528,
+          "cv_macro_f1": 0.5926,
+          "cv_macro_f1_std": 0.0921,
+          "cv_accuracy": 0.6538,
+          "cv_accuracy_std": 0.0661,
           "grid_size": 4,
-          "test_macro_f1": 0.6571,
-          "test_accuracy": 0.6575
+          "test_macro_f1": 0.6834,
+          "test_accuracy": 0.6986
         },
         {
           "model": "Linear SVM",
           "params": {
-            "C": 1.0,
+            "C": 0.1,
             "class_weight": "balanced"
           },
-          "cv_macro_f1": 0.5569,
-          "cv_macro_f1_std": 0.0347,
-          "cv_accuracy": 0.6772,
-          "cv_accuracy_std": 0.0476,
+          "cv_macro_f1": 0.594,
+          "cv_macro_f1_std": 0.0837,
+          "cv_accuracy": 0.7185,
+          "cv_accuracy_std": 0.0509,
           "grid_size": 4,
-          "test_macro_f1": 0.6524,
-          "test_accuracy": 0.7397
+          "test_macro_f1": 0.6593,
+          "test_accuracy": 0.7534
         },
         {
           "model": "Random Forest",
@@ -698,26 +819,26 @@
             "min_samples_leaf": 3,
             "class_weight": "balanced_subsample"
           },
-          "cv_macro_f1": 0.4084,
-          "cv_macro_f1_std": 0.0506,
-          "cv_accuracy": 0.5946,
-          "cv_accuracy_std": 0.0289,
+          "cv_macro_f1": 0.3778,
+          "cv_macro_f1_std": 0.075,
+          "cv_accuracy": 0.59,
+          "cv_accuracy_std": 0.014,
           "grid_size": 2,
-          "test_macro_f1": 0.4852,
-          "test_accuracy": 0.5616
+          "test_macro_f1": 0.4663,
+          "test_accuracy": 0.6301
         },
         {
           "model": "Complement NB",
           "params": {
-            "alpha": 0.3
+            "alpha": 0.1
           },
-          "cv_macro_f1": 0.4847,
-          "cv_macro_f1_std": 0.0355,
-          "cv_accuracy": 0.6359,
-          "cv_accuracy_std": 0.0594,
+          "cv_macro_f1": 0.5449,
+          "cv_macro_f1_std": 0.0402,
+          "cv_accuracy": 0.6129,
+          "cv_accuracy_std": 0.0397,
           "grid_size": 3,
-          "test_macro_f1": 0.5426,
-          "test_accuracy": 0.6575
+          "test_macro_f1": 0.4161,
+          "test_accuracy": 0.4795
         },
         {
           "model": "Gradient Boosting",
@@ -729,32 +850,121 @@
             "max_features": "sqrt",
             "sample_weight": "balanced"
           },
-          "cv_macro_f1": 0.3405,
-          "cv_macro_f1_std": 0.0943,
-          "cv_accuracy": 0.5579,
-          "cv_accuracy_std": 0.0323,
+          "cv_macro_f1": 0.3727,
+          "cv_macro_f1_std": 0.073,
+          "cv_accuracy": 0.5715,
+          "cv_accuracy_std": 0.0169,
           "grid_size": 1,
-          "test_macro_f1": 0.5316,
-          "test_accuracy": 0.6301
+          "test_macro_f1": 0.6346,
+          "test_accuracy": 0.6849
         }
       ],
-      "best_model": "Logistic Regression",
+      "text_only_families": [
+        {
+          "model": "Baseline (majority)",
+          "params": {
+            "strategy": "most_frequent"
+          },
+          "cv_macro_f1": 0.1935,
+          "cv_macro_f1_std": 0.0008,
+          "cv_accuracy": 0.6313,
+          "cv_accuracy_std": 0.0041,
+          "grid_size": 1,
+          "test_macro_f1": 0.1933,
+          "test_accuracy": 0.6301
+        },
+        {
+          "model": "Logistic Regression",
+          "params": {
+            "C": 0.3,
+            "class_weight": "balanced"
+          },
+          "cv_macro_f1": 0.4229,
+          "cv_macro_f1_std": 0.0152,
+          "cv_accuracy": 0.5205,
+          "cv_accuracy_std": 0.0336,
+          "grid_size": 4,
+          "test_macro_f1": 0.4545,
+          "test_accuracy": 0.5068
+        },
+        {
+          "model": "Linear SVM",
+          "params": {
+            "C": 0.3,
+            "class_weight": "balanced"
+          },
+          "cv_macro_f1": 0.3281,
+          "cv_macro_f1_std": 0.1183,
+          "cv_accuracy": 0.5388,
+          "cv_accuracy_std": 0.0423,
+          "grid_size": 4,
+          "test_macro_f1": 0.4766,
+          "test_accuracy": 0.589
+        },
+        {
+          "model": "Random Forest",
+          "params": {
+            "n_estimators": 200,
+            "min_samples_leaf": 3,
+            "class_weight": "balanced_subsample"
+          },
+          "cv_macro_f1": 0.3579,
+          "cv_macro_f1_std": 0.0468,
+          "cv_accuracy": 0.53,
+          "cv_accuracy_std": 0.0333,
+          "grid_size": 2,
+          "test_macro_f1": 0.3833,
+          "test_accuracy": 0.5205
+        },
+        {
+          "model": "Complement NB",
+          "params": {
+            "alpha": 1.0
+          },
+          "cv_macro_f1": 0.4297,
+          "cv_macro_f1_std": 0.0578,
+          "cv_accuracy": 0.5757,
+          "cv_accuracy_std": 0.0479,
+          "grid_size": 3,
+          "test_macro_f1": 0.4414,
+          "test_accuracy": 0.589
+        },
+        {
+          "model": "Gradient Boosting",
+          "params": {
+            "n_estimators": 150,
+            "learning_rate": 0.1,
+            "max_depth": 2,
+            "subsample": 0.8,
+            "max_features": "sqrt",
+            "sample_weight": "balanced"
+          },
+          "cv_macro_f1": 0.3051,
+          "cv_macro_f1_std": 0.0975,
+          "cv_accuracy": 0.5255,
+          "cv_accuracy_std": 0.0405,
+          "grid_size": 1,
+          "test_macro_f1": 0.4166,
+          "test_accuracy": 0.5479
+        }
+      ],
+      "best_model": "Linear SVM",
       "best_params": {
-        "C": 0.3,
+        "C": 0.1,
         "class_weight": "balanced"
       },
-      "best_cv_macro_f1": 0.5651,
+      "best_cv_macro_f1": 0.594,
       "test": {
-        "accuracy": 0.6575,
-        "macro_f1": 0.6571,
+        "accuracy": 0.7534,
+        "macro_f1": 0.6593,
         "baseline_accuracy": 0.6301,
         "baseline_macro_f1": 0.1933,
         "per_class": [
           {
             "class": "Direct",
-            "precision": 0.773,
-            "recall": 0.739,
-            "f1": 0.756,
+            "precision": 0.782,
+            "recall": 0.935,
+            "f1": 0.851,
             "support": 46
           },
           {
@@ -766,25 +976,25 @@
           },
           {
             "class": "Friendly",
-            "precision": 0.444,
+            "precision": 0.571,
             "recall": 0.444,
-            "f1": 0.444,
+            "f1": 0.5,
             "support": 18
           },
           {
             "class": "Playful/Other",
-            "precision": 0.375,
-            "recall": 0.5,
-            "f1": 0.429,
+            "precision": 1.0,
+            "recall": 0.167,
+            "f1": 0.286,
             "support": 6
           }
         ],
         "confusion_matrix": [
           [
-            34,
+            43,
             0,
-            8,
-            4
+            3,
+            0
           ],
           [
             0,
@@ -793,212 +1003,243 @@
             0
           ],
           [
-            9,
+            10,
             0,
             8,
-            1
+            0
           ],
           [
-            1,
-            0,
             2,
-            3
+            0,
+            3,
+            1
           ]
         ]
+      },
+      "context_comparison": {
+        "baseline": {
+          "cv_macro_f1": 0.1935,
+          "test_macro_f1": 0.1933,
+          "test_macro_f1_no_context": 0.1933
+        },
+        "text_only": {
+          "model": "Complement NB",
+          "params": {
+            "alpha": 1.0
+          },
+          "cv_macro_f1": 0.4297,
+          "cv_macro_f1_std": 0.0578,
+          "test_macro_f1": 0.4414,
+          "test_macro_f1_no_context": 0.4414
+        },
+        "full_no_dropout": {
+          "model": "Linear SVM",
+          "cv_macro_f1": 0.5457,
+          "cv_macro_f1_std": 0.0302,
+          "test_macro_f1": 0.6661,
+          "test_macro_f1_no_context": 0.1714
+        },
+        "full_dropout": {
+          "model": "Linear SVM",
+          "cv_macro_f1": 0.594,
+          "cv_macro_f1_std": 0.0837,
+          "test_macro_f1": 0.6593,
+          "test_macro_f1_no_context": 0.3251
+        }
       },
       "lr_top_features": {
         "Direct": [
           {
             "feature": "Relationship = Friend",
-            "weight": 0.5997
+            "weight": 0.7199
           },
           {
             "feature": "Relationship = Best Friend",
-            "weight": 0.5762
-          },
-          {
-            "feature": "Invitation Type = Smoking",
-            "weight": 0.3067
-          },
-          {
-            "feature": "Relationship = Close Friend",
-            "weight": 0.3027
+            "weight": 0.5545
           },
           {
             "feature": "Time = Weekend",
-            "weight": 0.2306
+            "weight": 0.3938
           },
           {
-            "feature": "Invitation Type = Gaming",
-            "weight": 0.2127
-          },
-          {
-            "feature": "Invitation Type = Dining",
-            "weight": 0.1823
+            "feature": "Relationship = New Friend",
+            "weight": 0.3585
           },
           {
             "feature": "word \"smoke\"",
-            "weight": 0.1803
+            "weight": 0.2859
+          },
+          {
+            "feature": "Relationship = Close Friend",
+            "weight": 0.2816
+          },
+          {
+            "feature": "Invitation Type = Dining",
+            "weight": 0.2455
+          },
+          {
+            "feature": "Context = Tired",
+            "weight": 0.2442
           }
         ],
         "Formal": [
           {
             "feature": "Relationship = Professor",
-            "weight": 1.3694
+            "weight": 1.5938
           },
           {
             "feature": "Invitation Type = Meeting",
-            "weight": 1.0979
+            "weight": 1.3144
           },
           {
             "feature": "importance_ord",
-            "weight": 0.9454
+            "weight": 0.9834
           },
           {
             "feature": "Context = Mid-day",
-            "weight": 0.4283
+            "weight": 0.6272
           },
           {
             "feature": "Time = Weekday",
-            "weight": 0.2588
+            "weight": 0.4277
+          },
+          {
+            "feature": "Context = Project",
+            "weight": 0.3343
+          },
+          {
+            "feature": "missingindicator_importance_ord",
+            "weight": 0.278
           },
           {
             "feature": "Status = Busy",
-            "weight": 0.1834
-          },
-          {
-            "feature": "log_event_size",
-            "weight": 0.1235
-          },
-          {
-            "feature": "Invitation Type = infrequent_sklearn",
-            "weight": 0.1024
+            "weight": 0.2689
           }
         ],
         "Friendly": [
           {
             "feature": "Relationship = Romantic Interest",
-            "weight": 0.5997
-          },
-          {
-            "feature": "Relationship = New Friend",
-            "weight": 0.4243
+            "weight": 0.5836
           },
           {
             "feature": "Relationship = Girlfriend",
-            "weight": 0.385
+            "weight": 0.5155
           },
           {
             "feature": "Invitation Type = Badminton",
-            "weight": 0.3805
+            "weight": 0.3751
           },
           {
-            "feature": "Context = Mid-day",
-            "weight": 0.238
-          },
-          {
-            "feature": "Invitation Type = Favor",
-            "weight": 0.2167
+            "feature": "Relationship = New Friend",
+            "weight": 0.3703
           },
           {
             "feature": "word \"tmr\"",
-            "weight": 0.2152
+            "weight": 0.3394
           },
           {
-            "feature": "word \"today\"",
-            "weight": 0.182
+            "feature": "Invitation Type = Favor",
+            "weight": 0.3173
+          },
+          {
+            "feature": "Context = Unknown",
+            "weight": 0.3114
+          },
+          {
+            "feature": "hype_ord",
+            "weight": 0.2993
           }
         ],
         "Playful/Other": [
           {
             "feature": "Relationship = Best Friend",
-            "weight": 0.5793
-          },
-          {
-            "feature": "Relationship = Girlfriend",
-            "weight": 0.508
+            "weight": 0.6685
           },
           {
             "feature": "Invitation Type = infrequent_sklearn",
-            "weight": 0.4753
-          },
-          {
-            "feature": "Context = Late",
-            "weight": 0.3848
+            "weight": 0.6387
           },
           {
             "feature": "Context = Class",
-            "weight": 0.3652
+            "weight": 0.6338
           },
           {
-            "feature": "hype_ord",
-            "weight": 0.3645
+            "feature": "Context = Late",
+            "weight": 0.5066
+          },
+          {
+            "feature": "Relationship = Girlfriend",
+            "weight": 0.5053
           },
           {
             "feature": "Context = Study",
-            "weight": 0.3138
+            "weight": 0.4635
           },
           {
             "feature": "word \"dinner\"",
-            "weight": 0.2567
+            "weight": 0.4284
+          },
+          {
+            "feature": "Invitation Type = Black Friday",
+            "weight": 0.4021
           }
         ]
       },
       "rf_permutation_importance": [
         {
           "feature": "Incoming Msg",
-          "mean": 0.2203,
-          "std": 0.0275
-        },
-        {
-          "feature": "importance_ord",
-          "mean": 0.0417,
-          "std": 0.0281
+          "mean": 0.2136,
+          "std": 0.0345
         },
         {
           "feature": "Relationship",
-          "mean": 0.0163,
-          "std": 0.0077
+          "mean": 0.0684,
+          "std": 0.0293
         },
         {
-          "feature": "log_event_size",
-          "mean": 0.0112,
-          "std": 0.004
-        },
-        {
-          "feature": "Time",
-          "mean": 0.01,
-          "std": 0.005
-        },
-        {
-          "feature": "Status",
-          "mean": 0.0048,
-          "std": 0.0078
-        },
-        {
-          "feature": "log_cost",
-          "mean": 0.0021,
-          "std": 0.0027
-        },
-        {
-          "feature": "hype_ord",
-          "mean": 0.0015,
-          "std": 0.0115
-        },
-        {
-          "feature": "has_cost",
-          "mean": 0.0006,
-          "std": 0.004
+          "feature": "importance_ord",
+          "mean": 0.0503,
+          "std": 0.0404
         },
         {
           "feature": "Context",
-          "mean": -0.0022,
-          "std": 0.0029
+          "mean": 0.0062,
+          "std": 0.0121
+        },
+        {
+          "feature": "hype_ord",
+          "mean": 0.0048,
+          "std": 0.0059
+        },
+        {
+          "feature": "log_cost",
+          "mean": 0.004,
+          "std": 0.0066
         },
         {
           "feature": "Invitation Type",
-          "mean": -0.0336,
-          "std": 0.0026
+          "mean": 0.0,
+          "std": 0.0
+        },
+        {
+          "feature": "Status",
+          "mean": 0.0,
+          "std": 0.0
+        },
+        {
+          "feature": "has_cost",
+          "mean": 0.0,
+          "std": 0.0
+        },
+        {
+          "feature": "log_event_size",
+          "mean": -0.0006,
+          "std": 0.0066
+        },
+        {
+          "feature": "Time",
+          "mean": -0.0009,
+          "std": 0.0004
         }
       ]
     },
@@ -1037,30 +1278,30 @@
         {
           "model": "Logistic Regression",
           "params": {
-            "C": 3.0,
+            "C": 0.3,
             "class_weight": "balanced"
           },
-          "cv_macro_f1": 0.4027,
-          "cv_macro_f1_std": 0.0977,
-          "cv_accuracy": 0.7328,
-          "cv_accuracy_std": 0.0451,
+          "cv_macro_f1": 0.4157,
+          "cv_macro_f1_std": 0.1125,
+          "cv_accuracy": 0.7143,
+          "cv_accuracy_std": 0.0597,
           "grid_size": 4,
-          "test_macro_f1": 0.3677,
-          "test_accuracy": 0.6986
+          "test_macro_f1": 0.3143,
+          "test_accuracy": 0.6575
         },
         {
           "model": "Linear SVM",
           "params": {
-            "C": 0.1,
+            "C": 0.3,
             "class_weight": "balanced"
           },
-          "cv_macro_f1": 0.3657,
-          "cv_macro_f1_std": 0.0339,
-          "cv_accuracy": 0.7604,
-          "cv_accuracy_std": 0.0375,
+          "cv_macro_f1": 0.3742,
+          "cv_macro_f1_std": 0.0283,
+          "cv_accuracy": 0.7835,
+          "cv_accuracy_std": 0.0224,
           "grid_size": 4,
-          "test_macro_f1": 0.32,
-          "test_accuracy": 0.7397
+          "test_macro_f1": 0.429,
+          "test_accuracy": 0.8082
         },
         {
           "model": "Random Forest",
@@ -1069,26 +1310,26 @@
             "min_samples_leaf": 3,
             "class_weight": "balanced_subsample"
           },
-          "cv_macro_f1": 0.3224,
-          "cv_macro_f1_std": 0.0388,
-          "cv_accuracy": 0.7835,
-          "cv_accuracy_std": 0.0171,
+          "cv_macro_f1": 0.34,
+          "cv_macro_f1_std": 0.0462,
+          "cv_accuracy": 0.7837,
+          "cv_accuracy_std": 0.0355,
           "grid_size": 2,
-          "test_macro_f1": 0.3008,
-          "test_accuracy": 0.8219
+          "test_macro_f1": 0.2894,
+          "test_accuracy": 0.7671
         },
         {
           "model": "Complement NB",
           "params": {
             "alpha": 0.1
           },
-          "cv_macro_f1": 0.4228,
-          "cv_macro_f1_std": 0.0826,
-          "cv_accuracy": 0.7422,
-          "cv_accuracy_std": 0.0452,
+          "cv_macro_f1": 0.408,
+          "cv_macro_f1_std": 0.0906,
+          "cv_accuracy": 0.7237,
+          "cv_accuracy_std": 0.0494,
           "grid_size": 3,
-          "test_macro_f1": 0.3631,
-          "test_accuracy": 0.6712
+          "test_macro_f1": 0.4902,
+          "test_accuracy": 0.7123
         },
         {
           "model": "Gradient Boosting",
@@ -1100,23 +1341,113 @@
             "max_features": "sqrt",
             "sample_weight": "balanced"
           },
-          "cv_macro_f1": 0.3412,
-          "cv_macro_f1_std": 0.0464,
-          "cv_accuracy": 0.7696,
-          "cv_accuracy_std": 0.0149,
+          "cv_macro_f1": 0.368,
+          "cv_macro_f1_std": 0.0449,
+          "cv_accuracy": 0.7836,
+          "cv_accuracy_std": 0.0213,
           "grid_size": 1,
-          "test_macro_f1": 0.4108,
+          "test_macro_f1": 0.3651,
           "test_accuracy": 0.7808
         }
       ],
-      "best_model": "Complement NB",
+      "text_only_families": [
+        {
+          "model": "Baseline (majority)",
+          "params": {
+            "strategy": "most_frequent"
+          },
+          "cv_macro_f1": 0.2976,
+          "cv_macro_f1_std": 0.0019,
+          "cv_accuracy": 0.8066,
+          "cv_accuracy_std": 0.0091,
+          "grid_size": 1,
+          "test_macro_f1": 0.3008,
+          "test_accuracy": 0.8219
+        },
+        {
+          "model": "Logistic Regression",
+          "params": {
+            "C": 0.3,
+            "class_weight": "balanced"
+          },
+          "cv_macro_f1": 0.3684,
+          "cv_macro_f1_std": 0.032,
+          "cv_accuracy": 0.7284,
+          "cv_accuracy_std": 0.0424,
+          "grid_size": 4,
+          "test_macro_f1": 0.3584,
+          "test_accuracy": 0.6712
+        },
+        {
+          "model": "Linear SVM",
+          "params": {
+            "C": 1.0,
+            "class_weight": "balanced"
+          },
+          "cv_macro_f1": 0.3262,
+          "cv_macro_f1_std": 0.0324,
+          "cv_accuracy": 0.7607,
+          "cv_accuracy_std": 0.032,
+          "grid_size": 4,
+          "test_macro_f1": 0.439,
+          "test_accuracy": 0.8219
+        },
+        {
+          "model": "Random Forest",
+          "params": {
+            "n_estimators": 200,
+            "min_samples_leaf": 3,
+            "class_weight": "balanced_subsample"
+          },
+          "cv_macro_f1": 0.3322,
+          "cv_macro_f1_std": 0.0345,
+          "cv_accuracy": 0.7791,
+          "cv_accuracy_std": 0.0325,
+          "grid_size": 2,
+          "test_macro_f1": 0.2923,
+          "test_accuracy": 0.7808
+        },
+        {
+          "model": "Complement NB",
+          "params": {
+            "alpha": 0.1
+          },
+          "cv_macro_f1": 0.4626,
+          "cv_macro_f1_std": 0.1205,
+          "cv_accuracy": 0.7106,
+          "cv_accuracy_std": 0.0917,
+          "grid_size": 3,
+          "test_macro_f1": 0.3318,
+          "test_accuracy": 0.5616
+        },
+        {
+          "model": "Gradient Boosting",
+          "params": {
+            "n_estimators": 150,
+            "learning_rate": 0.1,
+            "max_depth": 2,
+            "subsample": 0.8,
+            "max_features": "sqrt",
+            "sample_weight": "balanced"
+          },
+          "cv_macro_f1": 0.3479,
+          "cv_macro_f1_std": 0.0099,
+          "cv_accuracy": 0.7512,
+          "cv_accuracy_std": 0.0167,
+          "grid_size": 1,
+          "test_macro_f1": 0.4044,
+          "test_accuracy": 0.7945
+        }
+      ],
+      "best_model": "Logistic Regression",
       "best_params": {
-        "alpha": 0.1
+        "C": 0.3,
+        "class_weight": "balanced"
       },
-      "best_cv_macro_f1": 0.4228,
+      "best_cv_macro_f1": 0.4157,
       "test": {
-        "accuracy": 0.6712,
-        "macro_f1": 0.3631,
+        "accuracy": 0.6575,
+        "macro_f1": 0.3143,
         "baseline_accuracy": 0.8219,
         "baseline_macro_f1": 0.3008,
         "per_class": [
@@ -1129,16 +1460,16 @@
           },
           {
             "class": "Medium",
-            "precision": 0.235,
-            "recall": 0.364,
-            "f1": 0.286,
+            "precision": 0.118,
+            "recall": 0.182,
+            "f1": 0.143,
             "support": 11
           },
           {
             "class": "Short",
-            "precision": 0.865,
-            "recall": 0.75,
-            "f1": 0.804,
+            "precision": 0.836,
+            "recall": 0.767,
+            "f1": 0.8,
             "support": 60
           }
         ],
@@ -1150,153 +1481,164 @@
           ],
           [
             0,
-            4,
-            7
+            2,
+            9
           ],
           [
-            4,
-            11,
-            45
+            1,
+            13,
+            46
           ]
         ]
+      },
+      "context_comparison": {
+        "baseline": {
+          "cv_macro_f1": 0.2976,
+          "test_macro_f1": 0.3008,
+          "test_macro_f1_no_context": 0.3008
+        },
+        "text_only": {
+          "model": "Complement NB",
+          "params": {
+            "alpha": 0.1
+          },
+          "cv_macro_f1": 0.4626,
+          "cv_macro_f1_std": 0.1205,
+          "test_macro_f1": 0.3318,
+          "test_macro_f1_no_context": 0.3318
+        },
+        "full_no_dropout": {
+          "model": "Logistic Regression",
+          "cv_macro_f1": 0.3973,
+          "cv_macro_f1_std": 0.0932,
+          "test_macro_f1": 0.517,
+          "test_macro_f1_no_context": 0.0873
+        },
+        "full_dropout": {
+          "model": "Logistic Regression",
+          "cv_macro_f1": 0.4157,
+          "cv_macro_f1_std": 0.1125,
+          "test_macro_f1": 0.3143,
+          "test_macro_f1_no_context": 0.433
+        }
       },
       "lr_top_features": {
         "Long": [
           {
             "feature": "word \"playing tmr\"",
-            "weight": 1.7422
+            "weight": 0.853
           },
           {
             "feature": "Relationship = Romantic Interest",
-            "weight": 1.1854
-          },
-          {
-            "feature": "Context = Hangout",
-            "weight": 1.0466
-          },
-          {
-            "feature": "word \"playing\"",
-            "weight": 0.8936
-          },
-          {
-            "feature": "word \"tmr\"",
-            "weight": 0.8899
+            "weight": 0.7895
           },
           {
             "feature": "hype_ord",
-            "weight": 0.8678
+            "weight": 0.7396
           },
           {
-            "feature": "Invitation Type = Chatting",
-            "weight": 0.7624
+            "feature": "Invitation Type = Black Friday",
+            "weight": 0.5762
+          },
+          {
+            "feature": "word \"tmr\"",
+            "weight": 0.564
+          },
+          {
+            "feature": "word \"playing\"",
+            "weight": 0.4293
           },
           {
             "feature": "Relationship = Close Friend",
-            "weight": 0.6249
+            "weight": 0.4097
+          },
+          {
+            "feature": "Context = Hangout",
+            "weight": 0.3815
           }
         ],
         "Medium": [
           {
-            "feature": "log_cost",
-            "weight": 1.0596
-          },
-          {
-            "feature": "word \"dinner\"",
-            "weight": 0.8884
-          },
-          {
             "feature": "log_event_size",
-            "weight": 0.7585
+            "weight": 0.4688
           },
           {
-            "feature": "Context = infrequent_sklearn",
-            "weight": 0.7278
+            "feature": "Invitation Type = infrequent_sklearn",
+            "weight": 0.4447
           },
           {
-            "feature": "Time = infrequent_sklearn",
-            "weight": 0.7278
+            "feature": "log_cost",
+            "weight": 0.4415
           },
           {
-            "feature": "word \"some valorant\"",
-            "weight": 0.6721
+            "feature": "Time = Longer Commitment",
+            "weight": 0.4305
           },
           {
             "feature": "word \"this\"",
-            "weight": 0.6392
+            "weight": 0.3919
           },
           {
-            "feature": "word \"today\"",
-            "weight": 0.5885
+            "feature": "Context = infrequent_sklearn",
+            "weight": 0.3688
+          },
+          {
+            "feature": "word \"dinner\"",
+            "weight": 0.3434
+          },
+          {
+            "feature": "word \"some valorant\"",
+            "weight": 0.3304
           }
         ],
         "Short": [
           {
             "feature": "Invitation Type = Club Event",
-            "weight": 0.7144
-          },
-          {
-            "feature": "Relationship = Girlfriend",
-            "weight": 0.6694
-          },
-          {
-            "feature": "Context = Study",
-            "weight": 0.5533
-          },
-          {
-            "feature": "word \"can\"",
-            "weight": 0.5416
-          },
-          {
-            "feature": "Relationship = Best Friend",
-            "weight": 0.5191
-          },
-          {
-            "feature": "Invitation Type = Smoking",
-            "weight": 0.4859
-          },
-          {
-            "feature": "Status = Idle",
-            "weight": 0.4697
+            "weight": 0.4289
           },
           {
             "feature": "Invitation Type = Gaming",
-            "weight": 0.452
+            "weight": 0.2982
+          },
+          {
+            "feature": "Status = Idle",
+            "weight": 0.2957
+          },
+          {
+            "feature": "Relationship = New Friend",
+            "weight": 0.2941
+          },
+          {
+            "feature": "Relationship = Girlfriend",
+            "weight": 0.2901
+          },
+          {
+            "feature": "Relationship = Unknown",
+            "weight": 0.2863
+          },
+          {
+            "feature": "Invitation Type = Dining",
+            "weight": 0.2662
+          },
+          {
+            "feature": "word \"smoke\"",
+            "weight": 0.2661
           }
         ]
       },
       "rf_permutation_importance": [
         {
-          "feature": "Time",
-          "mean": 0.0045,
-          "std": 0.0014
-        },
-        {
-          "feature": "Invitation Type",
-          "mean": 0.0022,
-          "std": 0.0021
-        },
-        {
-          "feature": "hype_ord",
-          "mean": 0.0011,
-          "std": 0.0014
-        },
-        {
-          "feature": "Incoming Msg",
-          "mean": 0.0011,
-          "std": 0.0014
-        },
-        {
           "feature": "Relationship",
-          "mean": 0.0006,
-          "std": 0.0011
-        },
-        {
-          "feature": "Status",
           "mean": 0.0,
           "std": 0.0
         },
         {
-          "feature": "Context",
+          "feature": "Invitation Type",
+          "mean": 0.0,
+          "std": 0.0
+        },
+        {
+          "feature": "Status",
           "mean": 0.0,
           "std": 0.0
         },
@@ -1316,9 +1658,29 @@
           "std": 0.0
         },
         {
+          "feature": "hype_ord",
+          "mean": 0.0,
+          "std": 0.0
+        },
+        {
           "feature": "importance_ord",
           "mean": 0.0,
           "std": 0.0
+        },
+        {
+          "feature": "Context",
+          "mean": -0.0006,
+          "std": 0.0012
+        },
+        {
+          "feature": "Incoming Msg",
+          "mean": -0.0092,
+          "std": 0.0214
+        },
+        {
+          "feature": "Time",
+          "mean": -0.0187,
+          "std": 0.0229
         }
       ]
     },
@@ -1354,7 +1716,21 @@
         {
           "model": "Logistic Regression",
           "params": {
-            "C": 10.0,
+            "C": 3.0,
+            "class_weight": "balanced"
+          },
+          "cv_macro_f1": 0.8521,
+          "cv_macro_f1_std": 0.0231,
+          "cv_accuracy": 0.917,
+          "cv_accuracy_std": 0.0115,
+          "grid_size": 4,
+          "test_macro_f1": 0.8596,
+          "test_accuracy": 0.9178
+        },
+        {
+          "model": "Linear SVM",
+          "params": {
+            "C": 1.0,
             "class_weight": "balanced"
           },
           "cv_macro_f1": 0.8524,
@@ -1362,21 +1738,7 @@
           "cv_accuracy": 0.917,
           "cv_accuracy_std": 0.0187,
           "grid_size": 4,
-          "test_macro_f1": 0.8194,
-          "test_accuracy": 0.9041
-        },
-        {
-          "model": "Linear SVM",
-          "params": {
-            "C": 0.1,
-            "class_weight": "balanced"
-          },
-          "cv_macro_f1": 0.8355,
-          "cv_macro_f1_std": 0.0526,
-          "cv_accuracy": 0.9078,
-          "cv_accuracy_std": 0.0293,
-          "grid_size": 4,
-          "test_macro_f1": 0.8504,
+          "test_macro_f1": 0.8596,
           "test_accuracy": 0.9178
         },
         {
@@ -1386,26 +1748,26 @@
             "min_samples_leaf": 3,
             "class_weight": "balanced_subsample"
           },
-          "cv_macro_f1": 0.6094,
-          "cv_macro_f1_std": 0.0907,
-          "cv_accuracy": 0.8158,
-          "cv_accuracy_std": 0.0409,
+          "cv_macro_f1": 0.5952,
+          "cv_macro_f1_std": 0.106,
+          "cv_accuracy": 0.8112,
+          "cv_accuracy_std": 0.0296,
           "grid_size": 2,
-          "test_macro_f1": 0.8504,
-          "test_accuracy": 0.9178
+          "test_macro_f1": 0.8005,
+          "test_accuracy": 0.8904
         },
         {
           "model": "Complement NB",
           "params": {
-            "alpha": 0.1
+            "alpha": 0.3
           },
-          "cv_macro_f1": 0.7643,
-          "cv_macro_f1_std": 0.0788,
-          "cv_accuracy": 0.8616,
-          "cv_accuracy_std": 0.026,
+          "cv_macro_f1": 0.7709,
+          "cv_macro_f1_std": 0.0764,
+          "cv_accuracy": 0.8799,
+          "cv_accuracy_std": 0.028,
           "grid_size": 3,
-          "test_macro_f1": 0.7748,
-          "test_accuracy": 0.8493
+          "test_macro_f1": 0.8005,
+          "test_accuracy": 0.8904
         },
         {
           "model": "Gradient Boosting",
@@ -1417,188 +1779,399 @@
             "max_features": "sqrt",
             "sample_weight": "balanced"
           },
-          "cv_macro_f1": 0.7056,
-          "cv_macro_f1_std": 0.0825,
-          "cv_accuracy": 0.8389,
-          "cv_accuracy_std": 0.0471,
+          "cv_macro_f1": 0.6962,
+          "cv_macro_f1_std": 0.075,
+          "cv_accuracy": 0.8482,
+          "cv_accuracy_std": 0.0298,
           "grid_size": 1,
-          "test_macro_f1": 0.8793,
-          "test_accuracy": 0.9315
+          "test_macro_f1": 0.766,
+          "test_accuracy": 0.863
         }
       ],
-      "best_model": "Logistic Regression",
+      "text_only_families": [
+        {
+          "model": "Baseline (majority)",
+          "params": {
+            "strategy": "most_frequent"
+          },
+          "cv_macro_f1": 0.445,
+          "cv_macro_f1_std": 0.0031,
+          "cv_accuracy": 0.8019,
+          "cv_accuracy_std": 0.01,
+          "grid_size": 1,
+          "test_macro_f1": 0.4511,
+          "test_accuracy": 0.8219
+        },
+        {
+          "model": "Logistic Regression",
+          "params": {
+            "C": 10.0,
+            "class_weight": "balanced"
+          },
+          "cv_macro_f1": 0.6221,
+          "cv_macro_f1_std": 0.1314,
+          "cv_accuracy": 0.8069,
+          "cv_accuracy_std": 0.0543,
+          "grid_size": 4,
+          "test_macro_f1": 0.7203,
+          "test_accuracy": 0.8219
+        },
+        {
+          "model": "Linear SVM",
+          "params": {
+            "C": 1.0,
+            "class_weight": "balanced"
+          },
+          "cv_macro_f1": 0.6221,
+          "cv_macro_f1_std": 0.1314,
+          "cv_accuracy": 0.8069,
+          "cv_accuracy_std": 0.0543,
+          "grid_size": 4,
+          "test_macro_f1": 0.7349,
+          "test_accuracy": 0.8356
+        },
+        {
+          "model": "Random Forest",
+          "params": {
+            "n_estimators": 200,
+            "min_samples_leaf": 3,
+            "class_weight": "balanced_subsample"
+          },
+          "cv_macro_f1": 0.5677,
+          "cv_macro_f1_std": 0.1115,
+          "cv_accuracy": 0.8021,
+          "cv_accuracy_std": 0.0416,
+          "grid_size": 2,
+          "test_macro_f1": 0.6724,
+          "test_accuracy": 0.8082
+        },
+        {
+          "model": "Complement NB",
+          "params": {
+            "alpha": 0.1
+          },
+          "cv_macro_f1": 0.6252,
+          "cv_macro_f1_std": 0.0991,
+          "cv_accuracy": 0.7424,
+          "cv_accuracy_std": 0.0818,
+          "grid_size": 3,
+          "test_macro_f1": 0.6549,
+          "test_accuracy": 0.7534
+        },
+        {
+          "model": "Gradient Boosting",
+          "params": {
+            "n_estimators": 150,
+            "learning_rate": 0.1,
+            "max_depth": 2,
+            "subsample": 0.8,
+            "max_features": "sqrt",
+            "sample_weight": "balanced"
+          },
+          "cv_macro_f1": 0.5699,
+          "cv_macro_f1_std": 0.1229,
+          "cv_accuracy": 0.7793,
+          "cv_accuracy_std": 0.0644,
+          "grid_size": 1,
+          "test_macro_f1": 0.7198,
+          "test_accuracy": 0.8082
+        }
+      ],
+      "best_model": "Linear SVM",
       "best_params": {
-        "C": 10.0,
+        "C": 1.0,
         "class_weight": "balanced"
       },
       "best_cv_macro_f1": 0.8524,
       "test": {
-        "accuracy": 0.9041,
-        "macro_f1": 0.8194,
+        "accuracy": 0.9178,
+        "macro_f1": 0.8596,
         "baseline_accuracy": 0.8219,
         "baseline_macro_f1": 0.4511,
         "per_class": [
           {
             "class": "No",
-            "precision": 0.921,
-            "recall": 0.967,
-            "f1": 0.943,
+            "precision": 0.95,
+            "recall": 0.95,
+            "f1": 0.95,
             "support": 60
           },
           {
             "class": "Yes",
-            "precision": 0.8,
-            "recall": 0.615,
-            "f1": 0.696,
+            "precision": 0.769,
+            "recall": 0.769,
+            "f1": 0.769,
             "support": 13
           }
         ],
         "confusion_matrix": [
           [
-            58,
-            2
+            57,
+            3
           ],
           [
-            5,
-            8
+            3,
+            10
           ]
         ]
+      },
+      "context_comparison": {
+        "baseline": {
+          "cv_macro_f1": 0.445,
+          "test_macro_f1": 0.4511,
+          "test_macro_f1_no_context": 0.4511
+        },
+        "text_only": {
+          "model": "Complement NB",
+          "params": {
+            "alpha": 0.1
+          },
+          "cv_macro_f1": 0.6252,
+          "cv_macro_f1_std": 0.0991,
+          "test_macro_f1": 0.6549,
+          "test_macro_f1_no_context": 0.6549
+        },
+        "full_no_dropout": {
+          "model": "Linear SVM",
+          "cv_macro_f1": 0.8354,
+          "cv_macro_f1_std": 0.0553,
+          "test_macro_f1": 0.8194,
+          "test_macro_f1_no_context": 0.159
+        },
+        "full_dropout": {
+          "model": "Linear SVM",
+          "cv_macro_f1": 0.8524,
+          "cv_macro_f1_std": 0.0339,
+          "test_macro_f1": 0.8596,
+          "test_macro_f1_no_context": 0.6067
+        }
       },
       "lr_top_features": {
         "No": [
           {
             "feature": "Relationship = New Friend",
-            "weight": 2.5292
+            "weight": 2.1221
           },
           {
             "feature": "Relationship = Friend",
-            "weight": 2.3246
+            "weight": 2.0609
           },
           {
             "feature": "Invitation Type = Meeting",
-            "weight": 1.7705
-          },
-          {
-            "feature": "Relationship = Best Friend",
-            "weight": 1.2268
-          },
-          {
-            "feature": "Invitation Type = Badminton",
-            "weight": 1.1873
-          },
-          {
-            "feature": "Context = Pre-Exam",
-            "weight": 1.0213
-          },
-          {
-            "feature": "Context = Night",
-            "weight": 0.9476
+            "weight": 1.2906
           },
           {
             "feature": "Context = Tired",
-            "weight": 0.9253
+            "weight": 0.9473
+          },
+          {
+            "feature": "Context = Night",
+            "weight": 0.933
+          },
+          {
+            "feature": "word \"dinner\"",
+            "weight": 0.8826
+          },
+          {
+            "feature": "Context = Pre-Exam",
+            "weight": 0.8696
+          },
+          {
+            "feature": "Invitation Type = Gaming",
+            "weight": 0.783
           }
         ],
         "Yes": [
           {
             "feature": "Relationship = Girlfriend",
-            "weight": 3.9639
+            "weight": 3.3031
           },
           {
             "feature": "Relationship = Romantic Interest",
-            "weight": 3.4688
+            "weight": 2.594
           },
           {
             "feature": "hype_ord",
-            "weight": 2.6726
+            "weight": 2.3764
           },
           {
             "feature": "importance_ord",
-            "weight": 2.3197
-          },
-          {
-            "feature": "Invitation Type = Chatting",
-            "weight": 1.573
+            "weight": 1.5335
           },
           {
             "feature": "Context = Late",
-            "weight": 1.3392
+            "weight": 1.2766
+          },
+          {
+            "feature": "Invitation Type = Chatting",
+            "weight": 1.0758
           },
           {
             "feature": "word \"go gyubee\"",
-            "weight": 1.1376
+            "weight": 0.9467
           },
           {
-            "feature": "Invitation Type = Favor",
-            "weight": 1.097
+            "feature": "Context = Study",
+            "weight": 0.9196
           }
         ]
       },
       "rf_permutation_importance": [
         {
           "feature": "Incoming Msg",
-          "mean": 0.2295,
-          "std": 0.0479
+          "mean": 0.2198,
+          "std": 0.0563
         },
         {
           "feature": "Relationship",
-          "mean": 0.1503,
-          "std": 0.0394
-        },
-        {
-          "feature": "hype_ord",
-          "mean": 0.0858,
-          "std": 0.0131
+          "mean": 0.124,
+          "std": 0.0209
         },
         {
           "feature": "importance_ord",
-          "mean": 0.0758,
-          "std": 0.0137
+          "mean": 0.0604,
+          "std": 0.0139
         },
         {
           "feature": "Context",
-          "mean": 0.0591,
-          "std": 0.0281
-        },
-        {
-          "feature": "log_cost",
-          "mean": 0.0421,
-          "std": 0.0147
-        },
-        {
-          "feature": "Invitation Type",
-          "mean": 0.0116,
-          "std": 0.0095
-        },
-        {
-          "feature": "log_event_size",
-          "mean": 0.0062,
-          "std": 0.0124
+          "mean": 0.0396,
+          "std": 0.0084
         },
         {
           "feature": "has_cost",
-          "mean": 0.0039,
-          "std": 0.0077
+          "mean": 0.0331,
+          "std": 0.0182
+        },
+        {
+          "feature": "Invitation Type",
+          "mean": 0.0296,
+          "std": 0.0162
+        },
+        {
+          "feature": "hype_ord",
+          "mean": 0.026,
+          "std": 0.0171
+        },
+        {
+          "feature": "log_cost",
+          "mean": 0.0235,
+          "std": 0.0225
+        },
+        {
+          "feature": "log_event_size",
+          "mean": 0.0131,
+          "std": 0.0161
+        },
+        {
+          "feature": "Time",
+          "mean": 0.0066,
+          "std": 0.0131
         },
         {
           "feature": "Status",
           "mean": 0.0,
           "std": 0.0
-        },
-        {
-          "feature": "Time",
-          "mean": -0.0165,
-          "std": 0.0082
         }
       ]
     }
   },
+  "message_type": {
+    "counts": {
+      "Invitation": 250,
+      "Request/Favor": 37,
+      "Question": 2,
+      "Statement-News": 0,
+      "Statement-Emotional": 0,
+      "Banter/Joke": 1,
+      "Greeting/Check-in": 0
+    },
+    "learnable": [
+      "Invitation",
+      "Request/Favor"
+    ],
+    "min_examples": 8,
+    "threshold": 0.6,
+    "status": "classifier + rule fallback",
+    "families": [
+      {
+        "model": "Baseline (majority)",
+        "cv_macro_f1": 0.4625,
+        "cv_macro_f1_std": 0.0
+      },
+      {
+        "model": "Logistic Regression (C=1.0)",
+        "cv_macro_f1": 0.9013,
+        "cv_macro_f1_std": 0.0426
+      },
+      {
+        "model": "Logistic Regression (C=3.0)",
+        "cv_macro_f1": 0.9059,
+        "cv_macro_f1_std": 0.0394
+      },
+      {
+        "model": "Logistic Regression (C=10.0)",
+        "cv_macro_f1": 0.9059,
+        "cv_macro_f1_std": 0.0394
+      },
+      {
+        "model": "Linear SVM (C=0.1)",
+        "cv_macro_f1": 0.9103,
+        "cv_macro_f1_std": 0.0465
+      },
+      {
+        "model": "Linear SVM (C=0.3)",
+        "cv_macro_f1": 0.9145,
+        "cv_macro_f1_std": 0.0279
+      },
+      {
+        "model": "Linear SVM (C=1.0)",
+        "cv_macro_f1": 0.9235,
+        "cv_macro_f1_std": 0.0299
+      }
+    ],
+    "best_model": "Linear SVM (C=1.0)",
+    "best_cv_macro_f1": 0.9235,
+    "test_macro_f1": 0.8884,
+    "test_baseline_macro_f1": 0.4745,
+    "test_accuracy": 0.9583,
+    "test_classes": [
+      "Invitation",
+      "Request/Favor"
+    ],
+    "confusion_matrix": [
+      [
+        63,
+        2
+      ],
+      [
+        1,
+        6
+      ]
+    ],
+    "end_to_end_accuracy": 0.9726,
+    "fallback_rate": 0.0685,
+    "n_test": 73
+  },
+  "reaction": {
+    "n_rows": 0,
+    "counts": {
+      "Hype": 0,
+      "Sympathy": 0,
+      "Ask Follow-up": 0,
+      "Tease": 0,
+      "Agree/Opinion": 0,
+      "Short Acknowledge": 0
+    },
+    "min_rows": 30,
+    "eligible": [],
+    "status": "rules only \u2014 0 real statement rows; a class needs 30+ rows and at least 2 classes must qualify"
+  },
   "retrieval": {
     "weights": {
       "msg": 1.0,
-      "context": 0.0,
+      "context": 0.2,
       "style": 0.1,
-      "length": 0.0,
+      "length": 0.1,
       "group": 0.2,
       "specific": 0.8
     },
@@ -1606,58 +2179,73 @@
     "objective": "reply_similarity + 0.25*(style_match + length_match)",
     "train": {
       "tuned": {
-        "reply_similarity": 0.1202,
-        "style_match": 0.6912,
-        "length_match": 0.8111,
-        "decision_match": 0.8249
+        "reply_similarity": 0.1061,
+        "style_match": 0.7327,
+        "length_match": 0.7972,
+        "decision_match": 0.7604
       },
       "v1": {
-        "reply_similarity": 0.1131,
+        "reply_similarity": 0.1012,
         "style_match": 0.6129,
-        "length_match": 0.6959,
-        "decision_match": 0.8249
+        "length_match": 0.6774,
+        "decision_match": 0.7604
       },
-      "objective": 0.4958
+      "objective": 0.4886
     },
     "test": {
       "random": {
-        "reply_similarity": 0.0645,
-        "style_match": 0.5163,
-        "length_match": 0.6821,
-        "decision_match": 0.7671
+        "reply_similarity": 0.0679,
+        "style_match": 0.5331,
+        "length_match": 0.6964,
+        "decision_match": 0.8082
       },
       "v1": {
-        "reply_similarity": 0.0405,
-        "style_match": 0.5479,
-        "length_match": 0.6986,
-        "decision_match": 0.7671
+        "reply_similarity": 0.042,
+        "style_match": 0.5616,
+        "length_match": 0.7123,
+        "decision_match": 0.8082
       },
       "tuned": {
-        "reply_similarity": 0.0747,
-        "style_match": 0.726,
-        "length_match": 0.8493,
-        "decision_match": 0.7671
+        "reply_similarity": 0.0806,
+        "style_match": 0.7534,
+        "length_match": 0.8356,
+        "decision_match": 0.8082
+      },
+      "tuned_no_type": {
+        "reply_similarity": 0.0805,
+        "style_match": 0.7534,
+        "length_match": 0.8356,
+        "decision_match": 0.8082
       }
     },
     "n_test": 73,
     "examples": [
       {
+        "id": 1,
+        "incoming": "Hiii, would you like to come to my birthday party?",
+        "sean": "Ofc i would buddy",
+        "v1": "Yea",
+        "tuned": "Sure",
+        "v1_sim": 0.0,
+        "tuned_sim": 0.0
+      },
+      {
         "id": 3,
         "incoming": "If you want, we can talk somewhere",
         "sean": "Ahh yeah sure, that sounds good",
         "v1": "Yeah sure, i'll carry you lol",
-        "tuned": "Yeah of course, I love hotpot",
+        "tuned": "Ofc, let me call you",
         "v1_sim": 0.219,
-        "tuned_sim": 0.108
+        "tuned_sim": 0.013
       },
       {
-        "id": 6,
-        "incoming": "Wanna eat with us after class?",
-        "sean": "Sounds good",
-        "v1": "Maybe this weekend, I have class during the week",
-        "tuned": "Yes I do but maybe next time",
-        "v1_sim": 0.011,
-        "tuned_sim": 0.004
+        "id": 9,
+        "incoming": "Gym at 6?",
+        "sean": "Yessir",
+        "v1": "Sure thing",
+        "tuned": "Yea",
+        "v1_sim": 0.0,
+        "tuned_sim": 0.05
       },
       {
         "id": 10,
@@ -1667,6 +2255,24 @@
         "tuned": "Out",
         "v1_sim": 0.044,
         "tuned_sim": 0.005
+      },
+      {
+        "id": 11,
+        "incoming": "Are you free now?",
+        "sean": "Omw",
+        "v1": "Ye",
+        "tuned": "Yeah",
+        "v1_sim": 0.0,
+        "tuned_sim": 0.0
+      },
+      {
+        "id": 25,
+        "incoming": "Are you busy? Can I call u?",
+        "sean": "I'm out rn, can i call u later?",
+        "v1": "Kk",
+        "tuned": "Sure",
+        "v1_sim": 0.0,
+        "tuned_sim": 0.0
       },
       {
         "id": 27,
@@ -1699,35 +2305,35 @@
         "id": 36,
         "incoming": "Wanna watch sunrise?",
         "sean": "Maybe somethin else",
-        "v1": "Sry, I'm sick, how about next weekend after I get better.",
-        "tuned": "Maybe this weekend, I have class during the week",
-        "v1_sim": 0.011,
-        "tuned_sim": 0.172
+        "v1": "No",
+        "tuned": "No, I got 6 projects to do",
+        "v1_sim": 0.0,
+        "tuned_sim": 0.0
       },
       {
         "id": 38,
         "incoming": "There's free play for our club, martin is coming too.",
         "sean": "K, omw",
         "v1": "Yeah that sounds cool, why not",
-        "tuned": "Ye",
+        "tuned": "kk",
         "v1_sim": 0.003,
-        "tuned_sim": 0.0
+        "tuned_sim": 0.035
       },
       {
-        "id": 44,
-        "incoming": "We should do something before final exam",
-        "sean": "Can't, I got exams and proj",
-        "v1": "Sorry my printer is running low on ink",
-        "tuned": "I cant bro, got exam",
-        "v1_sim": 0.022,
-        "tuned_sim": 0.303
+        "id": 75,
+        "incoming": "Let's go to Etobicoke and play there",
+        "sean": "Nah, it cost wayy too much",
+        "v1": "I have 2 meetings on Friday",
+        "tuned": "Not really, wanna chill",
+        "v1_sim": 0.012,
+        "tuned_sim": 0.042
       },
       {
         "id": 79,
         "incoming": "Are you free? Do you want to try that place again?",
         "sean": "Yeah",
         "v1": "Lmfao, I wasnt the one that suggested it, but lowkey it was kinda dogsh*t",
-        "tuned": "Sure ofc",
+        "tuned": "Bet",
         "v1_sim": 0.0,
         "tuned_sim": 0.0
       },
@@ -1736,9 +2342,9 @@
         "incoming": "Sean, r u on campus? hello, I was gonna ask if you wanted to grab dinner",
         "sean": "I'm going to dt rn, sryyy, can we do tomorrow instead?",
         "v1": "yea bro i got exam but who cares lol, I'm HIM",
-        "tuned": "ok",
+        "tuned": "Sure",
         "v1_sim": 0.104,
-        "tuned_sim": 0.0
+        "tuned_sim": 0.007
       },
       {
         "id": 97,
@@ -1763,9 +2369,18 @@
         "incoming": "Wanna grab food? I wanna learn about your career plans",
         "sean": "Sure",
         "v1": "Why not, let's go",
-        "tuned": "Should be, what time tho?",
+        "tuned": "Sure thing",
         "v1_sim": 0.0,
-        "tuned_sim": 0.012
+        "tuned_sim": 0.536
+      },
+      {
+        "id": 129,
+        "incoming": "Meeting this tuesday?",
+        "sean": "Cant, i have class",
+        "v1": "I can't, got a presentation",
+        "tuned": "Nah, busy today.",
+        "v1_sim": 0.103,
+        "tuned_sim": 0.003
       },
       {
         "id": 130,
@@ -1790,27 +2405,45 @@
         "incoming": "Could you accompany me to pick up something important tonight? I don't want to go alone.",
         "sean": "Sure",
         "v1": "yeah bro go ahead",
-        "tuned": "Ye why not",
+        "tuned": "Yea",
         "v1_sim": 0.0,
-        "tuned_sim": 0.008
+        "tuned_sim": 0.0
+      },
+      {
+        "id": 150,
+        "incoming": "can you share 3500 notes if you got any?",
+        "sean": "Sent",
+        "v1": "there",
+        "tuned": "kk",
+        "v1_sim": 0.0,
+        "tuned_sim": 0.0
+      },
+      {
+        "id": 156,
+        "incoming": "Library?",
+        "sean": "Have class",
+        "v1": "Nah, busy today.",
+        "tuned": "Cant, i have class",
+        "v1_sim": 0.0,
+        "tuned_sim": 0.759
       },
       {
         "id": 161,
         "incoming": "Would you be able to stop by my office this afternoon?",
         "sean": "I will be there sir",
         "v1": "Sure, meeting at Aroma sounds good if that still works",
-        "tuned": "Sounds good, I'll see you at aroma",
+        "tuned": "Understood, I will be there",
         "v1_sim": 0.051,
-        "tuned_sim": 0.05
+        "tuned_sim": 0.577
       },
       {
         "id": 166,
         "incoming": "Are you available for a Zoom meeting next Monday at 2pm? Also, can you please share a copy of your transcripts and your CV before we meet?",
         "sean": "I will be available for the Zoom meeting on Monday at 2pm. The requested CV and transcripts are attached.",
         "v1": "Tuesday 1pm sounds good to me. Thanks for the opportunity!",
-        "tuned": "Sounds good, I'll be there",
+        "tuned": "Sounds good, thank you for the opportunity",
         "v1_sim": 0.154,
-        "tuned_sim": 0.104
+        "tuned_sim": 0.153
       },
       {
         "id": 171,
@@ -1822,13 +2455,22 @@
         "tuned_sim": 0.019
       },
       {
+        "id": 174,
+        "incoming": "We booked a study room tonight to go through practice questions. Wanna join?",
+        "sean": "Ye",
+        "v1": "Sure",
+        "tuned": "Sure",
+        "v1_sim": 0.02,
+        "tuned_sim": 0.02
+      },
+      {
         "id": 179,
         "incoming": "Is there a place on campus that we can drink beer?",
         "sean": "Yeah there is",
-        "v1": "Sureee",
-        "tuned": "K, omw",
-        "v1_sim": 0.013,
-        "tuned_sim": 0.0
+        "v1": "Bett",
+        "tuned": "Sure sounds good",
+        "v1_sim": 0.0,
+        "tuned_sim": 0.027
       },
       {
         "id": 192,
@@ -1844,9 +2486,9 @@
         "incoming": "Wanna hangout at markham?",
         "sean": "Can't this weekend, I have a date with a girl",
         "v1": "Sry, I'm sick, how about next weekend after I get better.",
-        "tuned": "Maybe this weekend, I have class during the week",
+        "tuned": "I will be there but late",
         "v1_sim": 0.165,
-        "tuned_sim": 0.393
+        "tuned_sim": 0.108
       },
       {
         "id": 209,
@@ -1871,18 +2513,27 @@
         "incoming": "Are you on campus? Can we meet, i need to tell you something in person",
         "sean": "ok",
         "v1": "Alr u owe me u fu*ker",
-        "tuned": "Yeah ok",
+        "tuned": "Sure",
         "v1_sim": 0.009,
-        "tuned_sim": 0.776
+        "tuned_sim": 0.0
+      },
+      {
+        "id": 237,
+        "incoming": "workout hallo?",
+        "sean": "Come",
+        "v1": "yes",
+        "tuned": "Yea",
+        "v1_sim": 0.0,
+        "tuned_sim": 0.0
       },
       {
         "id": 241,
         "incoming": "i'm down for keg idc. Can we do 6:30? Allo is boss man here",
         "sean": "Yes , 6:30 sounds good",
         "v1": "yeah bro we must be tripping hard before class but why tf not",
-        "tuned": "Kk",
+        "tuned": "Yea",
         "v1_sim": 0.011,
-        "tuned_sim": 0.0
+        "tuned_sim": 0.03
       },
       {
         "id": 245,
@@ -1897,9 +2548,9 @@
         "id": 249,
         "incoming": "I really need a talk in person tonight. can you come?",
         "sean": "Alr u owe me u fu*ker",
-        "v1": "yeah bro go ahead",
-        "tuned": "ok",
-        "v1_sim": 0.004,
+        "v1": "K",
+        "tuned": "Sure",
+        "v1_sim": 0.0,
         "tuned_sim": 0.009
       },
       {
@@ -1907,9 +2558,9 @@
         "incoming": "Do you want to watch Deapool?",
         "sean": "I cant but we can later tho",
         "v1": "I'm going to dt rn, sryyy, can we do tomorrow instead?",
-        "tuned": "I'm out rn, can i call u later?",
+        "tuned": "Later, let me sleep",
         "v1_sim": 0.174,
-        "tuned_sim": 0.39
+        "tuned_sim": 0.231
       },
       {
         "id": 256,
@@ -1925,9 +2576,18 @@
         "incoming": "Halo, would you like to gym with me at ymca at vmc :)",
         "sean": "Yea",
         "v1": "Ofc i would buddy",
-        "tuned": "Yes",
+        "tuned": "Yessir",
         "v1_sim": 0.0,
-        "tuned_sim": 0.085
+        "tuned_sim": 0.05
+      },
+      {
+        "id": 268,
+        "incoming": "Rank up!",
+        "sean": "Exam tmr, i cant",
+        "v1": "Yessir, I'm busy today but we can do Friday or Saturday.",
+        "tuned": "I cant but we can later tho",
+        "v1_sim": 0.067,
+        "tuned_sim": 0.298
       },
       {
         "id": 269,
@@ -1943,7 +2603,7 @@
         "incoming": "can u send me ur notes for class",
         "sean": "there",
         "v1": "Sent",
-        "tuned": "K",
+        "tuned": "Alr",
         "v1_sim": 0.0,
         "tuned_sim": 0.0
       },
@@ -1961,30 +2621,10 @@
         "incoming": "Hi Xiaozhan, Should we have a quick 30 min touch base at Aroma today before class?",
         "sean": "Sounds good, I'll be there",
         "v1": "Tuesday 1pm sounds good to me. Thanks for the opportunity!",
-        "tuned": "Understood, I will be there",
+        "tuned": "Sounds good, thank you for the opportunity",
         "v1_sim": 0.233,
-        "tuned_sim": 0.413
-      },
-      {
-        "id": 286,
-        "incoming": "Seanny plan a night to chill for Bella and I for tn after 8. Why r we all home we fun",
-        "sean": "im out for the night",
-        "v1": "Sure thing",
-        "tuned": "alr",
-        "v1_sim": 0.022,
-        "tuned_sim": 0.012
+        "tuned_sim": 0.332
       }
-    ],
-    "intent_check": {
-      "n": 290,
-      "invitation": 289,
-      "other": [
-        {
-          "msg": "earl's 6:30 - 7 lol, im rage drinking",
-          "intent": "statement",
-          "subtype": "banter"
-        }
-      ]
-    }
+    ]
   }
 }
