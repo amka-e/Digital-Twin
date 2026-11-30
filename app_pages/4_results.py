@@ -60,3 +60,53 @@ for tab, (key, t) in zip(tabs, metrics["targets"].items()):
         st.plotly_chart(perm_fig(t["rf_permutation_importance"]), width="stretch", key=f"perm_{key}")
         st.caption("Permutation importance shuffles one input column at a time and measures how much test macro-F1 "
                    "drops. Near-zero or negative bars mean that column is not helping on this small test set.")
+
+# ---------------- reply retrieval quality ----------------
+st.divider()
+st.subheader("Does the twin answer like Sean?")
+ret = metrics.get("retrieval")
+if not ret:
+    st.info("Retrain the models to compute reply-retrieval scores.")
+else:
+    import plotly.graph_objects as go
+
+    from src.ui import AMBER, SLATE, _style
+
+    names = {"random": "Random reply (same predicted Decision)", "v1": "v1: group + message similarity",
+             "tuned": "v2: tuned hybrid ranking"}
+    colors = {"random": "#CBD5E1", "v1": SLATE, "tuned": INDIGO}
+    measures = [("reply_similarity", "Reply text similarity"), ("style_match", "Same style"),
+                ("length_match", "Same length"), ("decision_match", "Same decision")]
+    fig = go.Figure()
+    for k in ("random", "v1", "tuned"):
+        vals = [ret["test"][k][m] for m, _ in measures]
+        fig.add_bar(name=names[k], x=[lbl for _, lbl in measures], y=vals, marker_color=colors[k],
+                    text=[f"{v:.2f}" for v in vals], textposition="outside", cliponaxis=False)
+    fig = _style(fig, 340)
+    fig.update_layout(barmode="group", showlegend=True, legend=dict(orientation="h", y=-0.15, x=0))
+    fig.update_yaxes(range=[0, 1.05])
+    a, b = st.columns([1.4, 1])
+    a.plotly_chart(fig, width="stretch", key="retrieval_cmp")
+    w = ret["weights"]
+    b.markdown(
+        f"Scored on the **{ret['n_test']} held-out rows**: for each, the twin retrieves a reply (never the row's "
+        "own) and we compare it with what Sean actually wrote.\n\n"
+        f"**v2 ranking** = {w['msg']:g}×message similarity + {w['context']:g}×context match + "
+        f"{w['style']:g}×predicted style + {w['length']:g}×predicted length + {w['group']:g}×same group "
+        f"− **{w['specific']:g}×too-specific details**. Weights were chosen from {ret['grid_size']} combinations "
+        "on training rows only.\n\n"
+        "The biggest gain comes from the *specificity* penalty: Sean mostly sends short, reusable replies "
+        "(“Sure”, “Kk”, “Yeah ofc”), so a past reply full of details from another conversation "
+        "(“my printer is running low on ink”) rarely sounds right.")
+    st.caption("Reply text similarity is low for every method (Sean's real replies are short and varied), so read it "
+               "relative to the random baseline. The decision match is the same for all three because they all use "
+               "the predicted Decision.")
+    with st.expander(f"Held-out messages where v1 and v2 picked different replies ({len(ret['examples'])})"):
+        ex = pd.DataFrame(ret["examples"])[["incoming", "sean", "v1", "tuned", "v1_sim", "tuned_sim"]]
+        ex.columns = ["Incoming", "Sean actually said", "v1 reply", "v2 reply", "v1 sim", "v2 sim"]
+        st.dataframe(ex, hide_index=True, width="stretch")
+    ic = ret["intent_check"]
+    st.caption(f"Intent rules: {ic['invitation']}/{ic['n']} dataset messages are detected as invitations/requests — "
+               "the dataset has no plain statements, which is why statements use a separate reply bank. "
+               + ("Disagreements: " + "; ".join(f"“{o['msg']}” → {o['subtype']}" for o in ic["other"])
+                  if ic["other"] else ""))

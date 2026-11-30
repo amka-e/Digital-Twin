@@ -5,6 +5,7 @@ import streamlit as st
 
 from src.data import ROOT
 from src.models import N_FOLDS, SEED, TEST_SIZE, model_grid, train_all
+from src.reply_eval import tune_and_evaluate
 from src.report import write_results_md
 from src.ui import active_data_path, get_data, get_metrics, header
 
@@ -33,7 +34,8 @@ if st.button("Retrain all models", type="primary", icon=":material/refresh:"):
         def progress(frac, msg):
             bar.progress(min(frac, 1.0), text=msg)
             status.write(msg)
-        metrics = train_all(df, data_path=path, progress=progress)
+        metrics = train_all(df, data_path=path, progress=lambda f, m: progress(f * 0.92, m))
+        metrics = tune_and_evaluate(df, metrics, progress=lambda f, m: progress(0.92 + 0.08 * f, m))
         write_results_md(metrics)
         status.update(label=f"Done in {metrics['meta']['train_seconds']} s", state="complete")
     st.cache_data.clear()

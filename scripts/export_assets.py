@@ -147,6 +147,29 @@ def pipeline_diagram():
     save(fig, "pipeline_diagram.png")
 
 
+def reply_quality(metrics):
+    ret = metrics.get("retrieval")
+    if not ret:
+        return
+    names = {"random": "Random reply", "v1": "v1: group + message sim", "tuned": "v2: tuned hybrid ranking"}
+    colors = {"random": "#CBD5E1", "v1": "#64748B", "tuned": INDIGO}
+    measures = [("reply_similarity", "Reply text similarity"), ("style_match", "Same style"),
+                ("length_match", "Same length")]
+    fig, ax = plt.subplots(figsize=(9, 4.2))
+    x = np.arange(len(measures))
+    for n, k in enumerate(("random", "v1", "tuned")):
+        vals = [ret["test"][k][m] for m, _ in measures]
+        bars = ax.bar(x + (n - 1) * 0.27, vals, 0.27, color=colors[k], label=names[k])
+        ax.bar_label(bars, fmt="%.2f", padding=2, fontsize=9, color=INK)
+    ax.set_xticks(x, [lbl for _, lbl in measures])
+    ax.set_ylim(0, 1.05)
+    ax.grid(axis="y", color=GRID)
+    ax.set_axisbelow(True)
+    ax.legend(frameon=False, loc="upper left", fontsize=9)
+    ax.set_title(f"Does the twin answer like Sean? (held-out messages, n={ret['n_test']})")
+    save(fig, "reply_quality.png")
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     metrics = load_metrics()
@@ -158,6 +181,7 @@ def main():
     confusion_matrices(metrics)
     top_features(metrics)
     pipeline_diagram()
+    reply_quality(metrics)
 
 
 if __name__ == "__main__":

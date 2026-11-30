@@ -1,6 +1,6 @@
 {
   "meta": {
-    "trained_at": "2026-11-30T22:13:18+00:00",
+    "trained_at": "2026-11-30T22:58:34+00:00",
     "seed": 42,
     "test_size": 0.25,
     "n_folds": 5,
@@ -304,7 +304,7 @@
     "data_path": "data\\Digital_Twin_Dataset_1.xlsx",
     "sklearn_version": "1.7.2",
     "n_configs_per_target": 15,
-    "train_seconds": 56.1
+    "train_seconds": 41.4
   },
   "targets": {
     "decision": {
@@ -1589,6 +1589,400 @@
           "feature": "Time",
           "mean": -0.0165,
           "std": 0.0082
+        }
+      ]
+    }
+  },
+  "retrieval": {
+    "weights": {
+      "msg": 1.0,
+      "context": 0.0,
+      "style": 0.1,
+      "length": 0.0,
+      "group": 0.2,
+      "specific": 0.8
+    },
+    "grid_size": 216,
+    "objective": "reply_similarity + 0.25*(style_match + length_match)",
+    "train": {
+      "tuned": {
+        "reply_similarity": 0.1202,
+        "style_match": 0.6912,
+        "length_match": 0.8111,
+        "decision_match": 0.8249
+      },
+      "v1": {
+        "reply_similarity": 0.1131,
+        "style_match": 0.6129,
+        "length_match": 0.6959,
+        "decision_match": 0.8249
+      },
+      "objective": 0.4958
+    },
+    "test": {
+      "random": {
+        "reply_similarity": 0.0645,
+        "style_match": 0.5163,
+        "length_match": 0.6821,
+        "decision_match": 0.7671
+      },
+      "v1": {
+        "reply_similarity": 0.0405,
+        "style_match": 0.5479,
+        "length_match": 0.6986,
+        "decision_match": 0.7671
+      },
+      "tuned": {
+        "reply_similarity": 0.0747,
+        "style_match": 0.726,
+        "length_match": 0.8493,
+        "decision_match": 0.7671
+      }
+    },
+    "n_test": 73,
+    "examples": [
+      {
+        "id": 3,
+        "incoming": "If you want, we can talk somewhere",
+        "sean": "Ahh yeah sure, that sounds good",
+        "v1": "Yeah sure, i'll carry you lol",
+        "tuned": "Yeah of course, I love hotpot",
+        "v1_sim": 0.219,
+        "tuned_sim": 0.108
+      },
+      {
+        "id": 6,
+        "incoming": "Wanna eat with us after class?",
+        "sean": "Sounds good",
+        "v1": "Maybe this weekend, I have class during the week",
+        "tuned": "Yes I do but maybe next time",
+        "v1_sim": 0.011,
+        "tuned_sim": 0.004
+      },
+      {
+        "id": 10,
+        "incoming": "There's drop-in tn, wanna play?",
+        "sean": "Sry I have class tn, maybe next time tho",
+        "v1": "Drop-ins are crazy these days, packed with ppl, where they even come from? Anyway, I'm playing off campus",
+        "tuned": "Out",
+        "v1_sim": 0.044,
+        "tuned_sim": 0.005
+      },
+      {
+        "id": 27,
+        "incoming": "Can we try some Tanghulu? The strawberry one",
+        "sean": "Okie, we can do that",
+        "v1": "Oh? First time someone asks me to try Shanghainese food togehter, ru sure ur up for it?",
+        "tuned": "Yeah ofc, coming",
+        "v1_sim": 0.021,
+        "tuned_sim": 0.013
+      },
+      {
+        "id": 33,
+        "incoming": "There's drop-in tmr, u wanna come?",
+        "sean": "Drop-ins are crazy these days, packed with ppl, where they even come from? Anyway, I'm playing off campus",
+        "v1": "I can't, got a presentation",
+        "tuned": "Out",
+        "v1_sim": 0.044,
+        "tuned_sim": 0.004
+      },
+      {
+        "id": 35,
+        "incoming": "Time to rank up",
+        "sean": "Cant, im literally in class",
+        "v1": "Sry been super busy lately, but yeah we should study, how about another day and we do it.",
+        "tuned": "I cant but we can later tho",
+        "v1_sim": 0.028,
+        "tuned_sim": 0.202
+      },
+      {
+        "id": 36,
+        "incoming": "Wanna watch sunrise?",
+        "sean": "Maybe somethin else",
+        "v1": "Sry, I'm sick, how about next weekend after I get better.",
+        "tuned": "Maybe this weekend, I have class during the week",
+        "v1_sim": 0.011,
+        "tuned_sim": 0.172
+      },
+      {
+        "id": 38,
+        "incoming": "There's free play for our club, martin is coming too.",
+        "sean": "K, omw",
+        "v1": "Yeah that sounds cool, why not",
+        "tuned": "Ye",
+        "v1_sim": 0.003,
+        "tuned_sim": 0.0
+      },
+      {
+        "id": 44,
+        "incoming": "We should do something before final exam",
+        "sean": "Can't, I got exams and proj",
+        "v1": "Sorry my printer is running low on ink",
+        "tuned": "I cant bro, got exam",
+        "v1_sim": 0.022,
+        "tuned_sim": 0.303
+      },
+      {
+        "id": 79,
+        "incoming": "Are you free? Do you want to try that place again?",
+        "sean": "Yeah",
+        "v1": "Lmfao, I wasnt the one that suggested it, but lowkey it was kinda dogsh*t",
+        "tuned": "Sure ofc",
+        "v1_sim": 0.0,
+        "tuned_sim": 0.0
+      },
+      {
+        "id": 95,
+        "incoming": "Sean, r u on campus? hello, I was gonna ask if you wanted to grab dinner",
+        "sean": "I'm going to dt rn, sryyy, can we do tomorrow instead?",
+        "v1": "yea bro i got exam but who cares lol, I'm HIM",
+        "tuned": "ok",
+        "v1_sim": 0.104,
+        "tuned_sim": 0.0
+      },
+      {
+        "id": 97,
+        "incoming": "Do you want to go to Finch?",
+        "sean": "Kk",
+        "v1": "Okie Dokie",
+        "tuned": "ye lets go",
+        "v1_sim": 0.0,
+        "tuned_sim": 0.0
+      },
+      {
+        "id": 118,
+        "incoming": "Playing afternoon?",
+        "sean": "Ye",
+        "v1": "Yes! Just finished exams, gotta go at it again before I get fat lmfao",
+        "tuned": "Let's go",
+        "v1_sim": 0.022,
+        "tuned_sim": 0.0
+      },
+      {
+        "id": 122,
+        "incoming": "Wanna grab food? I wanna learn about your career plans",
+        "sean": "Sure",
+        "v1": "Why not, let's go",
+        "tuned": "Should be, what time tho?",
+        "v1_sim": 0.0,
+        "tuned_sim": 0.012
+      },
+      {
+        "id": 130,
+        "incoming": "u wanna get food? or did u eat alrdy",
+        "sean": "No, we can eat",
+        "v1": "Sure, yall pick this time",
+        "tuned": "Sure, what tho",
+        "v1_sim": 0.004,
+        "tuned_sim": 0.037
+      },
+      {
+        "id": 134,
+        "incoming": "Hey bro. Do you have a resume handy? I would like to study it",
+        "sean": "Yes",
+        "v1": "Yessir, I'm busy today but we can do Friday or Saturday.",
+        "tuned": "I cant but we can later tho",
+        "v1_sim": 0.057,
+        "tuned_sim": 0.0
+      },
+      {
+        "id": 140,
+        "incoming": "Could you accompany me to pick up something important tonight? I don't want to go alone.",
+        "sean": "Sure",
+        "v1": "yeah bro go ahead",
+        "tuned": "Ye why not",
+        "v1_sim": 0.0,
+        "tuned_sim": 0.008
+      },
+      {
+        "id": 161,
+        "incoming": "Would you be able to stop by my office this afternoon?",
+        "sean": "I will be there sir",
+        "v1": "Sure, meeting at Aroma sounds good if that still works",
+        "tuned": "Sounds good, I'll see you at aroma",
+        "v1_sim": 0.051,
+        "tuned_sim": 0.05
+      },
+      {
+        "id": 166,
+        "incoming": "Are you available for a Zoom meeting next Monday at 2pm? Also, can you please share a copy of your transcripts and your CV before we meet?",
+        "sean": "I will be available for the Zoom meeting on Monday at 2pm. The requested CV and transcripts are attached.",
+        "v1": "Tuesday 1pm sounds good to me. Thanks for the opportunity!",
+        "tuned": "Sounds good, I'll be there",
+        "v1_sim": 0.154,
+        "tuned_sim": 0.104
+      },
+      {
+        "id": 171,
+        "incoming": "Go today?",
+        "sean": "go",
+        "v1": "yeah, should be",
+        "tuned": "Let's get it",
+        "v1_sim": 0.0,
+        "tuned_sim": 0.019
+      },
+      {
+        "id": 179,
+        "incoming": "Is there a place on campus that we can drink beer?",
+        "sean": "Yeah there is",
+        "v1": "Sureee",
+        "tuned": "K, omw",
+        "v1_sim": 0.013,
+        "tuned_sim": 0.0
+      },
+      {
+        "id": 192,
+        "incoming": "Are you able to play now?",
+        "sean": "Getting on",
+        "v1": "Yeah",
+        "tuned": "Omw",
+        "v1_sim": 0.0,
+        "tuned_sim": 0.01
+      },
+      {
+        "id": 205,
+        "incoming": "Wanna hangout at markham?",
+        "sean": "Can't this weekend, I have a date with a girl",
+        "v1": "Sry, I'm sick, how about next weekend after I get better.",
+        "tuned": "Maybe this weekend, I have class during the week",
+        "v1_sim": 0.165,
+        "tuned_sim": 0.393
+      },
+      {
+        "id": 209,
+        "incoming": "Have you tried this sushi place, if not, do you want to try?",
+        "sean": "Yeah ofc, have you been there before? How is their cooking?",
+        "v1": "Hmmmmm no I have not, is it good? I'm down to go.",
+        "tuned": "Sure thing, that sounds good",
+        "v1_sim": 0.136,
+        "tuned_sim": 0.048
+      },
+      {
+        "id": 229,
+        "incoming": "Drop-in starts in an hour. You coming?",
+        "sean": "Nahh i cant, scholl",
+        "v1": "I just finished my exams, gonna hibernate next few days lol",
+        "tuned": "Out",
+        "v1_sim": 0.043,
+        "tuned_sim": 0.0
+      },
+      {
+        "id": 231,
+        "incoming": "Are you on campus? Can we meet, i need to tell you something in person",
+        "sean": "ok",
+        "v1": "Alr u owe me u fu*ker",
+        "tuned": "Yeah ok",
+        "v1_sim": 0.009,
+        "tuned_sim": 0.776
+      },
+      {
+        "id": 241,
+        "incoming": "i'm down for keg idc. Can we do 6:30? Allo is boss man here",
+        "sean": "Yes , 6:30 sounds good",
+        "v1": "yeah bro we must be tripping hard before class but why tf not",
+        "tuned": "Kk",
+        "v1_sim": 0.011,
+        "tuned_sim": 0.0
+      },
+      {
+        "id": 245,
+        "incoming": "u wanna get food thurs/weds? I still ower u",
+        "sean": "Sure, what tho",
+        "v1": "Thx i owe u",
+        "tuned": "ye",
+        "v1_sim": 0.019,
+        "tuned_sim": 0.0
+      },
+      {
+        "id": 249,
+        "incoming": "I really need a talk in person tonight. can you come?",
+        "sean": "Alr u owe me u fu*ker",
+        "v1": "yeah bro go ahead",
+        "tuned": "ok",
+        "v1_sim": 0.004,
+        "tuned_sim": 0.009
+      },
+      {
+        "id": 252,
+        "incoming": "Do you want to watch Deapool?",
+        "sean": "I cant but we can later tho",
+        "v1": "I'm going to dt rn, sryyy, can we do tomorrow instead?",
+        "tuned": "I'm out rn, can i call u later?",
+        "v1_sim": 0.174,
+        "tuned_sim": 0.39
+      },
+      {
+        "id": 256,
+        "incoming": "Come?",
+        "sean": "Sry I really can't, exams are killing me, after exams we can",
+        "v1": "Drop-ins are crazy these days, packed with ppl, where they even come from? Anyway, I'm playing off campus",
+        "tuned": "Sry, maybe next time.",
+        "v1_sim": 0.091,
+        "tuned_sim": 0.096
+      },
+      {
+        "id": 261,
+        "incoming": "Halo, would you like to gym with me at ymca at vmc :)",
+        "sean": "Yea",
+        "v1": "Ofc i would buddy",
+        "tuned": "Yes",
+        "v1_sim": 0.0,
+        "tuned_sim": 0.085
+      },
+      {
+        "id": 269,
+        "incoming": "Can you help me out on the degree progress thing?",
+        "sean": "Yea gotchu",
+        "v1": "Yeah bro whats up",
+        "tuned": "Sure I gotchu",
+        "v1_sim": 0.041,
+        "tuned_sim": 0.673
+      },
+      {
+        "id": 275,
+        "incoming": "can u send me ur notes for class",
+        "sean": "there",
+        "v1": "Sent",
+        "tuned": "K",
+        "v1_sim": 0.0,
+        "tuned_sim": 0.0
+      },
+      {
+        "id": 278,
+        "incoming": "Do you want to hear a story?",
+        "sean": "Ahahahahahaha, ofc. Only if it's a good one. I'm excited to hear",
+        "v1": "Yeah sure, i'll carry you lol",
+        "tuned": "Only if it's good, let's see whatchu got",
+        "v1_sim": 0.035,
+        "tuned_sim": 0.338
+      },
+      {
+        "id": 285,
+        "incoming": "Hi Xiaozhan, Should we have a quick 30 min touch base at Aroma today before class?",
+        "sean": "Sounds good, I'll be there",
+        "v1": "Tuesday 1pm sounds good to me. Thanks for the opportunity!",
+        "tuned": "Understood, I will be there",
+        "v1_sim": 0.233,
+        "tuned_sim": 0.413
+      },
+      {
+        "id": 286,
+        "incoming": "Seanny plan a night to chill for Bella and I for tn after 8. Why r we all home we fun",
+        "sean": "im out for the night",
+        "v1": "Sure thing",
+        "tuned": "alr",
+        "v1_sim": 0.022,
+        "tuned_sim": 0.012
+      }
+    ],
+    "intent_check": {
+      "n": 290,
+      "invitation": 289,
+      "other": [
+        {
+          "msg": "earl's 6:30 - 7 lol, im rage drinking",
+          "intent": "statement",
+          "subtype": "banter"
         }
       ]
     }

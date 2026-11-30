@@ -22,6 +22,12 @@ SCENARIOS = [
     dict(sender="Sam · friend", time="3:12 PM", Relationship="Friend", inv="Favor", hype="Medium",
          imp="Medium", size=2, cost=np.nan, when="Weekday", status="Busy", ctx="Class",
          msg="can u send me the notes from today's lecture"),
+    dict(sender="Nora · new friend", time="4:20 PM", Relationship="New Friend", inv="Chatting", hype="High",
+         imp="Medium", size=2, cost=np.nan, when="Weekday", status="Idle", ctx="Mid-day",
+         msg="I got the internship!!"),
+    dict(sender="Jay · best friend", time="8:02 PM", Relationship="Best Friend", inv="Favor", hype="Medium",
+         imp="Low", size=2, cost=np.nan, when="Weekday", status="Idle", ctx="Night",
+         msg="thanks for helping me move yesterday"),
 ]
 
 if "custom_notifs" not in st.session_state:
@@ -36,15 +42,20 @@ def to_record(s):
 
 def notif_html(s, resp) -> str:
     p = resp.predictions
-    chips = "".join(f'<span class="mini-chip">{esc(v["target"].split()[0])}: {esc(v["label"])}</span>'
-                    for v in p.values())
+    chips = f'<span class="mini-chip">Intent: {esc(resp.intent.subtype_label)}</span>'
+    chips += "".join(f'<span class="mini-chip">{esc(v["target"].split()[0])}: '
+                     f'{esc(resp.decision_label if k == "decision" else v["label"])}</span>'
+                     for k, v in p.items() if not (k == "decision" and resp.is_statement))
+    if resp.is_statement:
+        chips += f'<span class="mini-chip">Reaction: {esc(resp.intent.subtype_label)}</span>'
+    score = resp.replies[0]["msg_sim"]
     return f"""
     <div class="notif">
       <div class="notif-head"><span><span class="app-icon" style="background:#22C55E">✉</span>MESSAGES</span>
       <span>{esc(s['time'])}</span></div>
       <div class="notif-sender">{esc(s['sender'])}</div>
       <div>{esc(s['msg'])}</div>
-      <div class="twin-suggest"><div class="lbl">Twin suggests · {resp.replies[0]['score']:.2f} match</div>
+      <div class="twin-suggest"><div class="lbl">Twin suggests · {score:.2f} match</div>
       “{esc(resp.reply)}”<div>{chips}</div></div>
     </div>"""
 
@@ -74,7 +85,8 @@ with right:
     st.markdown("#### Send the twin a new text")
     with st.form("notif"):
         sender = st.text_input("From", "Riley · friend")
-        msg = st.text_input("Message", "wanna play badminton tmrw morning?")
+        msg = st.text_input("Message", "wanna play badminton tmrw morning?",
+                            help="Try a statement too, e.g. 'ugh I failed my midterm' or 'I'm outside'")
         c1, c2, c3 = st.columns(3)
         rel = c1.selectbox("Relationship", engine.df["Relationship"].value_counts().index.tolist(), index=0)
         inv = c2.selectbox("Invitation Type", engine.df["Invitation Type"].value_counts().index.tolist(), index=2)
@@ -95,7 +107,11 @@ with right:
     st.markdown(
         "- The **suggested reply is retrieved**, never written: it's a real message Sean sent before, chosen "
         "because its original incoming text is the closest match among replies with the predicted Decision.\n"
-        "- The chips are the four classifier outputs (Decision, Style, Length, whether he keeps the "
+        "- **Statements get a reaction, not Accept/Reject.** Rules detect whether the text is an invite, a "
+        "check-in question or a statement (good news, thanks, an update…) and statements are answered from the "
+        "statement reply bank.
+"
+        "- The chips are the detected intent plus the classifier outputs (Decision, Style, Length, whether he keeps the "
         "conversation going).\n"
         "- Nothing is sent automatically — the twin only *suggests*.")
     st.page_link("app_pages/7_email_twin.py", label="Open the Email twin prototype", icon=":material/mail:")

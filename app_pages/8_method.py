@@ -54,6 +54,23 @@ TERMS = {
         "get mixed up.",
     "Permutation importance":
         "Shuffle one input column (e.g. Status) and see how much the score drops. A big drop means the model relies on it.",
+    "Message intent (invitation vs statement)":
+        "Before predicting anything, transparent rules sort the message into an invitation/request ('wanna get food?'), "
+        "a check-in question ('how was your exam?') or a statement ('I got the job!', 'thanks for yesterday', "
+        "'I'm outside'). Statements get a subtype (good news, bad news, thanks, wishes, apology, greeting, goodbye, "
+        "affection, offer, update, banter). Accept / Reject only makes sense for invitations, so statements get a "
+        "reaction instead. The rules agree with 289 of the 290 dataset messages, which are all invitations.",
+    "Statement reply bank":
+        "A small table (data/statement_replies.csv) of example statements and replies, by type and audience "
+        "(casual, romantic, professional). The twin picks the entry whose example is most similar to the new "
+        "message. Entries marked 'Sean's real reply' are copied word for word from the dataset; entries marked "
+        "'team draft' were written in Sean's style and should be confirmed or replaced by Sean.",
+    "Hybrid reply ranking":
+        "For invitations, every past reply with the predicted Decision gets a score: message similarity + context "
+        "match (same invite type, context, status, time) + bonus if its style/length equal the predicted ones + "
+        "bonus for the same relationship group − a penalty for 'too specific' replies, i.e. rare words from "
+        "another conversation that the new message doesn't mention. The weights were tuned on training rows and "
+        "checked on held-out rows (see Results).",
     "Cosine-similarity retrieval":
         "Each incoming message is a TF-IDF vector. Cosine similarity measures the angle between two vectors: 1 = same "
         "words, 0 = nothing in common. We find past messages most similar to the new one — among those where Sean made "
@@ -67,6 +84,7 @@ st.subheader("Limitations")
 st.markdown("""
 - **One person, small sample.** 290 messages from Sean; rare classes have only 11–27 examples. Scores vary between splits.
 - **Label subjectivity.** Style, length and continuation were labeled by hand; Friendly vs Direct is a judgment call.
+- **Statement replies are partly drafted.** The dataset has no statements, so most statement replies are team drafts in Sean's style until Sean confirms or replaces them.
 - **Retrieval can only reuse the past.** A message unlike anything in the data gets the closest — possibly awkward — old reply.
 - **Context is simplified.** Real decisions depend on mood, history and plans the spreadsheet can't capture.
 """)

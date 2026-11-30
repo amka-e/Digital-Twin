@@ -1,0 +1,10 @@
+{
+  "weights": {
+    "msg": 1.0,
+    "context": 0.0,
+    "style": 0.1,
+    "length": 0.0,
+    "group": 0.2,
+    "specific": 0.8
+  }
+}

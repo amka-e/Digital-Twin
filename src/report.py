@@ -47,5 +47,23 @@ def write_results_md(metrics: dict) -> None:
     for t in metrics["targets"].values():
         row = ", ".join(f"{c['class']} {c['recall']:.2f} (n={c['support']})" for c in t["test"]["per_class"])
         lines.append(f"- **{t['label']}:** {row}")
+    if "retrieval" in metrics:
+        r = metrics["retrieval"]
+        names = {"random": "Random reply with the predicted Decision", "v1": "v1: same group + message similarity",
+                 "tuned": "v2: tuned hybrid ranking"}
+        lines += ["", "## Reply retrieval — does the twin answer like Sean?", "",
+                  f"Held-out test rows (n={r['n_test']}); the row's own reply is never retrievable. "
+                  "Reply similarity = TF-IDF cosine between the retrieved and Sean's real reply.", "",
+                  "| Ranking | Reply similarity | Same style | Same length | Same decision |", "|---|---|---|---|---|"]
+        for k in ("random", "v1", "tuned"):
+            t = r["test"][k]
+            lines.append(f"| {names[k]} | {t['reply_similarity']:.3f} | {t['style_match']:.0%} | "
+                         f"{t['length_match']:.0%} | {t['decision_match']:.0%} |")
+        w = r["weights"]
+        lines += ["", f"Tuned weights (grid of {r['grid_size']}, train rows only, out-of-fold labels): "
+                  + ", ".join(f"{k}={v:g}" for k, v in w.items()) + ".",
+                  f"Intent rules label {r['intent_check']['invitation']}/{r['intent_check']['n']} dataset messages "
+                  "as invitations/requests (the dataset contains no plain statements), so statements are answered "
+                  "from `data/statement_replies.csv`."]
     lines += ["", "## Limitations", ""] + [f"{i}. {s}" for i, s in enumerate(LIMITATIONS, 1)] + [""]
     (ROOT / "RESULTS.md").write_text("\n".join(lines), encoding="utf-8")
