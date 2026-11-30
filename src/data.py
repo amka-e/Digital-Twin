@@ -184,6 +184,14 @@ def clean(raw: pd.DataFrame) -> CleanResult:
     df["Relationship Group"] = df["Relationship"].map(relationship_group)
     df["Id"] = pd.to_numeric(df["Id"], errors="coerce").astype(int)
     df = df.reset_index(drop=True)
+
+    # 7. Message Type (rule labels, overridden by hand corrections in data/message_types_for_review.csv)
+    from .message_type import label_dataset  # local import: message_type imports this module
+    lab = label_dataset(df)
+    df["Message Type"] = lab["Message Type"].to_numpy()
+    n_corr = int((lab["Corrected Type"] != "").sum())
+    counts = ", ".join(f"{k} {v}" for k, v in df["Message Type"].value_counts().items())
+    note("Message Type", "Message Type", f"Rule-based labels ({n_corr} hand-corrected): {counts}", len(df))
     return CleanResult(df=df, log=pd.DataFrame(log))
 
 

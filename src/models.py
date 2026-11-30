@@ -47,11 +47,20 @@ METRICS_PATH = MODELS_DIR / "metrics.json"
 BASELINE = "Baseline (majority)"
 
 
-def build_preprocessor() -> ColumnTransformer:
-    text = FeatureUnion([
+def text_features() -> FeatureUnion:
+    return FeatureUnion([
         ("word", TfidfVectorizer(analyzer="word", ngram_range=(1, 2), sublinear_tf=True)),
         ("char", TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), min_df=2, sublinear_tf=True)),
     ])
+
+
+def text_only_preprocessor() -> ColumnTransformer:
+    """TF-IDF of the incoming message only — used when no context is given, and for Message Type."""
+    return ColumnTransformer([("text", text_features(), TEXT_FEATURE)], sparse_threshold=1.0)
+
+
+def build_preprocessor() -> ColumnTransformer:
+    text = text_features()
     return ColumnTransformer(
         [
             ("cat", OneHotEncoder(handle_unknown="infrequent_if_exist", min_frequency=3), CAT_FEATURES),
@@ -294,10 +303,92 @@ def train_all(df: pd.DataFrame, data_path: Path | str = DEFAULT_DATA_PATH,
             "rf_permutation_importance": perm,
         }
 
+    progress(0.97, "Message Type classifier")
+    metrics["message_type"] = train_message_type(df, train_idx, test_idx)
+
     metrics["meta"]["train_seconds"] = round(time.time() - t0, 1)
     METRICS_PATH.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     progress(1.0, f"Finished in {metrics['meta']['train_seconds']}s")
     return metrics
+
+
+MESSAGE_TYPE_PATH = MODELS_DIR / "message_type.joblib"
+
+
+def train_message_type(df: pd.DataFrame, train_idx: np.ndarray, test_idx: np.ndarray,
+                       progress: Callable[[float, str], None] | None = None) -> dict:
+    """Text-only Message Type classifier (LR vs Linear SVM vs majority baseline).
+
+    Only types with at least MIN_TYPE_EXAMPLES labeled rows are learnable; rarer types are
+    left to the rule labeler. Labels come from the rules (plus hand corrections), so until
+    the review CSV is corrected this mostly measures how well the model mimics the rules.
+    """
+    from .message_type import CONFIDENCE_THRESHOLD, MESSAGE_TYPES, MIN_TYPE_EXAMPLES, predict_message_type
+
+    progress = progress or (lambda f, m: None)
+    y_all = df["Message Type"].astype(str)
+    counts = y_all.value_counts()
+    learnable = [t for t in MESSAGE_TYPES if counts.get(t, 0) >= MIN_TYPE_EXAMPLES]
+    info = {"counts": {t: int(counts.get(t, 0)) for t in MESSAGE_TYPES}, "learnable": learnable,
+            "min_examples": MIN_TYPE_EXAMPLES, "threshold": CONFIDENCE_THRESHOLD}
+    if len(learnable) < 2:
+        MESSAGE_TYPE_PATH.unlink(missing_ok=True)
+        info["status"] = "rules only (fewer than 2 types have enough examples)"
+        return info
+
+    X = df[[TEXT_FEATURE]]
+    tr = train_idx[y_all.iloc[train_idx].isin(learnable).to_numpy()]
+    te = test_idx[y_all.iloc[test_idx].isin(learnable).to_numpy()]
+    candidates = {BASELINE: DummyClassifier(strategy="most_frequent")}
+    candidates.update({f"Logistic Regression (C={c})": LogisticRegression(C=c, class_weight="balanced",
+                                                                           max_iter=5000, random_state=SEED)
+                       for c in (1.0, 3.0, 10.0)})
+    candidates.update({f"Linear SVM (C={c})": LinearSVC(C=c, class_weight="balanced", random_state=SEED,
+                                                         max_iter=20000) for c in (0.1, 0.3, 1.0)})
+    y_tr = y_all.iloc[tr]
+    n_splits = int(min(N_FOLDS, y_tr.value_counts().min()))
+    skf = StratifiedKFold(n_splits=max(n_splits, 2), shuffle=True, random_state=SEED)
+    rows = []
+    for name, clf in candidates.items():
+        f1s = []
+        for a, b in skf.split(X.iloc[tr], y_tr):
+            pipe = Pipeline([("prep", text_only_preprocessor()), ("clf", clone(clf))])
+            pipe.fit(X.iloc[tr].iloc[a], y_tr.iloc[a])
+            f1s.append(f1_score(y_tr.iloc[b], pipe.predict(X.iloc[tr].iloc[b]), average="macro", zero_division=0))
+        rows.append({"model": name, "cv_macro_f1": round(float(np.mean(f1s)), 4),
+                     "cv_macro_f1_std": round(float(np.std(f1s)), 4)})
+    progress(0.5, "Message Type: CV done")
+    best = max((r for r in rows if r["model"] != BASELINE), key=lambda r: r["cv_macro_f1"])
+    pipe = Pipeline([("prep", text_only_preprocessor()), ("clf", clone(candidates[best["model"]]))])
+    pipe.fit(X.iloc[tr], y_tr)
+    base = Pipeline([("prep", text_only_preprocessor()), ("clf", DummyClassifier(strategy="most_frequent"))])
+    base.fit(X.iloc[tr], y_tr)
+    pred = pipe.predict(X.iloc[te])
+    y_te = y_all.iloc[te]
+    joblib.dump(pipe, MESSAGE_TYPE_PATH)
+
+    # End to end (classifier + rule fallback) against the labels on every test row
+    routed = [predict_message_type(m, pipe) for m in df["Incoming Msg"].iloc[test_idx]]
+    info.update({
+        "status": "classifier + rule fallback",
+        "families": rows, "best_model": best["model"], "best_cv_macro_f1": best["cv_macro_f1"],
+        "test_macro_f1": round(float(f1_score(y_te, pred, average="macro", zero_division=0)), 4),
+        "test_baseline_macro_f1": round(float(f1_score(y_te, base.predict(X.iloc[te]), average="macro",
+                                                       zero_division=0)), 4),
+        "test_accuracy": round(float(accuracy_score(y_te, pred)), 4),
+        "test_classes": sorted(y_te.unique().tolist()),
+        "confusion_matrix": confusion_matrix(y_te, pred, labels=learnable).tolist(),
+        "end_to_end_accuracy": round(float(np.mean([r.type == t for r, t in
+                                                    zip(routed, y_all.iloc[test_idx])])), 4),
+        "fallback_rate": round(float(np.mean([r.source == "rules" for r in routed])), 4),
+        "n_test": int(len(test_idx)),
+    })
+    progress(1.0, "Message Type: done")
+    return info
+
+
+def load_message_type_model():
+    return joblib.load(MESSAGE_TYPE_PATH) if MESSAGE_TYPE_PATH.exists() else None
 
 
 def load_metrics() -> dict | None:
