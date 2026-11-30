@@ -391,6 +391,19 @@ def load_message_type_model():
     return joblib.load(MESSAGE_TYPE_PATH) if MESSAGE_TYPE_PATH.exists() else None
 
 
+TEXT_MODELS_DIR = MODELS_DIR / "text_only"
+REACTION_PATH = MODELS_DIR / "reaction.joblib"
+
+
+def load_text_models() -> dict[str, Pipeline]:
+    return {key: joblib.load(TEXT_MODELS_DIR / f"{key}.joblib") for key in TARGETS
+            if (TEXT_MODELS_DIR / f"{key}.joblib").exists()}
+
+
+def load_reaction_model():
+    return joblib.load(REACTION_PATH) if REACTION_PATH.exists() else None
+
+
 def load_metrics() -> dict | None:
     if not METRICS_PATH.exists():
         return None

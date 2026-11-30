@@ -10,8 +10,9 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from .data import DEFAULT_DATA_PATH, ROOT, load_clean
-from .models import METRICS_PATH, MODELS_DIR, load_metrics, load_models, models_ready
-from .twin import BANK_PATH, RETRIEVAL_PATH, TwinEngine
+from .models import (METRICS_PATH, MODELS_DIR, load_message_type_model, load_metrics, load_models,
+                     load_reaction_model, load_text_models, models_ready)
+from .twin import RETRIEVAL_PATH, TwinEngine
 
 INDIGO, TEAL, AMBER, ROSE, SLATE, VIOLET, SKY = "#4F46E5", "#0D9488", "#D97706", "#E11D48", "#64748B", "#7C3AED", "#0284C7"
 SEQ = [INDIGO, TEAL, AMBER, ROSE, VIOLET, SKY, SLATE]
@@ -129,7 +130,8 @@ def trained_data_path(metrics: dict) -> Path:
 @st.cache_resource(show_spinner="Loading the twin…")
 def _cached_engine(models_mtime: float, data_path: str, data_mtime: float, extra_mtime: float) -> TwinEngine:
     df, _ = _cached_clean(data_path, data_mtime)
-    return TwinEngine(df, load_models())
+    return TwinEngine(df, load_models(), text_models=load_text_models(),
+                      message_type_model=load_message_type_model(), reaction_model=load_reaction_model())
 
 
 def get_engine() -> TwinEngine | None:
@@ -137,8 +139,8 @@ def get_engine() -> TwinEngine | None:
         return None
     metrics = get_metrics()
     path = trained_data_path(metrics)
-    mt = max(f.stat().st_mtime for f in MODELS_DIR.glob("*.joblib"))
-    extra = max((p.stat().st_mtime for p in (BANK_PATH, RETRIEVAL_PATH) if p.exists()), default=0.0)
+    mt = max(f.stat().st_mtime for f in MODELS_DIR.rglob("*.joblib"))
+    extra = RETRIEVAL_PATH.stat().st_mtime if RETRIEVAL_PATH.exists() else 0.0
     return _cached_engine(mt, str(path), path.stat().st_mtime, extra)
 
 

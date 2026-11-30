@@ -27,9 +27,11 @@ from sklearn.pipeline import FeatureUnion
 from sklearn.preprocessing import normalize
 
 from .data import FEATURE_COLUMNS, STYLE_MODEL_COL, TARGETS
-from .intent import detect_intent
-from .models import METRICS_PATH, N_FOLDS, SEED, fit_pipeline, load_models
-from .twin import CONTEXT_FIELDS, RETRIEVAL_PATH, V1_WEIGHTS, TwinEngine, situation_roots, specificity, tokens
+from .message_type import REACTION_TYPES, predict_message_type
+from .models import METRICS_PATH, N_FOLDS, SEED, fit_pipeline, load_message_type_model, load_models
+from .reaction import rule_reaction
+from .twin import (CONTEXT_FIELDS, RETRIEVAL_PATH, V1_WEIGHTS, TwinEngine, candidate_pool, situation_roots,
+                   specificity, tokens)
 
 GRID = {
     "msg": [1.0],
@@ -73,6 +75,9 @@ class _Precomputed:
         self.style = df[STYLE_MODEL_COL].astype(str).to_numpy()
         self.length = df["Response Length"].astype(str).to_numpy()
         self.decision = df["Decision"].astype(str).to_numpy()
+        self.type = df["Message Type"].astype(str).to_numpy()
+        reaction = df["Reaction"] if "Reaction" in df else pd.Series("", index=df.index)
+        self.reaction = reaction.fillna("").astype(str).to_numpy()
         qtoks = [tokens(m) for m in df["Incoming Msg"]]
         roots = [situation_roots(row) for row in df[["Context", "Status", "Time"]].to_dict("records")]
         self.specific = np.array([[specificity(rt, engine.rare_tokens, q, r) for rt in engine.reply_tokens]
@@ -85,17 +90,29 @@ class _Precomputed:
         self.reply_sim = (r @ r.T).toarray()
 
 
+def _route(labels: dict, types: np.ndarray, messages) -> dict:
+    """Add Message Type + routed label (Decision, or rule Reaction for statements) to a label dict."""
+    is_stmt = np.isin(types, list(REACTION_TYPES))
+    routed = np.array([rule_reaction(m, t).label if s else d
+                       for m, t, s, d in zip(messages, types, is_stmt, labels["decision"])], dtype=object)
+    return {**labels, "type": np.asarray(types, dtype=object), "routed": routed, "is_statement": is_stmt}
+
+
 def _evaluate(pc: _Precomputed, rows: np.ndarray, pool: np.ndarray, labels: dict, weights: dict | None,
-              random_baseline: bool = False) -> dict:
+              random_baseline: bool = False, use_type: bool = True) -> dict:
     sims, styles, lengths, decisions, picks = [], [], [], [], []
     pool_mask = np.zeros(len(pc.decision), dtype=bool)
     pool_mask[pool] = True
     for n, i in enumerate(rows):
-        elig = pool_mask & (pc.decision == labels["decision"][n]) & (pc.prof == pc.prof[i])
-        elig[i] = False
-        if not elig.any():
-            elig = pool_mask.copy()
-            elig[i] = False
+        base = pool_mask & (pc.prof == pc.prof[i])
+        base[i] = False
+        if use_type:
+            elig, _, _ = candidate_pool(pc.type, pc.decision, pc.reaction, base, labels["type"][n],
+                                        labels["routed"][n], bool(labels["is_statement"][n]))
+        else:  # previous release: same Decision only
+            elig = base & (pc.decision == labels["decision"][n])
+            if not elig.any():
+                elig = base
         if random_baseline:  # expected value of a uniformly random eligible reply
             j_set = np.where(elig)[0]
             sims.append(pc.reply_sim[j_set, i].mean())
@@ -129,7 +146,8 @@ def tune_and_evaluate(df: pd.DataFrame, metrics: dict, progress=None) -> dict:
     pc = _Precomputed(engine)
 
     progress(0.1, "Reply retrieval: out-of-fold predictions on train rows")
-    oof = _oof_labels(df, train_idx, models)
+    oof = _route(_oof_labels(df, train_idx, models), df["Message Type"].to_numpy()[train_idx],
+                 df["Incoming Msg"].iloc[train_idx])
 
     progress(0.4, "Reply retrieval: grid search of ranking weights (train rows only)")
     combos = [dict(zip(GRID, vals)) for vals in itertools.product(*GRID.values())]
@@ -143,12 +161,16 @@ def tune_and_evaluate(df: pd.DataFrame, metrics: dict, progress=None) -> dict:
     v1_train = _evaluate(pc, train_idx, train_idx, oof, V1_WEIGHTS)
 
     progress(0.8, "Reply retrieval: scoring held-out test rows")
-    test_lab = _test_labels(df, test_idx, models)
+    mt_model = load_message_type_model()
+    test_types = [predict_message_type(m, mt_model).type for m in df["Incoming Msg"].iloc[test_idx]]
+    test_lab = _route(_test_labels(df, test_idx, models), np.array(test_types, dtype=object),
+                      df["Incoming Msg"].iloc[test_idx])
     all_rows = np.arange(len(df))
     test = {
         "random": _evaluate(pc, test_idx, all_rows, test_lab, None, random_baseline=True),
         "v1": _evaluate(pc, test_idx, all_rows, test_lab, V1_WEIGHTS),
         "tuned": _evaluate(pc, test_idx, all_rows, test_lab, best_w),
+        "tuned_no_type": _evaluate(pc, test_idx, all_rows, test_lab, best_w, use_type=False),
     }
     examples = []
     for n, i in enumerate(test_idx):
@@ -164,14 +186,10 @@ def tune_and_evaluate(df: pd.DataFrame, metrics: dict, progress=None) -> dict:
     for v in (best_train, v1_train):
         v.pop("_picks", None)
 
-    intents = [detect_intent(m) for m in df["Incoming Msg"]]
     retrieval = {
         "weights": best_w, "grid_size": len(combos), "objective": "reply_similarity + 0.25*(style_match + length_match)",
         "train": {"tuned": best_train, "v1": v1_train, "objective": round(best_obj, 4)},
         "test": test, "n_test": int(len(test_idx)), "examples": examples,
-        "intent_check": {"n": len(df), "invitation": sum(i.intent == "invitation" for i in intents),
-                         "other": [{"msg": m, "intent": i.intent, "subtype": i.subtype}
-                                   for m, i in zip(df["Incoming Msg"], intents) if i.intent != "invitation"]},
     }
     RETRIEVAL_PATH.write_text(json.dumps({"weights": best_w}, indent=2), encoding="utf-8")
     metrics["retrieval"] = retrieval

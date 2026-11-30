@@ -43,6 +43,20 @@ NUM_FEATURES = ["log_event_size", "log_cost", "has_cost", "hype_ord", "importanc
 TEXT_FEATURE = "Incoming Msg"
 FEATURE_COLUMNS = CAT_FEATURES + NUM_FEATURES + [TEXT_FEATURE]
 
+UNKNOWN = "Unknown"
+# Everything on the Predict form except the message itself; all of these are optional.
+CONTEXT_INPUTS = ["Relationship", "Invitation Type", "Event Hype", "Importance", "Event Size", "Estimated Cost",
+                  "Time", "Status", "Context"]
+
+
+def is_unknown(value) -> bool:
+    if value is None:
+        return True
+    if isinstance(value, float) and np.isnan(value):
+        return True
+    return str(value).strip() in ("", UNKNOWN, "Unknown / not needed", "nan", "None")
+
+
 TARGETS = {
     "decision": {"label": "Decision", "column": "Decision"},
     "style": {"label": "Communication Style", "column": STYLE_MODEL_COL},
