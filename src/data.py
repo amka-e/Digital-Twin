@@ -16,6 +16,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATA_PATH = ROOT / "data" / "Digital_Twin_Dataset_1.xlsx"
+STATEMENTS_PATH = ROOT / "data" / "statements_template.csv"
+DECISION_CLASSES = ["Accept", "Delay", "Reject"]
 
 RAW_CONTINUATION = "Coversation Contuinuation"
 CONTINUATION = "Conversation Continuation"
@@ -199,18 +201,48 @@ def clean(raw: pd.DataFrame) -> CleanResult:
     df["Id"] = pd.to_numeric(df["Id"], errors="coerce").astype(int)
     df = df.reset_index(drop=True)
 
-    # 7. Message Type (rule labels, overridden by hand corrections in data/message_types_for_review.csv)
+    # 7. Message Type (rule labels, overridden by hand corrections in data/message_types_for_review.csv;
+    #    rows from the statements file keep the type they were labeled with)
     from .message_type import label_dataset  # local import: message_type imports this module
     lab = label_dataset(df)
-    df["Message Type"] = lab["Message Type"].to_numpy()
+    given = df["Message Type"].fillna("").astype(str).str.strip() if "Message Type" in df else ""
+    df["Message Type"] = np.where(given != "", given, lab["Message Type"].to_numpy())
+    df["Reaction"] = df["Reaction"].fillna("").astype(str).str.strip() if "Reaction" in df else ""
     n_corr = int((lab["Corrected Type"] != "").sum())
     counts = ", ".join(f"{k} {v}" for k, v in df["Message Type"].value_counts().items())
     note("Message Type", "Message Type", f"Rule-based labels ({n_corr} hand-corrected): {counts}", len(df))
     return CleanResult(df=df, log=pd.DataFrame(log))
 
 
-def load_clean(source=None) -> CleanResult:
-    return clean(load_raw(source))
+def load_statement_rows(path: Path = STATEMENTS_PATH) -> pd.DataFrame:
+    """Real statement rows from the statements file (example rows and empty replies are skipped)."""
+    if path is None or not Path(path).exists():
+        return pd.DataFrame()
+    st = pd.read_csv(path, dtype=str, keep_default_na=False)  # keep "N/A" as text
+    reply = st["Actual Res Msg"].str.strip()
+    real = st[(st["Example"].str.strip().str.lower() != "yes") & (reply != "") & ~reply.str.startswith("<")]
+    return real.drop(columns=["Example"]).reset_index(drop=True)
+
+
+def load_clean(source=None, statements_path: Path | None = STATEMENTS_PATH) -> CleanResult:
+    raw = load_raw(source)
+    st = load_statement_rows(statements_path)
+    if len(st):
+        raw = raw.rename(columns=lambda c: CONTINUATION if str(c).strip() == RAW_CONTINUATION else c)
+        st = st.mask(st == "")
+        st["Event Size"] = pd.to_numeric(st["Event Size"], errors="coerce")
+        st["Id"] = pd.to_numeric(st["Id"], errors="coerce")
+        raw = pd.concat([raw, st], ignore_index=True)
+    res = clean(raw)
+    if len(st):
+        res.log.loc[len(res.log)] = {"Step": "Merge statements", "Column": "all",
+                                     "What changed": f"Added {len(st)} real statement rows from {Path(statements_path).name}",
+                                     "Rows affected": len(st)}
+    else:
+        res.log.loc[len(res.log)] = {"Step": "Merge statements", "Column": "all",
+                                     "What changed": "No real statement rows yet in data/statements_template.csv "
+                                                     "(only example rows)", "Rows affected": 0}
+    return res
 
 
 def make_input_frame(record: dict) -> pd.DataFrame:

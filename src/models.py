@@ -305,6 +305,7 @@ def train_all(df: pd.DataFrame, data_path: Path | str = DEFAULT_DATA_PATH,
 
     progress(0.97, "Message Type classifier")
     metrics["message_type"] = train_message_type(df, train_idx, test_idx)
+    metrics["reaction"] = train_reaction(df)
 
     metrics["meta"]["train_seconds"] = round(time.time() - t0, 1)
     METRICS_PATH.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
@@ -393,6 +394,36 @@ def load_message_type_model():
 
 TEXT_MODELS_DIR = MODELS_DIR / "text_only"
 REACTION_PATH = MODELS_DIR / "reaction.joblib"
+
+
+def train_reaction(df: pd.DataFrame) -> dict:
+    """Train a text-only Reaction classifier only when real statement data allows it."""
+    from .reaction import REACTION_MIN_ROWS, REACTIONS
+
+    labeled = df[df["Reaction"].astype(str).isin(REACTIONS)] if "Reaction" in df else df.iloc[0:0]
+    counts = labeled["Reaction"].value_counts() if len(labeled) else pd.Series(dtype=int)
+    eligible = [r for r in REACTIONS if counts.get(r, 0) >= REACTION_MIN_ROWS]
+    info = {"n_rows": int(len(labeled)), "counts": {r: int(counts.get(r, 0)) for r in REACTIONS},
+            "min_rows": REACTION_MIN_ROWS, "eligible": eligible}
+    if len(eligible) < 2:
+        REACTION_PATH.unlink(missing_ok=True)
+        info["status"] = (f"rules only — {len(labeled)} real statement rows; a class needs {REACTION_MIN_ROWS}+ "
+                          "rows and at least 2 classes must qualify")
+        return info
+    data = labeled[labeled["Reaction"].isin(eligible)]
+    X, y = data[[TEXT_FEATURE]], data["Reaction"].astype(str)
+    pipe = Pipeline([("prep", text_only_preprocessor()),
+                     ("clf", LogisticRegression(C=3.0, class_weight="balanced", max_iter=5000, random_state=SEED))])
+    skf = StratifiedKFold(n_splits=N_FOLDS, shuffle=True, random_state=SEED)
+    f1s = []
+    for a, b in skf.split(X, y):
+        m = clone(pipe).fit(X.iloc[a], y.iloc[a])
+        f1s.append(f1_score(y.iloc[b], m.predict(X.iloc[b]), average="macro", zero_division=0))
+    pipe.fit(X, y)
+    joblib.dump(pipe, REACTION_PATH)
+    info.update({"status": "classifier (rules for other classes / low confidence)",
+                 "cv_macro_f1": round(float(np.mean(f1s)), 4), "cv_macro_f1_std": round(float(np.std(f1s)), 4)})
+    return info
 
 
 def load_text_models() -> dict[str, Pipeline]:

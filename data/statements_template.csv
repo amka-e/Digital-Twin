@@ -1,0 +1,11 @@
+Id,Gender,Relationship,Invitation Type,Event Hype,Importance,Event Size,Estimated Cost,Time,Status,Context,Incoming Msg,Decision,Communication Style,Response Length,Conversation Continuation,Actual Res Msg,Message Type,Reaction,Example
+10001,,Best Friend,Chatting,Medium,Medium,2,,Weekday,Busy,Night,I failed my midterm,N/A,Friendly,Short,No,<Sean's real reply>,Statement-Emotional,Sympathy,yes
+10002,,Friend,Chatting,High,Medium,2,,Weekday,Idle,Mid-day,I got the internship!!,N/A,Friendly,Short,No,<Sean's real reply>,Statement-Emotional,Hype,yes
+10003,,Best Friend,Chatting,Medium,Low,2,,Weekday,Idle,Mid-day,bro guess what happened,N/A,Direct,Short,Yes,<Sean's real reply>,Statement-News,Ask Follow-up,yes
+10004,,Friend,Chatting,Low,Low,2,,Weekend,Idle,Night,that movie was mid,N/A,Direct,Short,No,<Sean's real reply>,Statement-News,Agree/Opinion,yes
+10005,,Close Friend,Gaming,Low,Low,2,,Weekday,Idle,Night,lmaooo ur so bad at val,N/A,Playful,Short,No,<Sean's real reply>,Banter/Joke,Tease,yes
+10006,,New Friend,Chatting,Low,Low,2,,Weekday,Idle,Mid-day,hey!,N/A,Friendly,Short,Yes,<Sean's real reply>,Greeting/Check-in,Short Acknowledge,yes
+10007,,Girlfriend,Chatting,Medium,Medium,2,,Weekday,Idle,Night,how was your day?,N/A,Friendly,Short,Yes,<Sean's real reply>,Greeting/Check-in,Ask Follow-up,yes
+10008,,Friend,Favor,Low,Low,2,,Weekday,Idle,Mid-day,thanks for helping me move yesterday,N/A,Direct,Short,No,<Sean's real reply>,Statement-Emotional,Short Acknowledge,yes
+10009,,Close Friend,Hangout,Low,Low,2,,Weekday,Idle,Mid-day,I'm outside,N/A,Direct,Short,No,<Sean's real reply>,Statement-News,Short Acknowledge,yes
+10010,,Professor,Meeting,Medium,High,2,,Weekday,Idle,Class,The meeting has been moved to 3pm tomorrow,N/A,Formal,Short,No,<Sean's real reply>,Statement-News,Short Acknowledge,yes

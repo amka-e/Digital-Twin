@@ -47,3 +47,27 @@ Features: one-hot categoricals (Relationship, Invitation Type, Time, Status, Con
 1–2-grams + char 3–5-grams). Per target we compare a majority baseline, Logistic Regression, Linear SVM,
 Random Forest, Complement NB and Gradient Boosting (balanced class weights), choose by stratified 5-fold CV
 macro-F1 on a 75% train split, and report once on the 25% held-out test split. See `RESULTS.md`.
+
+## Adding Sean's real statement replies
+The original 290 messages are almost all invitations and requests, so the twin has **no real replies to
+statements** ("I failed my midterm", "bro guess what happened", "that movie was mid"). Until they exist,
+statements get a rule-based Reaction and the closest reply Sean sent to some other message, shown with a
+low-confidence warning. We never invent Sean replies.
+
+To fix this, collect real ones in `data/statements_template.csv` (target **80–150 rows**):
+1. Ask Sean (with consent) for statements friends sent him and what he actually replied. **Anonymize**:
+   remove names, @handles, phone numbers, course codes that identify people.
+2. Add one row per message. Copy the column format of the example rows (`Example = yes`; those are ignored).
+   - `Incoming Msg`: the friend's statement. `Actual Res Msg`: Sean's real reply, word for word.
+   - `Message Type`: `Statement-News`, `Statement-Emotional`, `Banter/Joke` or `Greeting/Check-in`.
+   - `Reaction`: `Hype`, `Sympathy`, `Ask Follow-up`, `Tease`, `Agree/Opinion` or `Short Acknowledge`.
+   - `Decision`: `N/A`. Context columns may be left blank (treated as Unknown). Use Ids from 10011 up.
+   - Leave `Example` empty for real rows.
+3. Retrain (`python scripts/train.py` or the Train page). Real rows are merged into the dataset
+   automatically. A trained Reaction model replaces the rules once at least two Reaction classes have
+   **30+ rows** each; until then the app says Reaction is rule-based.
+
+## Correcting Message Types
+`python scripts/label_message_types.py` writes `data/message_types_for_review.csv` (rule label + the cue
+that fired, for every row) and prints the counts per type. Type a corrected value into `Corrected Type`
+for any wrong row; corrections override the rules in training and survive re-running the script.
