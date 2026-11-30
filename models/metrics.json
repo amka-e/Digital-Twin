@@ -1,6 +1,6 @@
 {
   "meta": {
-    "trained_at": "2026-11-30T23:40:03+00:00",
+    "trained_at": "2026-11-30T23:46:20+00:00",
     "seed": 42,
     "test_size": 0.25,
     "n_folds": 5,
@@ -305,7 +305,7 @@
     "data_path": "data\\Digital_Twin_Dataset_1.xlsx",
     "sklearn_version": "1.7.2",
     "n_configs_per_target": 15,
-    "train_seconds": 75.2
+    "train_seconds": 170.4
   },
   "targets": {
     "decision": {
