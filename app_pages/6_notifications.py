@@ -101,9 +101,10 @@ with left:
     </div></div>""", unsafe_allow_html=True)
 
 with right:
-    st.toggle("GenAI wording (Claude phrases each suggestion from the predictions)", key="notif_genai",
+    st.toggle("GenAI wording (phrase each suggestion from the predictions)", key="notif_genai",
               disabled=not api_key(),
-              help="Off by default: one API call per card. Needs ANTHROPIC_API_KEY in Streamlit secrets.")
+              help="Off by default: one API call per card. Needs OPENAI_API_KEY or ANTHROPIC_API_KEY in "
+                   "Streamlit secrets.")
     st.markdown("#### Send the twin a new text")
     with st.form("notif"):
         sender = st.text_input("From", "Riley · friend")
@@ -127,7 +128,7 @@ with right:
 
     st.markdown("#### What you're seeing")
     st.markdown(
-        "- The **suggested reply** is Sean's best-matching real reply. Switch on *GenAI wording* to have Claude "
+        "- The **suggested reply** is Sean's best-matching real reply. Switch on *GenAI wording* to have the GenAI model "
         "phrase it instead, following the predicted Decision/Reaction, style, length and continuation (the real "
         "reply is then shown underneath).\n"
         "- **Statements get a Reaction, not Accept/Reject.** The Message Type step decides whether the text is an "

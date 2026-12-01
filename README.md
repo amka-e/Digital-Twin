@@ -55,10 +55,16 @@ style profile measured from Sean's 290 replies, and his real replies to similar 
 reply. The app then checks the wording (length bucket, continuation, no invented times) and shows the full
 prompt. Without a key everything else still works.
 
-- Local: set `ANTHROPIC_API_KEY` in your environment before `streamlit run streamlit_app.py`.
-- Streamlit Community Cloud: App → Settings → **Secrets**, add `ANTHROPIC_API_KEY = "sk-ant-..."`.
-  Never commit the key (`.streamlit/secrets.toml` is git-ignored).
-- Model: `claude-opus-5-5`, low effort, with server-side refusal fallback. Each reply is one API call
+Works with either provider; Claude is used if both keys are set.
+
+| Provider | Secret | Model |
+|---|---|---|
+| OpenAI | `OPENAI_API_KEY = "sk-..."` | `gpt-5.4-mini` by default; set `OPENAI_MODEL = "..."` to use another model your account has |
+| Anthropic | `ANTHROPIC_API_KEY = "sk-ant-..."` | `claude-opus-5-5`, low effort, with server-side refusal fallback |
+
+- Streamlit Community Cloud: App → Settings → **Secrets**, paste the line(s) from the table.
+- Local: set the same names as environment variables before `streamlit run streamlit_app.py`.
+- Never commit a key (`.streamlit/secrets.toml` is git-ignored). Each reply is one API call
   (~1–2k input tokens); results are cached per prompt in the session.
 - Course note: the professor's rule says the AI engine must not be generative. Here the engine (all
   decisions) is analytical and GenAI is only the wording tool — confirm with the professor that this is OK.

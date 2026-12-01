@@ -4,12 +4,13 @@ Division of labour (this is the point of the design):
   * Analytical AI (src/models.py, src/message_type.py, src/reaction.py) DECIDES the behaviour:
     Message Type, Decision or Reaction, Communication Style, Response Length, Conversation
     Continuation. It also retrieves Sean's real replies (src/twin.py).
-  * GenAI (this module) only WORDS a reply that follows those decisions, answers what the
+  * GenAI (this module; Claude or OpenAI) only WORDS a reply that follows those decisions, answers what the
     sender actually said, and imitates Sean's real replies given as examples.
   * Afterwards the analytical side checks the wording against the decisions (length bucket,
     continuation, no invented details) — see check_reply().
 
-Credentials: ANTHROPIC_API_KEY from the environment or Streamlit secrets. Without a key the app
+Credentials: ANTHROPIC_API_KEY (Claude) or OPENAI_API_KEY (OpenAI; model via OPENAI_MODEL) from the
+environment or Streamlit secrets; Claude is used when both are set. Without a key the app
 still shows the full prompt (what the analytics hand to GenAI) and the retrieved reply.
 """
 from __future__ import annotations
@@ -25,6 +26,7 @@ from .data import STYLE_MODEL_COL, is_unknown
 
 MODEL = "claude-opus-5-5"
 MAX_TOKENS = 4000  # thinking is always on for this model; the visible reply itself is short
+OPENAI_DEFAULT_MODEL = "gpt-5.4-mini"  # override with the OPENAI_MODEL secret / env var
 
 LENGTH_WORDS = {"Short": (1, 6), "Medium": (7, 14), "Long": (15, 25)}  # from Sean's data (p10-p90)
 DECISION_MEANING = {
@@ -50,15 +52,33 @@ FOLLOW_UP = re.compile(r"\?|\b(how about|what about|wanna|want to|let'?s|lets|we
                        r"how was|what happened|tell me)\b", re.I)
 
 
-def api_key() -> str | None:
-    key = os.environ.get("ANTHROPIC_API_KEY")
-    if key:
-        return key
+def _secret(name: str) -> str | None:
+    value = os.environ.get(name)
+    if value:
+        return value
     try:
         import streamlit as st
-        return st.secrets.get("ANTHROPIC_API_KEY")  # Streamlit Community Cloud: App settings -> Secrets
+        return st.secrets.get(name)  # Streamlit Community Cloud: App settings -> Secrets
     except Exception:  # noqa: BLE001 - no secrets file / not running under Streamlit
         return None
+
+
+def provider() -> str | None:
+    """Which GenAI provider to use: Claude if an Anthropic key is set, else OpenAI if an OpenAI key is set."""
+    if _secret("ANTHROPIC_API_KEY"):
+        return "anthropic"
+    if _secret("OPENAI_API_KEY"):
+        return "openai"
+    return None
+
+
+def api_key() -> str | None:
+    p = provider()
+    return _secret("ANTHROPIC_API_KEY" if p == "anthropic" else "OPENAI_API_KEY") if p else None
+
+
+def model_name() -> str:
+    return MODEL if provider() != "openai" else (_secret("OPENAI_MODEL") or OPENAI_DEFAULT_MODEL)
 
 
 def style_profile(df: pd.DataFrame) -> str:
@@ -163,16 +183,7 @@ def check_reply(reply: str, resp, record: dict) -> list[dict]:
     return checks
 
 
-def generate(record: dict, resp, df: pd.DataFrame, client=None) -> GenAIResult:
-    prompt = build_prompt(record, resp, df)
-    out = GenAIResult(prompt=prompt)
-    if client is None:
-        key = api_key()
-        if not key:
-            out.error = "No ANTHROPIC_API_KEY configured — showing the prompt only."
-            return out
-        import anthropic
-        client = anthropic.Anthropic(api_key=key)
+def _call_anthropic(prompt: str, client, out: GenAIResult) -> str | None:
     import anthropic
 
     try:
@@ -186,24 +197,83 @@ def generate(record: dict, resp, df: pd.DataFrame, client=None) -> GenAIResult:
             messages=[{"role": "user", "content": prompt}],
         )
     except anthropic.AuthenticationError:
-        out.error = "The API key was rejected (authentication error)."
-        return out
+        out.error = "The Anthropic API key was rejected (authentication error)."
     except anthropic.RateLimitError:
         out.error = "Rate limited by the API — try again in a moment."
-        return out
     except anthropic.APIStatusError as e:
         out.error = f"API error {e.status_code}: {e.message}"
-        return out
     except anthropic.APIConnectionError:
         out.error = "Could not reach the API (network error)."
-        return out
+    else:
+        if response.stop_reason == "refusal":
+            out.error = "The model declined to write this reply."
+            return None
+        out.model = response.model
+        out.usage = {"input_tokens": response.usage.input_tokens, "output_tokens": response.usage.output_tokens}
+        return "".join(b.text for b in response.content if b.type == "text")
+    return None
 
-    if response.stop_reason == "refusal":
-        out.error = "The model declined to write this reply."
+
+def _call_openai(prompt: str, client, out: GenAIResult, model: str) -> str | None:
+    import openai
+
+    kwargs = {}
+    if model.startswith(("gpt-5", "gpt-6", "o")):  # reasoning models: keep thinking short for a chat reply
+        kwargs["reasoning_effort"] = "low"
+    try:
+        response = client.chat.completions.create(
+            model=model,
+            max_completion_tokens=MAX_TOKENS,
+            messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}],
+            **kwargs,
+        )
+    except openai.AuthenticationError:
+        out.error = "The OpenAI API key was rejected (authentication error)."
+    except openai.RateLimitError:
+        out.error = "Rate limited or out of credit on the OpenAI account — try again later."
+    except openai.NotFoundError:
+        out.error = f"OpenAI model '{model}' isn't available to this key — set OPENAI_MODEL to one that is."
+    except openai.APIStatusError as e:
+        out.error = f"API error {e.status_code}: {e.message}"
+    except openai.APIConnectionError:
+        out.error = "Could not reach the API (network error)."
+    else:
+        msg = response.choices[0].message
+        if getattr(msg, "refusal", None):
+            out.error = "The model declined to write this reply."
+            return None
+        out.model = response.model
+        if response.usage:
+            out.usage = {"input_tokens": response.usage.prompt_tokens,
+                         "output_tokens": response.usage.completion_tokens}
+        return msg.content or ""
+    return None
+
+
+def generate(record: dict, resp, df: pd.DataFrame, client=None, use_provider: str | None = None) -> GenAIResult:
+    """Word Sean's reply with whichever provider has a key (Claude first, then OpenAI)."""
+    prompt = build_prompt(record, resp, df)
+    out = GenAIResult(prompt=prompt)
+    prov = use_provider or provider()
+    if prov is None:
+        out.error = "No ANTHROPIC_API_KEY or OPENAI_API_KEY configured — showing the prompt only."
         return out
-    text = "".join(b.text for b in response.content if b.type == "text").strip().strip('"').strip()
+    model = MODEL if prov == "anthropic" else (_secret("OPENAI_MODEL") or OPENAI_DEFAULT_MODEL)
+    out.model = model
+    if client is None:
+        if prov == "anthropic":
+            import anthropic
+            client = anthropic.Anthropic(api_key=_secret("ANTHROPIC_API_KEY"))
+        else:
+            import openai
+            client = openai.OpenAI(api_key=_secret("OPENAI_API_KEY"))
+    text = _call_anthropic(prompt, client, out) if prov == "anthropic" else _call_openai(prompt, client, out, model)
+    if text is None:
+        return out
+    text = text.strip().strip('"').strip()
+    if not text:
+        out.error = "The model returned an empty reply — try Re-generate."
+        return out
     out.reply = text
-    out.model = response.model
-    out.usage = {"input_tokens": response.usage.input_tokens, "output_tokens": response.usage.output_tokens}
     out.checks = check_reply(text, resp, record)
     return out

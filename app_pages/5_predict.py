@@ -4,7 +4,7 @@ import streamlit as st
 from src.data import ORDINAL_LEVELS, TARGETS, UNKNOWN
 import hashlib
 
-from src.genai_reply import api_key, generate
+from src.genai_reply import api_key, generate, model_name
 from src.message_type import CONFIDENCE_THRESHOLD
 from src.ui import chip, esc, get_metrics, header, prob_fig, require_models, tone_for
 
@@ -160,7 +160,7 @@ def render_replies(message, resp, actual_reply: str | None = None):
 
 
 def render_genai(record, resp, actual_reply: str | None = None, prefix: str = "live"):
-    st.markdown("**4 · GenAI-worded reply** <span class='muted'>(Claude writes the words; the analytical models "
+    st.markdown("**4 · GenAI-worded reply** <span class='muted'>(the GenAI model writes the words; the analytical models "
                 "above decided what it must say)</span>", unsafe_allow_html=True)
     cache = st.session_state.setdefault("genai_cache", {})
     has_key = bool(api_key())
@@ -168,13 +168,14 @@ def render_genai(record, resp, actual_reply: str | None = None, prefix: str = "l
     prompt = build_prompt(record, resp, engine.df)
     k = hashlib.sha256(prompt.encode("utf-8")).hexdigest()
     if not has_key:
-        st.info("GenAI wording is off: add `ANTHROPIC_API_KEY` to Streamlit secrets (or the environment) to enable "
+        st.info("GenAI wording is off: add `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` to Streamlit secrets (or the "
+                "environment) to enable "
                 "it. The prompt below shows exactly what the analytical models would hand to it.",
                 icon=":material/key:")
     elif k not in cache:
         auto = st.session_state.get("genai_auto", True)
         if auto or st.button("Generate wording", key=f"gen_{prefix}", icon=":material/edit_note:"):
-            with st.spinner("Claude is wording the reply…"):
+            with st.spinner(f"{model_name()} is wording the reply…"):
                 cache[k] = generate(record, resp, engine.df)
     res = cache.get(k)
     if res is not None and res.error:

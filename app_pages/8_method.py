@@ -8,7 +8,7 @@ st.markdown("""
 <div class="card soft"><h4>Analytical AI decides, GenAI only words it</h4>
 <p>The core of the twin is <b>analytical AI</b>: classifiers decide the Message Type, Decision or Reaction,
 Communication Style, Response Length and Conversation Continuation, and retrieval finds Sean's real replies
-to similar messages. A <b>generative model (Claude)</b> is used only as a wording tool: it receives those
+to similar messages. A <b>generative model (OpenAI or Claude, whichever key is set)</b> is used only as a wording tool: it receives those
 decisions as hard constraints plus Sean's real replies as examples, and writes one reply that answers what
 the sender said. It never decides anything. Afterwards the analytics check the wording (length bucket,
 continuation, no invented times). Without an API key the twin still works — you get the retrieved reply
