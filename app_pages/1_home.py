@@ -4,7 +4,8 @@ from src.ui import get_data, get_metrics, header
 
 header("ITEC 4310 · Applied AI", "Text Twin Lab",
        "A digital twin of Sean that predicts how he responds to messages from people he knows — "
-       "and answers in his own words by retrieving his real past replies. No generative AI inside.")
+       "Analytical AI decides what he'd say; his real replies are retrieved, and GenAI only puts the decision into "
+       "words.")
 
 df, _ = get_data()
 metrics = get_metrics()
@@ -36,13 +37,14 @@ st.markdown("""
   <div class="pipe-arrow">→</div>
   <div class="pipe-step"><b>4 · Retrieval</b><span>Sean's real replies with the same type + decision/reaction, ranked by similarity, style &amp; length</span></div>
   <div class="pipe-arrow">→</div>
-  <div class="pipe-step"><b>5 · Twin's reply</b><span>Top match + 2 alternatives, each with a similarity score</span></div>
+  <div class="pipe-step"><b>5 · Twin's reply</b><span>Sean's best-matching real reply + a GenAI-worded reply that follows the predictions, checked by the analytics</span></div>
 </div>
 """, unsafe_allow_html=True)
 
 a, b, c = st.columns(3)
-a.markdown('<div class="card soft"><h4>Predicts, doesn\'t generate</h4><p>Every output is either a class label '
-           'from a trained classifier or a sentence Sean actually sent. Nothing is invented.</p></div>', unsafe_allow_html=True)
+a.markdown('<div class="card soft"><h4>Analytics decide, GenAI words</h4><p>Every decision (Accept/Reject, '
+           'reaction, style, length, continuation) comes from a trained classifier. GenAI only phrases a reply that '
+           'must follow those decisions — and the analytics check it afterwards.</p></div>', unsafe_allow_html=True)
 b.markdown('<div class="card soft"><h4>Measured honestly</h4><p>Stratified 5-fold cross-validation for model choice, '
            'a held-out test split for final scores, and a majority-class baseline to beat.</p></div>', unsafe_allow_html=True)
 c.markdown('<div class="card soft"><h4>Explainable</h4><p>Top words per class from logistic-regression weights, '

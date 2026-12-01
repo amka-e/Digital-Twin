@@ -1,8 +1,9 @@
 # Text Twin Lab — ITEC 4310 Applied AI
 
-A **non-generative** digital twin of Sean. It predicts how he responds to a message (Decision, Communication
-Style, Response Length, Conversation Continuation) using classic scikit-learn classifiers, then **retrieves**
-one of his real past replies using TF-IDF cosine similarity. It also includes a rule-based **Email twin**
+A digital twin of Sean. **Analytical AI** (scikit-learn classifiers) predicts how he responds to a message
+(Message Type, Decision or Reaction, Communication Style, Response Length, Conversation Continuation) and
+**retrieves** his real past replies with TF-IDF cosine similarity. A **GenAI wording layer** (Claude) then
+phrases a reply that must follow those predictions; it decides nothing itself. It also includes a rule-based **Email twin**
 concept built on fictional sample emails.
 
 ## Project layout
@@ -47,6 +48,20 @@ Features: one-hot categoricals (Relationship, Invitation Type, Time, Status, Con
 1–2-grams + char 3–5-grams). Per target we compare a majority baseline, Logistic Regression, Linear SVM,
 Random Forest, Complement NB and Gradient Boosting (balanced class weights), choose by stratified 5-fold CV
 macro-F1 on a 75% train split, and report once on the 25% held-out test split. See `RESULTS.md`.
+
+## GenAI wording layer (optional)
+`src/genai_reply.py` sends Claude the analytical decisions (as hard constraints), the known context, a
+style profile measured from Sean's 290 replies, and his real replies to similar messages; Claude returns one
+reply. The app then checks the wording (length bucket, continuation, no invented times) and shows the full
+prompt. Without a key everything else still works.
+
+- Local: set `ANTHROPIC_API_KEY` in your environment before `streamlit run streamlit_app.py`.
+- Streamlit Community Cloud: App → Settings → **Secrets**, add `ANTHROPIC_API_KEY = "sk-ant-..."`.
+  Never commit the key (`.streamlit/secrets.toml` is git-ignored).
+- Model: `claude-opus-5-5`, low effort, with server-side refusal fallback. Each reply is one API call
+  (~1–2k input tokens); results are cached per prompt in the session.
+- Course note: the professor's rule says the AI engine must not be generative. Here the engine (all
+  decisions) is analytical and GenAI is only the wording tool — confirm with the professor that this is OK.
 
 ## Adding Sean's real statement replies
 The original 290 messages are almost all invitations and requests, so the twin has **no real replies to

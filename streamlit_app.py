@@ -24,6 +24,6 @@ pages = {
 
 with st.sidebar:
     st.markdown("### Text Twin Lab")
-    st.caption("ITEC 4310 · Applied AI · non-generative digital twin")
+    st.caption("ITEC 4310 · Applied AI · analytical AI decides, GenAI words")
 
 st.navigation(pages).run()

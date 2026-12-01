@@ -5,10 +5,14 @@ from src.ui import header
 header("Page 8", "Method & definitions", "Plain-language explanations of every technique in the twin.")
 
 st.markdown("""
-<div class="card soft"><h4>Why this is non-generative AI</h4>
-<p>A generative model (like a chatbot) writes new text word by word. Our twin never does that. It only
-<b>classifies</b> (picks one label from a fixed list, e.g. Accept / Reject / Delay) and <b>retrieves</b>
-(looks up the most similar real reply Sean already sent). Every sentence it shows was written by Sean.</p></div>
+<div class="card soft"><h4>Analytical AI decides, GenAI only words it</h4>
+<p>The core of the twin is <b>analytical AI</b>: classifiers decide the Message Type, Decision or Reaction,
+Communication Style, Response Length and Conversation Continuation, and retrieval finds Sean's real replies
+to similar messages. A <b>generative model (Claude)</b> is used only as a wording tool: it receives those
+decisions as hard constraints plus Sean's real replies as examples, and writes one reply that answers what
+the sender said. It never decides anything. Afterwards the analytics check the wording (length bucket,
+continuation, no invented times). Without an API key the twin still works — you get the retrieved reply
+and can see the exact prompt the analytics would send.</p></div>
 """, unsafe_allow_html=True)
 st.write("")
 

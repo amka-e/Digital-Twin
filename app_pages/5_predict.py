@@ -2,6 +2,9 @@ import numpy as np
 import streamlit as st
 
 from src.data import ORDINAL_LEVELS, TARGETS, UNKNOWN
+import hashlib
+
+from src.genai_reply import api_key, generate
 from src.message_type import CONFIDENCE_THRESHOLD
 from src.ui import chip, esc, get_metrics, header, prob_fig, require_models, tone_for
 
@@ -156,6 +159,52 @@ def render_replies(message, resp, actual_reply: str | None = None):
             st.caption(n)
 
 
+def render_genai(record, resp, actual_reply: str | None = None, prefix: str = "live"):
+    st.markdown("**4 · GenAI-worded reply** <span class='muted'>(Claude writes the words; the analytical models "
+                "above decided what it must say)</span>", unsafe_allow_html=True)
+    cache = st.session_state.setdefault("genai_cache", {})
+    has_key = bool(api_key())
+    from src.genai_reply import build_prompt
+    prompt = build_prompt(record, resp, engine.df)
+    k = hashlib.sha256(prompt.encode("utf-8")).hexdigest()
+    if not has_key:
+        st.info("GenAI wording is off: add `ANTHROPIC_API_KEY` to Streamlit secrets (or the environment) to enable "
+                "it. The prompt below shows exactly what the analytical models would hand to it.",
+                icon=":material/key:")
+    elif k not in cache:
+        auto = st.session_state.get("genai_auto", True)
+        if auto or st.button("Generate wording", key=f"gen_{prefix}", icon=":material/edit_note:"):
+            with st.spinner("Claude is wording the reply…"):
+                cache[k] = generate(record, resp, engine.df)
+    res = cache.get(k)
+    if res is not None and res.error:
+        st.warning(res.error)
+    elif res is not None:
+        cols = st.columns(2 if actual_reply is not None else 1)
+        with cols[0]:
+            st.markdown(f'<div class="bubble-out" style="background:#7C3AED">{esc(res.reply)}</div>',
+                        unsafe_allow_html=True)
+            checks = " ".join(chip(("✓ " if c["ok"] else "⚠ ") + f"{c['check']}: {c['detail']}",
+                                   "teal" if c["ok"] else "amber") for c in res.checks)
+            st.markdown(f"<span class='muted'>Analytical checks on the wording:</span><br>{checks}",
+                        unsafe_allow_html=True)
+            st.caption(f"{res.model} · {res.usage.get('input_tokens', 0)} input / "
+                       f"{res.usage.get('output_tokens', 0)} output tokens")
+        if actual_reply is not None:
+            with cols[1]:
+                st.markdown(f'<div class="bubble-real">{esc(actual_reply)}</div>', unsafe_allow_html=True)
+                st.caption("What Sean actually said")
+        if st.button("Re-generate", key=f"regen_{prefix}", icon=":material/refresh:"):
+            cache.pop(k, None)
+            st.rerun()
+    with st.expander("What the analytical AI sent to GenAI (the full prompt)"):
+        st.code(prompt, language="text", wrap_lines=True)
+
+
+if api_key():
+    st.toggle("Auto-generate GenAI wording", value=True, key="genai_auto",
+              help="Each new prediction calls Claude once (results are cached per prompt).")
+
 run = submitted or st.session_state.pop("run_example", False)
 if run:
     st.session_state["last_record"] = current_record()
@@ -171,6 +220,8 @@ if "last_record" in st.session_state:
         render_predictions(resp)
         st.write("")
         render_replies(record["Incoming Msg"], resp)
+        st.write("")
+        render_genai(record, resp)
 
 # ---------------- held-out test ----------------
 st.divider()
@@ -194,5 +245,7 @@ if "heldout_id" in st.session_state and (df["Id"] == st.session_state["heldout_i
     actual = {k: str(row[spec["column"]]) for k, spec in TARGETS.items()}
     render_predictions(resp, actual=actual, prefix="heldout")
     render_replies(row["Incoming Msg"], resp, actual_reply=row["Actual Res Msg"])
+    st.write("")
+    render_genai(record, resp, actual_reply=row["Actual Res Msg"], prefix="heldout")
     hits = sum(actual[k] == p["label"] for k, p in resp.predictions.items())
     st.caption(f"{hits}/4 behaviour labels match Sean on this message.")

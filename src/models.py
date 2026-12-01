@@ -7,7 +7,7 @@ Protocol (same for every target):
      each model family. Selection uses mean CV macro-F1.
   3. The selected model is refit on the full train part and scored once on TEST
      (accuracy, macro-F1, per-class precision/recall, confusion matrix).
-No generative models are used anywhere: these are discriminative classifiers.
+These are discriminative classifiers; generative AI is only used later, to word replies (src/genai_reply.py).
 """
 from __future__ import annotations
 

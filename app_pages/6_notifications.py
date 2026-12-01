@@ -1,6 +1,9 @@
+import hashlib
+
 import numpy as np
 import streamlit as st
 
+from src.genai_reply import api_key, build_prompt, generate
 from src.ui import esc, header, require_models
 
 header("Page 6", "Notification demo",
@@ -40,13 +43,15 @@ def to_record(s):
             "Time": s["when"], "Status": s["status"], "Context": s["ctx"], "Incoming Msg": s["msg"]}
 
 
-def notif_html(s, resp) -> str:
+def notif_html(s, resp, worded: str | None = None) -> str:
     p = resp.predictions
     routed = (f"Reaction: {resp.reaction.label}" if resp.is_statement else f"Decision: {p['decision']['label']}")
     labels = [f"Type: {resp.message_type.type}", routed, f"Style: {p['style']['label']}",
               f"Length: {p['length']['label']}", f"Continue: {p['continuation']['label']}"]
     chips = "".join(f'<span class="mini-chip">{esc(x)}</span>' for x in labels)
     score = resp.replies[0]["msg_sim"]
+    retrieved = (f'<div class="muted" style="font-size:0.68rem">retrieved real reply: “{esc(resp.reply)}”</div>'
+                 if worded else "")
     if resp.warning:
         chips += ('<div class="muted" style="font-size:0.68rem;margin-top:3px">Low confidence — no real '
                   'statement replies from Sean yet</div>')
@@ -57,7 +62,7 @@ def notif_html(s, resp) -> str:
       <div class="notif-sender">{esc(s['sender'])}</div>
       <div>{esc(s['msg'])}</div>
       <div class="twin-suggest"><div class="lbl">Twin suggests · {score:.2f} match</div>
-      “{esc(resp.reply)}”<div>{chips}</div></div>
+      “{esc(worded or resp.reply)}”{retrieved}<div>{chips}</div></div>
     </div>"""
 
 
@@ -74,7 +79,20 @@ EMAIL_NOTIF = """
 left, right = st.columns([1, 1.1], gap="large")
 with left:
     items = SCENARIOS + st.session_state["custom_notifs"]
-    cards = "".join(notif_html(s, engine.respond(to_record(s))) for s in items[::-1])
+    use_genai = st.session_state.get("notif_genai", False) and bool(api_key())
+    cache = st.session_state.setdefault("genai_cache", {})
+    cards = []
+    for s in items[::-1]:
+        rec = to_record(s)
+        resp = engine.respond(rec)
+        worded = None
+        if use_genai:
+            k = hashlib.sha256(build_prompt(rec, resp, engine.df).encode("utf-8")).hexdigest()
+            if k not in cache:
+                cache[k] = generate(rec, resp, engine.df)
+            worded = cache[k].reply or None
+        cards.append(notif_html(s, resp, worded))
+    cards = "".join(cards)
     st.markdown(f"""
     <div class="phone"><div class="screen">
       <div class="status-bar"><span>9:41</span><span>5G ▮▮▮ 82%</span></div>
@@ -83,6 +101,9 @@ with left:
     </div></div>""", unsafe_allow_html=True)
 
 with right:
+    st.toggle("GenAI wording (Claude phrases each suggestion from the predictions)", key="notif_genai",
+              disabled=not api_key(),
+              help="Off by default: one API call per card. Needs ANTHROPIC_API_KEY in Streamlit secrets.")
     st.markdown("#### Send the twin a new text")
     with st.form("notif"):
         sender = st.text_input("From", "Riley · friend")
@@ -106,8 +127,9 @@ with right:
 
     st.markdown("#### What you're seeing")
     st.markdown(
-        "- The **suggested reply is retrieved**, never written: it's a real message Sean sent before, chosen "
-        "because its original incoming text is the closest match among replies with the predicted Decision.\n"
+        "- The **suggested reply** is Sean's best-matching real reply. Switch on *GenAI wording* to have Claude "
+        "phrase it instead, following the predicted Decision/Reaction, style, length and continuation (the real "
+        "reply is then shown underneath).\n"
         "- **Statements get a Reaction, not Accept/Reject.** The Message Type step decides whether the text is an "
         "invite, request, question or a statement; statements get a Reaction (Hype, Sympathy, …). Sean has no real "
         "replies to statements in the data yet, so those suggestions are marked low confidence.\n"

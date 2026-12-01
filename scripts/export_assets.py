@@ -142,7 +142,7 @@ def pipeline_diagram():
         if i < len(steps) - 1:
             ax.add_patch(FancyArrowPatch((x + w + 0.5, 14), (x + w + gap - 0.5, 14), arrowstyle="-|>",
                                          mutation_scale=18, color="#A5A9C0", lw=2))
-    ax.text(50, -1.5, "No generative model: every label comes from a classifier, every reply is a real past message.",
+    ax.text(50, -1.5, "Analytical AI makes every decision; GenAI (optional) only words the reply and is checked afterwards.",
             ha="center", fontsize=10.5, color=MUTED, style="italic")
     save(fig, "pipeline_diagram.png")
 
