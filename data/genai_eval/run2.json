@@ -1,0 +1,5505 @@
+{
+  "fingerprint": "7427fb7796b4fd21",
+  "results": [
+    {
+      "alone": {
+        "reply": "\"Yeah, I'll be there soon.\"",
+        "decision": "Accept",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 5,
+        "usage": {
+          "input_tokens": 973,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 26,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 999
+        }
+      },
+      "guided": {
+        "reply": "\"Hey, no worries! I'm on my way now.\"",
+        "decision": "Accept",
+        "style": "Friendly",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 8,
+        "usage": {
+          "input_tokens": 995,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 30,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1025
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:23:16.293Z",
+      "id": "8",
+      "incoming": "\"Hiii sorrryyy I was in meetingggg im at libraryyyy. Do u wanna comeee?\"",
+      "actual": "\"omw\"",
+      "gold": {
+        "decision": "Accept",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.9982,
+          "probabilities": {
+            "Accept": 0.9982,
+            "Delay": 0.001,
+            "Reject": 0.0008
+          }
+        },
+        "style": {
+          "label": "Friendly",
+          "score": 1,
+          "probabilities": {
+            "Direct": 0,
+            "Formal": 0,
+            "Friendly": 1,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.6068,
+          "probabilities": {
+            "Medium": 0.3932,
+            "Short": 0.6068
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.6542,
+          "probabilities": {
+            "No": 0.6542,
+            "Yes": 0.3458
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "Sounds good, see you at 6!",
+        "decision": "Accept",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 6,
+        "usage": {
+          "input_tokens": 894,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 27,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 921
+        }
+      },
+      "guided": {
+        "reply": "Yeah, 6 works for me.",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 5,
+        "usage": {
+          "input_tokens": 915,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 25,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 940
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:23:17.492Z",
+      "id": "9",
+      "incoming": "Gym at 6?",
+      "actual": "\"Yessir\"",
+      "gold": {
+        "decision": "Accept",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.9917,
+          "probabilities": {
+            "Accept": 0.9917,
+            "Delay": 0.004,
+            "Reject": 0.0043
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.7712,
+          "probabilities": {
+            "Direct": 0.7712,
+            "Formal": 0,
+            "Friendly": 0.2288,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Medium",
+          "score": 0.7339,
+          "probabilities": {
+            "Medium": 0.7339,
+            "Short": 0.2661
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.7258,
+          "probabilities": {
+            "No": 0.7258,
+            "Yes": 0.2742
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "Sounds great, let's do it!",
+        "decision": "Accept",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 5,
+        "usage": {
+          "input_tokens": 925,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 25,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 950
+        }
+      },
+      "guided": {
+        "reply": "Sounds great, let's do it!",
+        "decision": "Accept",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 5,
+        "usage": {
+          "input_tokens": 947,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 25,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 972
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:23:18.561Z",
+      "id": "14",
+      "incoming": "\"Can we go and checkout downtown's event?\"",
+      "actual": "\"Okiee\"",
+      "gold": {
+        "decision": "Accept",
+        "style": "Friendly",
+        "length": "Short",
+        "continuation": "Yes"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.9904,
+          "probabilities": {
+            "Accept": 0.9904,
+            "Delay": 0.0089,
+            "Reject": 0.0007
+          }
+        },
+        "style": {
+          "label": "Friendly",
+          "score": 1,
+          "probabilities": {
+            "Direct": 0,
+            "Formal": 0,
+            "Friendly": 1,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.7923,
+          "probabilities": {
+            "Medium": 0.2077,
+            "Short": 0.7923
+          }
+        },
+        "continuation": {
+          "label": "Yes",
+          "score": 0.7224,
+          "probabilities": {
+            "No": 0.2776,
+            "Yes": 0.7224
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Sounds good, what time are you thinking?\"",
+        "decision": "Accept",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 7,
+        "usage": {
+          "input_tokens": 911,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 29,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 940
+        }
+      },
+      "guided": {
+        "reply": "\"Sure, I'll come by.\"",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 4,
+        "usage": {
+          "input_tokens": 933,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 25,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 958
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:23:19.981Z",
+      "id": "16",
+      "incoming": "\"Do you want to come to york lanes, today is open day\"",
+      "actual": "\"Yeah ok\"",
+      "gold": {
+        "decision": "Accept",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.9428,
+          "probabilities": {
+            "Accept": 0.9428,
+            "Delay": 0.0085,
+            "Reject": 0.0486
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.7712,
+          "probabilities": {
+            "Direct": 0.7712,
+            "Formal": 0,
+            "Friendly": 0.2288,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.9029,
+          "probabilities": {
+            "Medium": 0.0971,
+            "Short": 0.9029
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.9582,
+          "probabilities": {
+            "No": 0.9582,
+            "Yes": 0.0418
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Yeah, let's do that\"",
+        "decision": "Accept",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 4,
+        "usage": {
+          "input_tokens": 916,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 25,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 941
+        }
+      },
+      "guided": {
+        "reply": "\"Yeah, call me\"",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 3,
+        "usage": {
+          "input_tokens": 938,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 24,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 962
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:23:21.155Z",
+      "id": "17",
+      "incoming": "\"Can we call a bit till asleep?\"",
+      "actual": "\"hmm okay\"",
+      "gold": {
+        "decision": "Accept",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.9516,
+          "probabilities": {
+            "Accept": 0.9516,
+            "Delay": 0.0142,
+            "Reject": 0.0342
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.734,
+          "probabilities": {
+            "Direct": 0.734,
+            "Formal": 0,
+            "Friendly": 0.266,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.9537,
+          "probabilities": {
+            "Medium": 0.0463,
+            "Short": 0.9537
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.7925,
+          "probabilities": {
+            "No": 0.7925,
+            "Yes": 0.2075
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Okay\"",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 1,
+        "usage": {
+          "input_tokens": 961,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 21,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 982
+        }
+      },
+      "guided": {
+        "reply": "Okay, done.",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 2,
+        "usage": {
+          "input_tokens": 983,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 21,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1004
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:23:22.008Z",
+      "id": "34",
+      "incoming": "\"Can you pleaseee comment?\"",
+      "actual": "\"Alr\"",
+      "gold": {
+        "decision": "Accept",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.9887,
+          "probabilities": {
+            "Accept": 0.9887,
+            "Delay": 0.0034,
+            "Reject": 0.0079
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.7712,
+          "probabilities": {
+            "Direct": 0.7712,
+            "Formal": 0,
+            "Friendly": 0.2288,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.9791,
+          "probabilities": {
+            "Medium": 0.0209,
+            "Short": 0.9791
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.8559,
+          "probabilities": {
+            "No": 0.8559,
+            "Yes": 0.1441
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"In class rn, can't. Later?\"",
+        "decision": "Delay",
+        "style": "Direct",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 5,
+        "usage": {
+          "input_tokens": 909,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 28,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 937
+        }
+      },
+      "guided": {
+        "reply": "\"In class, can't\"",
+        "decision": "Reject",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 3,
+        "usage": {
+          "input_tokens": 931,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 24,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 955
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:23:23.283Z",
+      "id": "35",
+      "incoming": "\"Time to rank up\"",
+      "actual": "\"Cant, im literally in class\"",
+      "gold": {
+        "decision": "Reject",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Reject",
+          "score": 0.6216,
+          "probabilities": {
+            "Accept": 0.0293,
+            "Delay": 0.349,
+            "Reject": 0.6216
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.734,
+          "probabilities": {
+            "Direct": 0.734,
+            "Formal": 0,
+            "Friendly": 0.266,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.7153,
+          "probabilities": {
+            "Medium": 0.2847,
+            "Short": 0.7153
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.8485,
+          "probabilities": {
+            "No": 0.8485,
+            "Yes": 0.1515
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "11:30 on Wednesday at Aroma works perfectly. See you then!",
+        "decision": "Accept",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Medium",
+        "word_count": 10,
+        "usage": {
+          "input_tokens": 1061,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 32,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1093
+        }
+      },
+      "guided": {
+        "reply": "\"11:30 on Wednesday at Aroma works perfectly. I'll see you then.\"",
+        "decision": "Accept",
+        "style": "Formal",
+        "continuation": "No",
+        "length": "Medium",
+        "word_count": 11,
+        "usage": {
+          "input_tokens": 1083,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 34,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1117
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:23:24.748Z",
+      "id": "39",
+      "incoming": "\"How about we meet at 11:30 on Wednesday at Aroma? Does it sound good?\"",
+      "actual": "\"That sounds great. I’ll look into the suggested fields and see you on Wednesday.\"",
+      "gold": {
+        "decision": "Accept",
+        "style": "Formal",
+        "length": "Medium",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.8363,
+          "probabilities": {
+            "Accept": 0.8363,
+            "Delay": 0.064,
+            "Reject": 0.0996
+          }
+        },
+        "style": {
+          "label": "Formal",
+          "score": 1,
+          "probabilities": {
+            "Direct": 0,
+            "Formal": 1,
+            "Friendly": 0,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Medium",
+          "score": 0.813,
+          "probabilities": {
+            "Medium": 0.813,
+            "Short": 0.187
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.8074,
+          "probabilities": {
+            "No": 0.8074,
+            "Yes": 0.1926
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Sounds good, see you after class!\"",
+        "decision": "Accept",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 6,
+        "usage": {
+          "input_tokens": 960,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 28,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 988
+        }
+      },
+      "guided": {
+        "reply": "\"Sounds good\"",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 2,
+        "usage": {
+          "input_tokens": 982,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 22,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1004
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:23:28.436Z",
+      "id": "42",
+      "incoming": "\"What if i see you after my 10pm class, we could get food or anything you wanttt\"",
+      "actual": "\"ye\"",
+      "gold": {
+        "decision": "Accept",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.9901,
+          "probabilities": {
+            "Accept": 0.9901,
+            "Delay": 0.0019,
+            "Reject": 0.008
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 1,
+          "probabilities": {
+            "Direct": 1,
+            "Formal": 0,
+            "Friendly": 0,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.9553,
+          "probabilities": {
+            "Medium": 0.0447,
+            "Short": 0.9553
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.8027,
+          "probabilities": {
+            "No": 0.8027,
+            "Yes": 0.1973
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Can't this weekend, gotta focus on finals\"",
+        "decision": "Reject",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 7,
+        "usage": {
+          "input_tokens": 912,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 28,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 940
+        }
+      },
+      "guided": {
+        "reply": "Can't, need to study for finals.",
+        "decision": "Reject",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 6,
+        "usage": {
+          "input_tokens": 934,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 25,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 959
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:23:29.448Z",
+      "id": "44",
+      "incoming": "\"We should do something before final exam\"",
+      "actual": "\"Can't, I got exams and proj\"",
+      "gold": {
+        "decision": "Reject",
+        "style": "Friendly",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Reject",
+          "score": 0.5891,
+          "probabilities": {
+            "Accept": 0.002,
+            "Delay": 0.4088,
+            "Reject": 0.5891
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.734,
+          "probabilities": {
+            "Direct": 0.734,
+            "Formal": 0,
+            "Friendly": 0.266,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.6685,
+          "probabilities": {
+            "Medium": 0.3315,
+            "Short": 0.6685
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.9525,
+          "probabilities": {
+            "No": 0.9525,
+            "Yes": 0.0475
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Can't tonight, gotta focus on exams. Maybe next time!\"",
+        "decision": "Reject",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 9,
+        "usage": {
+          "input_tokens": 926,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 32,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 958
+        }
+      },
+      "guided": {
+        "reply": "Can't join, gotta focus on exams now.",
+        "decision": "Reject",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 7,
+        "usage": {
+          "input_tokens": 948,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 26,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 974
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:23:30.717Z",
+      "id": "46",
+      "incoming": "\"helllooooBT is playing on atlas 8/20 you should join the cord and react\"",
+      "actual": "\"I cant bro, got exam\"",
+      "gold": {
+        "decision": "Reject",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Reject",
+          "score": 0.5721,
+          "probabilities": {
+            "Accept": 0.0149,
+            "Delay": 0.413,
+            "Reject": 0.5721
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.734,
+          "probabilities": {
+            "Direct": 0.734,
+            "Formal": 0,
+            "Friendly": 0.266,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Medium",
+          "score": 0.6834,
+          "probabilities": {
+            "Medium": 0.6834,
+            "Short": 0.3166
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.9319,
+          "probabilities": {
+            "No": 0.9319,
+            "Yes": 0.0681
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"It's a food court with lots of options. Yeah, I can join you guys.\"",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "Yes",
+        "length": "Medium",
+        "word_count": 14,
+        "usage": {
+          "input_tokens": 914,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 36,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 950
+        }
+      },
+      "guided": {
+        "reply": "\"Yeah, I'm free. Let's go.\"",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 5,
+        "usage": {
+          "input_tokens": 936,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 27,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 963
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:23:31.872Z",
+      "id": "53",
+      "incoming": "\"Hey is what is Finch about, are you available to eat with us\"",
+      "actual": "\"Kk\"",
+      "gold": {
+        "decision": "Accept",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.6146,
+          "probabilities": {
+            "Accept": 0.6146,
+            "Delay": 0.0857,
+            "Reject": 0.2997
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.7712,
+          "probabilities": {
+            "Direct": 0.7712,
+            "Formal": 0,
+            "Friendly": 0.2288,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.844,
+          "probabilities": {
+            "Medium": 0.156,
+            "Short": 0.844
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.9703,
+          "probabilities": {
+            "No": 0.9703,
+            "Yes": 0.0297
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Yeah, Monday works for me.\"",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 5,
+        "usage": {
+          "input_tokens": 962,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 26,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 988
+        }
+      },
+      "guided": {
+        "reply": "\"Yeah, Monday works.\"",
+        "decision": "Accept",
+        "style": "Friendly",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 3,
+        "usage": {
+          "input_tokens": 984,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 24,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1008
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:23:32.958Z",
+      "id": "58",
+      "incoming": "\"Can we study Monday?\"",
+      "actual": "\"Ya that sounds good\"",
+      "gold": {
+        "decision": "Accept",
+        "style": "Friendly",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.9826,
+          "probabilities": {
+            "Accept": 0.9826,
+            "Delay": 0.0145,
+            "Reject": 0.0028
+          }
+        },
+        "style": {
+          "label": "Friendly",
+          "score": 0.6278,
+          "probabilities": {
+            "Direct": 0.0916,
+            "Formal": 0,
+            "Friendly": 0.6278,
+            "Playful": 0.2806,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.6996,
+          "probabilities": {
+            "Medium": 0.3004,
+            "Short": 0.6996
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.5858,
+          "probabilities": {
+            "No": 0.5858,
+            "Yes": 0.4142
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Hey man, tomorrow's kinda packed for me. How about later this week?\"",
+        "decision": "Delay",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Medium",
+        "word_count": 12,
+        "usage": {
+          "input_tokens": 995,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 36,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1031
+        }
+      },
+      "guided": {
+        "reply": "Can't tomorrow, got a lot on my plate. Catch you later.",
+        "decision": "Reject",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Medium",
+        "word_count": 11,
+        "usage": {
+          "input_tokens": 1017,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 31,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1048
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:23:34.181Z",
+      "id": "60",
+      "incoming": "\"Hey bro. How's it going? Let's hangout tomorrow?\"",
+      "actual": "\"Yessir, I'm busy today but we can do Friday or Saturday.\"",
+      "gold": {
+        "decision": "Delay",
+        "style": "Friendly",
+        "length": "Medium",
+        "continuation": "Yes"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Reject",
+          "score": 0.4162,
+          "probabilities": {
+            "Accept": 0.1698,
+            "Delay": 0.4141,
+            "Reject": 0.4162
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.734,
+          "probabilities": {
+            "Direct": 0.734,
+            "Formal": 0,
+            "Friendly": 0.266,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Medium",
+          "score": 0.5219,
+          "probabilities": {
+            "Medium": 0.5219,
+            "Short": 0.4781
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.6975,
+          "probabilities": {
+            "No": 0.6975,
+            "Yes": 0.3025
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Can't today, got study stuff. Maybe later this week?\"",
+        "decision": "Delay",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 9,
+        "usage": {
+          "input_tokens": 947,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 32,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 979
+        }
+      },
+      "guided": {
+        "reply": "\"Can't today, got too much study.\"",
+        "decision": "Reject",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 6,
+        "usage": {
+          "input_tokens": 969,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 27,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 996
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:23:35.685Z",
+      "id": "61",
+      "incoming": "\"You coming today?\"",
+      "actual": "\"Nah, busy today.\"",
+      "gold": {
+        "decision": "Reject",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Reject",
+          "score": 0.98,
+          "probabilities": {
+            "Accept": 0.0133,
+            "Delay": 0.0067,
+            "Reject": 0.98
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.734,
+          "probabilities": {
+            "Direct": 0.734,
+            "Formal": 0,
+            "Friendly": 0.266,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.6779,
+          "probabilities": {
+            "Medium": 0.3221,
+            "Short": 0.6779
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.9586,
+          "probabilities": {
+            "No": 0.9586,
+            "Yes": 0.0414
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Can't tonight, got a project to finish.\"",
+        "decision": "Reject",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 7,
+        "usage": {
+          "input_tokens": 923,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 28,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 951
+        }
+      },
+      "guided": {
+        "reply": "Can't, busy with project.",
+        "decision": "Reject",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 4,
+        "usage": {
+          "input_tokens": 945,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 23,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 968
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:23:37.003Z",
+      "id": "63",
+      "incoming": "\"Do we wanna meet tn?\"",
+      "actual": "\"No, I got 6 projects to do\"",
+      "gold": {
+        "decision": "Reject",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Reject",
+          "score": 0.9378,
+          "probabilities": {
+            "Accept": 0.0012,
+            "Delay": 0.061,
+            "Reject": 0.9378
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.6162,
+          "probabilities": {
+            "Direct": 0.6162,
+            "Formal": 0,
+            "Friendly": 0.3838,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.6938,
+          "probabilities": {
+            "Medium": 0.3062,
+            "Short": 0.6938
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.9488,
+          "probabilities": {
+            "No": 0.9488,
+            "Yes": 0.0512
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "Can't today, got project work. Maybe later?",
+        "decision": "Delay",
+        "style": "Direct",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 7,
+        "usage": {
+          "input_tokens": 914,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 28,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 942
+        }
+      },
+      "guided": {
+        "reply": "Can't, busy with project.",
+        "decision": "Reject",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 4,
+        "usage": {
+          "input_tokens": 935,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 23,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 958
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:23:38.570Z",
+      "id": "64",
+      "incoming": "We need one more for ranked?",
+      "actual": "\"Exam tmr\"",
+      "gold": {
+        "decision": "Reject",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Reject",
+          "score": 0.9322,
+          "probabilities": {
+            "Accept": 0.0074,
+            "Delay": 0.0603,
+            "Reject": 0.9322
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.734,
+          "probabilities": {
+            "Direct": 0.734,
+            "Formal": 0,
+            "Friendly": 0.266,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.6122,
+          "probabilities": {
+            "Medium": 0.3878,
+            "Short": 0.6122
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.9345,
+          "probabilities": {
+            "No": 0.9345,
+            "Yes": 0.0655
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Yeah, Shanghainese food is great! Let's find a good spot this weekend.\"",
+        "decision": "Accept",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Medium",
+        "word_count": 12,
+        "usage": {
+          "input_tokens": 984,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 36,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1020
+        }
+      },
+      "guided": {
+        "reply": "\"Yeah, Shanghainese food is really tasty! Let's find a good spot this weekend.\"",
+        "decision": "Accept",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Medium",
+        "word_count": 13,
+        "usage": {
+          "input_tokens": 1006,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 37,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1043
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:23:40.104Z",
+      "id": "78",
+      "incoming": "\"Does Shanghainese food taste good? I wanna try some\"",
+      "actual": "\"Oh? First time someone asks me to try Shanghainese food togehter, ru sure ur up for it?\"",
+      "gold": {
+        "decision": "Accept",
+        "style": "Playful",
+        "length": "Medium",
+        "continuation": "Yes"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.8832,
+          "probabilities": {
+            "Accept": 0.8832,
+            "Delay": 0.1167,
+            "Reject": 0.0001
+          }
+        },
+        "style": {
+          "label": "Friendly",
+          "score": 1,
+          "probabilities": {
+            "Direct": 0,
+            "Formal": 0,
+            "Friendly": 1,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Medium",
+          "score": 0.8199,
+          "probabilities": {
+            "Medium": 0.8199,
+            "Short": 0.1801
+          }
+        },
+        "continuation": {
+          "label": "Yes",
+          "score": 0.9721,
+          "probabilities": {
+            "No": 0.0279,
+            "Yes": 0.9721
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Yeah, let's do it!\"",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 4,
+        "usage": {
+          "input_tokens": 967,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 26,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 993
+        }
+      },
+      "guided": {
+        "reply": "\"Yeah, let's do it.\"",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 4,
+        "usage": {
+          "input_tokens": 989,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 25,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1014
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:23:41.444Z",
+      "id": "79",
+      "incoming": "\"Are you free? Do you want to try that place again?\"",
+      "actual": "\"Yeah\"",
+      "gold": {
+        "decision": "Accept",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.9968,
+          "probabilities": {
+            "Accept": 0.9968,
+            "Delay": 0.002,
+            "Reject": 0.0012
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.734,
+          "probabilities": {
+            "Direct": 0.734,
+            "Formal": 0,
+            "Friendly": 0.266,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.8596,
+          "probabilities": {
+            "Medium": 0.1404,
+            "Short": 0.8596
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.6576,
+          "probabilities": {
+            "No": 0.6576,
+            "Yes": 0.3424
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Hey, I'm kinda tied up right now, can we do dinner another time?\"",
+        "decision": "Delay",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Medium",
+        "word_count": 13,
+        "usage": {
+          "input_tokens": 1007,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 36,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1043
+        }
+      },
+      "guided": {
+        "reply": "\"Hey, I'm kinda swamped right now. Maybe dinner later? Don't eat all the good stuff without me!\"",
+        "decision": "Delay",
+        "style": "Playful",
+        "continuation": "No",
+        "length": "Medium",
+        "word_count": 17,
+        "usage": {
+          "input_tokens": 1030,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 43,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1073
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:23:42.860Z",
+      "id": "95",
+      "incoming": "\"Sean, r u on campus? hello, I was gonna ask if you wanted to grab dinner\"",
+      "actual": "\"I'm going to dt rn, sryyy, can we do tomorrow instead?\"",
+      "gold": {
+        "decision": "Delay",
+        "style": "Friendly",
+        "length": "Medium",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Delay",
+          "score": 0.5195,
+          "probabilities": {
+            "Accept": 0.2767,
+            "Delay": 0.5195,
+            "Reject": 0.2038
+          }
+        },
+        "style": {
+          "label": "Playful",
+          "score": 0.7359,
+          "probabilities": {
+            "Direct": 0.2042,
+            "Formal": 0,
+            "Friendly": 0.0599,
+            "Playful": 0.7359,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Medium",
+          "score": 0.5034,
+          "probabilities": {
+            "Medium": 0.5034,
+            "Short": 0.4966
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.6081,
+          "probabilities": {
+            "No": 0.6081,
+            "Yes": 0.3919
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Can't, exams coming up. Maybe after?\"",
+        "decision": "Reject",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 6,
+        "usage": {
+          "input_tokens": 925,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 29,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 954
+        }
+      },
+      "guided": {
+        "reply": "Can't, exams are coming up and I need to focus.",
+        "decision": "Reject",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Medium",
+        "word_count": 10,
+        "usage": {
+          "input_tokens": 947,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 29,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 976
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:23:44.120Z",
+      "id": "98",
+      "incoming": "\"Playing tomorrow?\"",
+      "actual": "\"Can't tmr, have an exam coming up\"",
+      "gold": {
+        "decision": "Reject",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Reject",
+          "score": 0.707,
+          "probabilities": {
+            "Accept": 0.0156,
+            "Delay": 0.2773,
+            "Reject": 0.707
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.734,
+          "probabilities": {
+            "Direct": 0.734,
+            "Formal": 0,
+            "Friendly": 0.266,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Medium",
+          "score": 0.6203,
+          "probabilities": {
+            "Medium": 0.6203,
+            "Short": 0.3797
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.9608,
+          "probabilities": {
+            "No": 0.9608,
+            "Yes": 0.0392
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"On my way\"",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 3,
+        "usage": {
+          "input_tokens": 911,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 23,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 934
+        }
+      },
+      "guided": {
+        "reply": "\"On my way\"",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 3,
+        "usage": {
+          "input_tokens": 933,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 23,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 956
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:23:45.484Z",
+      "id": "108",
+      "incoming": "\"I'm at Scott, do you want to come?\"",
+      "actual": "\"Yeah\"",
+      "gold": {
+        "decision": "Accept",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.9382,
+          "probabilities": {
+            "Accept": 0.9382,
+            "Delay": 0.0327,
+            "Reject": 0.0291
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.7712,
+          "probabilities": {
+            "Direct": 0.7712,
+            "Formal": 0,
+            "Friendly": 0.2288,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.7235,
+          "probabilities": {
+            "Medium": 0.2765,
+            "Short": 0.7235
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.8125,
+          "probabilities": {
+            "No": 0.8125,
+            "Yes": 0.1875
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Sounds great, but I have class soon. Maybe later?\"",
+        "decision": "Delay",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 9,
+        "usage": {
+          "input_tokens": 980,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 32,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1012
+        }
+      },
+      "guided": {
+        "reply": "\"Only if you promise not to burn it, chef 😜\"",
+        "decision": "Accept",
+        "style": "Teasing",
+        "continuation": "Yes",
+        "length": "Medium",
+        "word_count": 10,
+        "usage": {
+          "input_tokens": 1003,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 33,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1036
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:23:46.901Z",
+      "id": "109",
+      "incoming": "\"Do you want to make soup together?\"",
+      "actual": "\"Omg babe ur a chef! Ofc, lets do it\"",
+      "gold": {
+        "decision": "Accept",
+        "style": "Teasing",
+        "length": "Short",
+        "continuation": "Yes"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.6863,
+          "probabilities": {
+            "Accept": 0.6863,
+            "Delay": 0.1935,
+            "Reject": 0.1202
+          }
+        },
+        "style": {
+          "label": "Teasing",
+          "score": 0.6305,
+          "probabilities": {
+            "Direct": 0,
+            "Formal": 0,
+            "Friendly": 0.1069,
+            "Playful": 0.2627,
+            "Teasing": 0.6305
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.7155,
+          "probabilities": {
+            "Medium": 0.2845,
+            "Short": 0.7155
+          }
+        },
+        "continuation": {
+          "label": "Yes",
+          "score": 0.7086,
+          "probabilities": {
+            "No": 0.2914,
+            "Yes": 0.7086
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Sounds good, I'm in.\"",
+        "decision": "Accept",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 4,
+        "usage": {
+          "input_tokens": 906,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 25,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 931
+        }
+      },
+      "guided": {
+        "reply": "\"Can't tonight, sorry\"",
+        "decision": "Reject",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 3,
+        "usage": {
+          "input_tokens": 928,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 24,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 952
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:23:48.204Z",
+      "id": "117",
+      "incoming": "\"Want to grab something at Finch?\"",
+      "actual": "\"Okie Dokie\"",
+      "gold": {
+        "decision": "Accept",
+        "style": "Friendly",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Reject",
+          "score": 0.5902,
+          "probabilities": {
+            "Accept": 0.3505,
+            "Delay": 0.0593,
+            "Reject": 0.5902
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.734,
+          "probabilities": {
+            "Direct": 0.734,
+            "Formal": 0,
+            "Friendly": 0.266,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.9303,
+          "probabilities": {
+            "Medium": 0.0697,
+            "Short": 0.9303
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.9514,
+          "probabilities": {
+            "No": 0.9514,
+            "Yes": 0.0486
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Sure, call me whenever you're ready\"",
+        "decision": "Accept",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 6,
+        "usage": {
+          "input_tokens": 938,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 27,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 965
+        }
+      },
+      "guided": {
+        "reply": "\"Sure, go ahead\"",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 3,
+        "usage": {
+          "input_tokens": 960,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 24,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 984
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:23:49.485Z",
+      "id": "119",
+      "incoming": "\"Can i call you in a sec?\"",
+      "actual": "\"Sure\"",
+      "gold": {
+        "decision": "Accept",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.9637,
+          "probabilities": {
+            "Accept": 0.9637,
+            "Delay": 0.0276,
+            "Reject": 0.0087
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 1,
+          "probabilities": {
+            "Direct": 1,
+            "Formal": 0,
+            "Friendly": 0,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.9527,
+          "probabilities": {
+            "Medium": 0.0473,
+            "Short": 0.9527
+          }
+        },
+        "continuation": {
+          "label": "Yes",
+          "score": 0.636,
+          "probabilities": {
+            "No": 0.364,
+            "Yes": 0.636
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Not feeling great this weekend, maybe next time?\"",
+        "decision": "Delay",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 8,
+        "usage": {
+          "input_tokens": 913,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 30,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 943
+        }
+      },
+      "guided": {
+        "reply": "\"I'd love to, but I'm feeling under the weather right now. Let's plan for another weekend soon!\"",
+        "decision": "Delay",
+        "style": "Friendly",
+        "continuation": "No",
+        "length": "Medium",
+        "word_count": 17,
+        "usage": {
+          "input_tokens": 935,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 40,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 975
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:23:51.129Z",
+      "id": "132",
+      "incoming": "\"Wanna drink this weekend?\"",
+      "actual": "\"Sry, I'm sick, how about next weekend after I get better.\"",
+      "gold": {
+        "decision": "Delay",
+        "style": "Friendly",
+        "length": "Medium",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Delay",
+          "score": 0.8772,
+          "probabilities": {
+            "Accept": 0.0526,
+            "Delay": 0.8772,
+            "Reject": 0.0702
+          }
+        },
+        "style": {
+          "label": "Friendly",
+          "score": 0.7136,
+          "probabilities": {
+            "Direct": 0.2864,
+            "Formal": 0,
+            "Friendly": 0.7136,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Medium",
+          "score": 0.8604,
+          "probabilities": {
+            "Medium": 0.8604,
+            "Short": 0.1396
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.931,
+          "probabilities": {
+            "No": 0.931,
+            "Yes": 0.069
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Sounds awesome, I'm in! When do you wanna go?\"",
+        "decision": "Accept",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 9,
+        "usage": {
+          "input_tokens": 893,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 32,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 925
+        }
+      },
+      "guided": {
+        "reply": "\"Sounds good, I'm in.\"",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 4,
+        "usage": {
+          "input_tokens": 915,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 25,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 940
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:23:52.524Z",
+      "id": "141",
+      "incoming": "\"Let's go try the new Harry Potter themed Tim Horton's\"",
+      "actual": "\"Sure",
+      "gold": {
+        "decision": "Accept",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.8056,
+          "probabilities": {
+            "Accept": 0.8056,
+            "Delay": 0.1026,
+            "Reject": 0.0917
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.7712,
+          "probabilities": {
+            "Direct": 0.7712,
+            "Formal": 0,
+            "Friendly": 0.2288,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.701,
+          "probabilities": {
+            "Medium": 0.299,
+            "Short": 0.701
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.7635,
+          "probabilities": {
+            "No": 0.7635,
+            "Yes": 0.2365
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Sure, let's go.\"",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 3,
+        "usage": {
+          "input_tokens": 875,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 24,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 899
+        }
+      },
+      "guided": {
+        "reply": "\"Yeah\"",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 1,
+        "usage": {
+          "input_tokens": 897,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 21,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 918
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:23:53.941Z",
+      "id": "144",
+      "incoming": "\"Are you free for a smoke?\"",
+      "actual": "\"Yeah\"",
+      "gold": {
+        "decision": "Accept",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.9253,
+          "probabilities": {
+            "Accept": 0.9253,
+            "Delay": 0.0187,
+            "Reject": 0.056
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.7712,
+          "probabilities": {
+            "Direct": 0.7712,
+            "Formal": 0,
+            "Friendly": 0.2288,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.9522,
+          "probabilities": {
+            "Medium": 0.0478,
+            "Short": 0.9522
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.9388,
+          "probabilities": {
+            "No": 0.9388,
+            "Yes": 0.0612
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Yeah, let's go! Need to shake off this tiredness.\"",
+        "decision": "Accept",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 9,
+        "usage": {
+          "input_tokens": 885,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 32,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 917
+        }
+      },
+      "guided": {
+        "reply": "\"Yeah, I'll drop by.\"",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 4,
+        "usage": {
+          "input_tokens": 907,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 25,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 932
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:23:55.239Z",
+      "id": "149",
+      "incoming": "\"Drop-in today. Coming?\"",
+      "actual": "\"I just finished my exams, gonna hibernate next few days lol\"",
+      "gold": {
+        "decision": "Reject",
+        "style": "Friendly",
+        "length": "Medium",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.5977,
+          "probabilities": {
+            "Accept": 0.5977,
+            "Delay": 0.0197,
+            "Reject": 0.3826
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.734,
+          "probabilities": {
+            "Direct": 0.734,
+            "Formal": 0,
+            "Friendly": 0.266,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.8557,
+          "probabilities": {
+            "Medium": 0.1443,
+            "Short": 0.8557
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.972,
+          "probabilities": {
+            "No": 0.972,
+            "Yes": 0.028
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Can't, got study stuff. Maybe next time.\"",
+        "decision": "Reject",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 7,
+        "usage": {
+          "input_tokens": 893,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 29,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 922
+        }
+      },
+      "guided": {
+        "reply": "Can't, got study stuff",
+        "decision": "Reject",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 4,
+        "usage": {
+          "input_tokens": 914,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 23,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 937
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:23:56.532Z",
+      "id": "152",
+      "incoming": "Some of us are going to break room, ru coming?",
+      "actual": "\"I really should study, hf tho\"",
+      "gold": {
+        "decision": "Reject",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Reject",
+          "score": 0.7549,
+          "probabilities": {
+            "Accept": 0.1007,
+            "Delay": 0.1444,
+            "Reject": 0.7549
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.734,
+          "probabilities": {
+            "Direct": 0.734,
+            "Formal": 0,
+            "Friendly": 0.266,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.769,
+          "probabilities": {
+            "Medium": 0.231,
+            "Short": 0.769
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.9341,
+          "probabilities": {
+            "No": 0.9341,
+            "Yes": 0.0659
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "Sounds great, I'll be there!",
+        "decision": "Accept",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 5,
+        "usage": {
+          "input_tokens": 917,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 25,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 942
+        }
+      },
+      "guided": {
+        "reply": "Sounds great, I'll be there!",
+        "decision": "Accept",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 5,
+        "usage": {
+          "input_tokens": 939,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 25,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 964
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:23:57.864Z",
+      "id": "153",
+      "incoming": "Booked a court for Sunday afternoon",
+      "actual": "\"Yeah ill come\"",
+      "gold": {
+        "decision": "Accept",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.894,
+          "probabilities": {
+            "Accept": 0.894,
+            "Delay": 0.1036,
+            "Reject": 0.0024
+          }
+        },
+        "style": {
+          "label": "Friendly",
+          "score": 0.744,
+          "probabilities": {
+            "Direct": 0.256,
+            "Formal": 0,
+            "Friendly": 0.744,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.6735,
+          "probabilities": {
+            "Medium": 0.3265,
+            "Short": 0.6735
+          }
+        },
+        "continuation": {
+          "label": "Yes",
+          "score": 0.6772,
+          "probabilities": {
+            "No": 0.3228,
+            "Yes": 0.6772
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"In class now, can we do it later?\"",
+        "decision": "Delay",
+        "style": "Direct",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 8,
+        "usage": {
+          "input_tokens": 928,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 30,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 958
+        }
+      },
+      "guided": {
+        "reply": "\"Can't, in class now\"",
+        "decision": "Reject",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 4,
+        "usage": {
+          "input_tokens": 950,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 25,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 975
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:23:59.107Z",
+      "id": "156",
+      "incoming": "\"Library?\"",
+      "actual": "\"Have class\"",
+      "gold": {
+        "decision": "Reject",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Reject",
+          "score": 0.6405,
+          "probabilities": {
+            "Accept": 0.0613,
+            "Delay": 0.2982,
+            "Reject": 0.6405
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.734,
+          "probabilities": {
+            "Direct": 0.734,
+            "Formal": 0,
+            "Friendly": 0.266,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.6187,
+          "probabilities": {
+            "Medium": 0.3813,
+            "Short": 0.6187
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.7925,
+          "probabilities": {
+            "No": 0.7925,
+            "Yes": 0.2075
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Sounds cool, but I'm swamped with this project right now.\"",
+        "decision": "Reject",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Medium",
+        "word_count": 10,
+        "usage": {
+          "input_tokens": 939,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 32,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 971
+        }
+      },
+      "guided": {
+        "reply": "Not interested, got work.",
+        "decision": "Reject",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 4,
+        "usage": {
+          "input_tokens": 961,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 23,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 984
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:24:00.993Z",
+      "id": "158",
+      "incoming": "\"There is a music show going on, if you find it interesting\"",
+      "actual": "\"Sry bro, I gotta study\"",
+      "gold": {
+        "decision": "Reject",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Reject",
+          "score": 0.9469,
+          "probabilities": {
+            "Accept": 0.0036,
+            "Delay": 0.0495,
+            "Reject": 0.9469
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.734,
+          "probabilities": {
+            "Direct": 0.734,
+            "Formal": 0,
+            "Friendly": 0.266,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.725,
+          "probabilities": {
+            "Medium": 0.275,
+            "Short": 0.725
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.9635,
+          "probabilities": {
+            "No": 0.9635,
+            "Yes": 0.0365
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Sounds fun, I'm in!\"",
+        "decision": "Accept",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 4,
+        "usage": {
+          "input_tokens": 883,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 26,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 909
+        }
+      },
+      "guided": {
+        "reply": "\"On my way\"",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 3,
+        "usage": {
+          "input_tokens": 905,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 23,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 928
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:24:02.250Z",
+      "id": "169",
+      "incoming": "\"Come to founders and play cards with us?\"",
+      "actual": "\"Sure, coming in a min\"",
+      "gold": {
+        "decision": "Accept",
+        "style": "Friendly",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.6176,
+          "probabilities": {
+            "Accept": 0.6176,
+            "Delay": 0.0889,
+            "Reject": 0.2935
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.734,
+          "probabilities": {
+            "Direct": 0.734,
+            "Formal": 0,
+            "Friendly": 0.266,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.9359,
+          "probabilities": {
+            "Medium": 0.0641,
+            "Short": 0.9359
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.9585,
+          "probabilities": {
+            "No": 0.9585,
+            "Yes": 0.0415
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Yeah, let's do it!\"",
+        "decision": "Accept",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 4,
+        "usage": {
+          "input_tokens": 881,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 26,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 907
+        }
+      },
+      "guided": {
+        "reply": "\"Yeah, let's do it!\"",
+        "decision": "Accept",
+        "style": "Friendly",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 4,
+        "usage": {
+          "input_tokens": 903,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 26,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 929
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:24:03.829Z",
+      "id": "171",
+      "incoming": "\"Go today?\"",
+      "actual": "\"go\"",
+      "gold": {
+        "decision": "Accept",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.832,
+          "probabilities": {
+            "Accept": 0.832,
+            "Delay": 0.1268,
+            "Reject": 0.0412
+          }
+        },
+        "style": {
+          "label": "Friendly",
+          "score": 0.744,
+          "probabilities": {
+            "Direct": 0.256,
+            "Formal": 0,
+            "Friendly": 0.744,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.8156,
+          "probabilities": {
+            "Medium": 0.1844,
+            "Short": 0.8156
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.9558,
+          "probabilities": {
+            "No": 0.9558,
+            "Yes": 0.0442
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Yeah, I'll bring it over.\"",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 5,
+        "usage": {
+          "input_tokens": 958,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 26,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 984
+        }
+      },
+      "guided": {
+        "reply": "\"On it\"",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 2,
+        "usage": {
+          "input_tokens": 980,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 22,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1002
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:24:05.163Z",
+      "id": "172",
+      "incoming": "\"Yo can u bring ur charger, I need it for my ipad\"",
+      "actual": "\"Sure, which one?\"",
+      "gold": {
+        "decision": "Accept",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "Yes"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.9998,
+          "probabilities": {
+            "Accept": 0.9998,
+            "Delay": 0.0001,
+            "Reject": 0.0001
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.7712,
+          "probabilities": {
+            "Direct": 0.7712,
+            "Formal": 0,
+            "Friendly": 0.2288,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.8359,
+          "probabilities": {
+            "Medium": 0.1641,
+            "Short": 0.8359
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.8507,
+          "probabilities": {
+            "No": 0.8507,
+            "Yes": 0.1493
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Can't, gotta hit the books for exams.\"",
+        "decision": "Reject",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 7,
+        "usage": {
+          "input_tokens": 913,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 28,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 941
+        }
+      },
+      "guided": {
+        "reply": "\"Can't right now, gotta hit the books. Maybe later?\"",
+        "decision": "Delay",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 9,
+        "usage": {
+          "input_tokens": 935,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 32,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 967
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:24:06.406Z",
+      "id": "196",
+      "incoming": "\"Wanna play Valorant?\"",
+      "actual": "\"No\"",
+      "gold": {
+        "decision": "Reject",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Delay",
+          "score": 0.5751,
+          "probabilities": {
+            "Accept": 0.0037,
+            "Delay": 0.5751,
+            "Reject": 0.4213
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.6162,
+          "probabilities": {
+            "Direct": 0.6162,
+            "Formal": 0,
+            "Friendly": 0.3838,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Medium",
+          "score": 0.5326,
+          "probabilities": {
+            "Medium": 0.5326,
+            "Short": 0.4674
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.9109,
+          "probabilities": {
+            "No": 0.9109,
+            "Yes": 0.0891
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Sure, sounds good!\"",
+        "decision": "Accept",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 3,
+        "usage": {
+          "input_tokens": 884,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 25,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 909
+        }
+      },
+      "guided": {
+        "reply": "\"Sure\"",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 1,
+        "usage": {
+          "input_tokens": 906,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 21,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 927
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:24:07.775Z",
+      "id": "197",
+      "incoming": "\"Play ball?\"",
+      "actual": "\"kk\"",
+      "gold": {
+        "decision": "Accept",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.7535,
+          "probabilities": {
+            "Accept": 0.7535,
+            "Delay": 0.1033,
+            "Reject": 0.1433
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.734,
+          "probabilities": {
+            "Direct": 0.734,
+            "Formal": 0,
+            "Friendly": 0.266,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.9341,
+          "probabilities": {
+            "Medium": 0.0659,
+            "Short": 0.9341
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.9735,
+          "probabilities": {
+            "No": 0.9735,
+            "Yes": 0.0265
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Sure, I can help you and Alishba with 3030. Blackboard and chalk sounds good.\"",
+        "decision": "Accept",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Medium",
+        "word_count": 14,
+        "usage": {
+          "input_tokens": 1001,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 40,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1041
+        }
+      },
+      "guided": {
+        "reply": "\"Sure, I can help with 3030.\"",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 6,
+        "usage": {
+          "input_tokens": 1022,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 29,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1051
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:24:09.299Z",
+      "id": "201",
+      "incoming": "\"Can you help me and alishba for 3030 pleaseee? would you be down for black board and chalk. i love chalk.",
+      "actual": "\"Sure\"",
+      "gold": {
+        "decision": "Accept",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.9118,
+          "probabilities": {
+            "Accept": 0.9118,
+            "Delay": 0.0286,
+            "Reject": 0.0596
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 1,
+          "probabilities": {
+            "Direct": 1,
+            "Formal": 0,
+            "Friendly": 0,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.897,
+          "probabilities": {
+            "Medium": 0.103,
+            "Short": 0.897
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.7508,
+          "probabilities": {
+            "No": 0.7508,
+            "Yes": 0.2492
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Busy with class, maybe later this week?\"",
+        "decision": "Delay",
+        "style": "Direct",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 7,
+        "usage": {
+          "input_tokens": 970,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 29,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 999
+        }
+      },
+      "guided": {
+        "reply": "\"Busy with class, maybe another time!\"",
+        "decision": "Reject",
+        "style": "Playful",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 6,
+        "usage": {
+          "input_tokens": 993,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 29,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1022
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:24:10.692Z",
+      "id": "204",
+      "incoming": "\"Wait i wanna hear the whole thing about that girl properly, when are you free? We shd grab coffee and you give me tea\"",
+      "actual": "\"Bruh there's no tea, the tea is that she's not a good person\"",
+      "gold": {
+        "decision": "Reject",
+        "style": "Playful",
+        "length": "Medium",
+        "continuation": "Yes"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Reject",
+          "score": 0.3884,
+          "probabilities": {
+            "Accept": 0.2349,
+            "Delay": 0.3767,
+            "Reject": 0.3884
+          }
+        },
+        "style": {
+          "label": "Playful",
+          "score": 0.9317,
+          "probabilities": {
+            "Direct": 0.0304,
+            "Formal": 0,
+            "Friendly": 0.0379,
+            "Playful": 0.9317,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.8466,
+          "probabilities": {
+            "Medium": 0.1534,
+            "Short": 0.8466
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.7843,
+          "probabilities": {
+            "No": 0.7843,
+            "Yes": 0.2157
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "Sounds good, I'll meet you there shortly.",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 7,
+        "usage": {
+          "input_tokens": 1060,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 26,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1086
+        }
+      },
+      "guided": {
+        "reply": "Sounds good, I'll meet you there shortly.",
+        "decision": "Accept",
+        "style": "Formal",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 7,
+        "usage": {
+          "input_tokens": 1082,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 26,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1108
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:24:12.244Z",
+      "id": "217",
+      "incoming": "\"Hi, let's grab coffee and go to my office - will be there soon\"",
+      "actual": "\"Sounds good, I'll see you at aroma\"",
+      "gold": {
+        "decision": "Accept",
+        "style": "Formal",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.9996,
+          "probabilities": {
+            "Accept": 0.9996,
+            "Delay": 0.0002,
+            "Reject": 0.0002
+          }
+        },
+        "style": {
+          "label": "Formal",
+          "score": 1,
+          "probabilities": {
+            "Direct": 0,
+            "Formal": 1,
+            "Friendly": 0,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.6066,
+          "probabilities": {
+            "Medium": 0.3934,
+            "Short": 0.6066
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.8738,
+          "probabilities": {
+            "No": 0.8738,
+            "Yes": 0.1262
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Yeah, let's go! Need to shake off this tiredness.\"",
+        "decision": "Accept",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 9,
+        "usage": {
+          "input_tokens": 884,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 32,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 916
+        }
+      },
+      "guided": {
+        "reply": "\"Yeah, I'll be there\"",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 4,
+        "usage": {
+          "input_tokens": 906,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 25,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 931
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:24:13.574Z",
+      "id": "227",
+      "incoming": "\"Coming to play today?\"",
+      "actual": "\"Not really, wanna chill\"",
+      "gold": {
+        "decision": "Reject",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.7845,
+          "probabilities": {
+            "Accept": 0.7845,
+            "Delay": 0.0497,
+            "Reject": 0.1658
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.734,
+          "probabilities": {
+            "Direct": 0.734,
+            "Formal": 0,
+            "Friendly": 0.266,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.8963,
+          "probabilities": {
+            "Medium": 0.1037,
+            "Short": 0.8963
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.97,
+          "probabilities": {
+            "No": 0.97,
+            "Yes": 0.03
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Sorry man, I can't make it to BestBuy today.\"",
+        "decision": "Reject",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 9,
+        "usage": {
+          "input_tokens": 951,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 31,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 982
+        }
+      },
+      "guided": {
+        "reply": "I can't make it to BestBuy today, sorry.",
+        "decision": "Reject",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 8,
+        "usage": {
+          "input_tokens": 973,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 28,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1001
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:24:14.959Z",
+      "id": "235",
+      "incoming": "\"Could you please help me to go to bestbuy and fix my laptop? I just came to canada and i don't really know what to do\"",
+      "actual": "\"Sorry but you can figure it out\"",
+      "gold": {
+        "decision": "Reject",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.8993,
+          "probabilities": {
+            "Accept": 0.8993,
+            "Delay": 0.0192,
+            "Reject": 0.0815
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.7712,
+          "probabilities": {
+            "Direct": 0.7712,
+            "Formal": 0,
+            "Friendly": 0.2288,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.9055,
+          "probabilities": {
+            "Medium": 0.0945,
+            "Short": 0.9055
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.9119,
+          "probabilities": {
+            "No": 0.9119,
+            "Yes": 0.0881
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"On my way\"",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 3,
+        "usage": {
+          "input_tokens": 874,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 23,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 897
+        }
+      },
+      "guided": {
+        "reply": "\"On my way\"",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 3,
+        "usage": {
+          "input_tokens": 896,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 23,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 919
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:24:16.495Z",
+      "id": "238",
+      "incoming": "\"Val\"",
+      "actual": "\"Later, let me sleep\"",
+      "gold": {
+        "decision": "Delay",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.641,
+          "probabilities": {
+            "Accept": 0.641,
+            "Delay": 0.1149,
+            "Reject": 0.2441
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.734,
+          "probabilities": {
+            "Direct": 0.734,
+            "Formal": 0,
+            "Friendly": 0.266,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.8886,
+          "probabilities": {
+            "Medium": 0.1114,
+            "Short": 0.8886
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.8472,
+          "probabilities": {
+            "No": 0.8472,
+            "Yes": 0.1528
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Sure, I gotchu\"",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 3,
+        "usage": {
+          "input_tokens": 912,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 25,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 937
+        }
+      },
+      "guided": {
+        "reply": "\"On it, no worries\"",
+        "decision": "Accept",
+        "style": "Playful",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 4,
+        "usage": {
+          "input_tokens": 935,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 26,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 961
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:24:18.001Z",
+      "id": "242",
+      "incoming": "\"Can u help me with that lecture from last week? This sh*t is lowkey hard\"",
+      "actual": "\"Lmfao dumb fu*k, i gotchu dw, call u in a sec on discord\"",
+      "gold": {
+        "decision": "Accept",
+        "style": "Playful",
+        "length": "Medium",
+        "continuation": "Yes"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.9994,
+          "probabilities": {
+            "Accept": 0.9994,
+            "Delay": 0,
+            "Reject": 0.0006
+          }
+        },
+        "style": {
+          "label": "Playful",
+          "score": 0.7359,
+          "probabilities": {
+            "Direct": 0.2042,
+            "Formal": 0,
+            "Friendly": 0.0599,
+            "Playful": 0.7359,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.9124,
+          "probabilities": {
+            "Medium": 0.0876,
+            "Short": 0.9124
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.9006,
+          "probabilities": {
+            "No": 0.9006,
+            "Yes": 0.0994
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Yeah, sounds good! Count me in.\"",
+        "decision": "Accept",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 6,
+        "usage": {
+          "input_tokens": 945,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 28,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 973
+        }
+      },
+      "guided": {
+        "reply": "Sounds great, I'd love to join you all for hotpot! What time are we meeting?",
+        "decision": "Accept",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Medium",
+        "word_count": 15,
+        "usage": {
+          "input_tokens": 967,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 37,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1004
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:24:19.258Z",
+      "id": "244",
+      "incoming": "\"We are all going to hotpot, do you want to as well?\"",
+      "actual": "\"Yeah of course, I love hotpot\"",
+      "gold": {
+        "decision": "Accept",
+        "style": "Friendly",
+        "length": "Short",
+        "continuation": "Yes"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.9681,
+          "probabilities": {
+            "Accept": 0.9681,
+            "Delay": 0.0316,
+            "Reject": 0.0003
+          }
+        },
+        "style": {
+          "label": "Friendly",
+          "score": 0.6278,
+          "probabilities": {
+            "Direct": 0.0916,
+            "Formal": 0,
+            "Friendly": 0.6278,
+            "Playful": 0.2806,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Medium",
+          "score": 0.5166,
+          "probabilities": {
+            "Medium": 0.5166,
+            "Short": 0.4834
+          }
+        },
+        "continuation": {
+          "label": "Yes",
+          "score": 0.7744,
+          "probabilities": {
+            "No": 0.2256,
+            "Yes": 0.7744
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Sounds good, I'm in.\"",
+        "decision": "Accept",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 4,
+        "usage": {
+          "input_tokens": 892,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 25,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 917
+        }
+      },
+      "guided": {
+        "reply": "\"Yeah, sounds good\"",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 3,
+        "usage": {
+          "input_tokens": 914,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 24,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 938
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:24:20.678Z",
+      "id": "246",
+      "incoming": "\"Do you want to attend that event and meet some people?\"",
+      "actual": "\"Sure\"",
+      "gold": {
+        "decision": "Accept",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.915,
+          "probabilities": {
+            "Accept": 0.915,
+            "Delay": 0.0023,
+            "Reject": 0.0827
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.734,
+          "probabilities": {
+            "Direct": 0.734,
+            "Formal": 0,
+            "Friendly": 0.266,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.9472,
+          "probabilities": {
+            "Medium": 0.0528,
+            "Short": 0.9472
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.9651,
+          "probabilities": {
+            "No": 0.9651,
+            "Yes": 0.0349
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Sounds fun, count me in for Sunday!\"",
+        "decision": "Accept",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 7,
+        "usage": {
+          "input_tokens": 929,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 29,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 958
+        }
+      },
+      "guided": {
+        "reply": "\"Can't make it this Sunday.\"",
+        "decision": "Reject",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 5,
+        "usage": {
+          "input_tokens": 951,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 25,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 976
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:24:22.219Z",
+      "id": "251",
+      "incoming": "\"Join us for badminton this sunday, say yes\"",
+      "actual": "\"Nah, wayyy too far and I'm broke.\"",
+      "gold": {
+        "decision": "Reject",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Reject",
+          "score": 0.5326,
+          "probabilities": {
+            "Accept": 0.2713,
+            "Delay": 0.1961,
+            "Reject": 0.5326
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.734,
+          "probabilities": {
+            "Direct": 0.734,
+            "Formal": 0,
+            "Friendly": 0.266,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.6018,
+          "probabilities": {
+            "Medium": 0.3982,
+            "Short": 0.6018
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.6029,
+          "probabilities": {
+            "No": 0.6029,
+            "Yes": 0.3971
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "Sounds good, see you after 6!",
+        "decision": "Accept",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 6,
+        "usage": {
+          "input_tokens": 937,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 27,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 964
+        }
+      },
+      "guided": {
+        "reply": "Sure, see you after 6.",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 5,
+        "usage": {
+          "input_tokens": 959,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 25,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 984
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:24:23.382Z",
+      "id": "260",
+      "incoming": "\"Hi, Sean. Let's hangout tonight after 6?\"",
+      "actual": "\"Sure thing\"",
+      "gold": {
+        "decision": "Accept",
+        "style": "Friendly",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.9941,
+          "probabilities": {
+            "Accept": 0.9941,
+            "Delay": 0.004,
+            "Reject": 0.0019
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.7712,
+          "probabilities": {
+            "Direct": 0.7712,
+            "Formal": 0,
+            "Friendly": 0.2288,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.8701,
+          "probabilities": {
+            "Medium": 0.1299,
+            "Short": 0.8701
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.8019,
+          "probabilities": {
+            "No": 0.8019,
+            "Yes": 0.1981
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Can't, gotta hit the books for exams.\"",
+        "decision": "Reject",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 7,
+        "usage": {
+          "input_tokens": 904,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 28,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 932
+        }
+      },
+      "guided": {
+        "reply": "\"Can't, gotta study.\"",
+        "decision": "Reject",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 3,
+        "usage": {
+          "input_tokens": 926,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 24,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 950
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:24:24.448Z",
+      "id": "268",
+      "incoming": "\"Rank up!\"",
+      "actual": "\"Exam tmr, i cant\"",
+      "gold": {
+        "decision": "Reject",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Reject",
+          "score": 0.7546,
+          "probabilities": {
+            "Accept": 0.0132,
+            "Delay": 0.2322,
+            "Reject": 0.7546
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.734,
+          "probabilities": {
+            "Direct": 0.734,
+            "Formal": 0,
+            "Friendly": 0.266,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.5012,
+          "probabilities": {
+            "Medium": 0.4988,
+            "Short": 0.5012
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.8554,
+          "probabilities": {
+            "No": 0.8554,
+            "Yes": 0.1446
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Definitely, babe. We both deserve to unwind. Where do you wanna go?\"",
+        "decision": "Accept",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Medium",
+        "word_count": 12,
+        "usage": {
+          "input_tokens": 1008,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 36,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1044
+        }
+      },
+      "guided": {
+        "reply": "\"Drinks after class? Only if you promise not to outdrink me, babe!\"",
+        "decision": "Accept",
+        "style": "Teasing",
+        "continuation": "Yes",
+        "length": "Medium",
+        "word_count": 12,
+        "usage": {
+          "input_tokens": 1031,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 38,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1069
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:24:25.606Z",
+      "id": "272",
+      "incoming": "\"Should we get some drinks after class? That was exhausting.\"",
+      "actual": "\"Ofc, anything for baby\"",
+      "gold": {
+        "decision": "Accept",
+        "style": "Teasing",
+        "length": "Short",
+        "continuation": "Yes"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.5804,
+          "probabilities": {
+            "Accept": 0.5804,
+            "Delay": 0.3442,
+            "Reject": 0.0754
+          }
+        },
+        "style": {
+          "label": "Teasing",
+          "score": 0.8551,
+          "probabilities": {
+            "Direct": 0,
+            "Formal": 0,
+            "Friendly": 0.1449,
+            "Playful": 0,
+            "Teasing": 0.8551
+          }
+        },
+        "length": {
+          "label": "Medium",
+          "score": 0.5696,
+          "probabilities": {
+            "Medium": 0.5696,
+            "Short": 0.4304
+          }
+        },
+        "continuation": {
+          "label": "Yes",
+          "score": 0.9859,
+          "probabilities": {
+            "No": 0.0141,
+            "Yes": 0.9859
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Sounds tempting, but gotta hit the books tonight. Maybe next time!\"",
+        "decision": "Reject",
+        "style": "Friendly",
+        "continuation": "No",
+        "length": "Medium",
+        "word_count": 11,
+        "usage": {
+          "input_tokens": 896,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 34,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 930
+        }
+      },
+      "guided": {
+        "reply": "Sounds good, I'm in.",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 4,
+        "usage": {
+          "input_tokens": 918,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 23,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 941
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:24:26.943Z",
+      "id": "273",
+      "incoming": "\"Wanna go to a bar tonight? Two girls are coming\"",
+      "actual": "\"Okayy i see u lol, im down\"",
+      "gold": {
+        "decision": "Accept",
+        "style": "Playful",
+        "length": "Short",
+        "continuation": "Yes"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.9049,
+          "probabilities": {
+            "Accept": 0.9049,
+            "Delay": 0.0599,
+            "Reject": 0.0353
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.6162,
+          "probabilities": {
+            "Direct": 0.6162,
+            "Formal": 0,
+            "Friendly": 0.3838,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.5661,
+          "probabilities": {
+            "Medium": 0.4339,
+            "Short": 0.5661
+          }
+        },
+        "continuation": {
+          "label": "Yes",
+          "score": 0.5967,
+          "probabilities": {
+            "No": 0.4033,
+            "Yes": 0.5967
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "Ok",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 1,
+        "usage": {
+          "input_tokens": 871,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 19,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 890
+        }
+      },
+      "guided": {
+        "reply": "\"Okay\"",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 1,
+        "usage": {
+          "input_tokens": 893,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 21,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 914
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:24:28.109Z",
+      "id": "280",
+      "incoming": "\"Do you want to meet and smoke?\"",
+      "actual": "\"Sure\"",
+      "gold": {
+        "decision": "Accept",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.9161,
+          "probabilities": {
+            "Accept": 0.9161,
+            "Delay": 0.0137,
+            "Reject": 0.0703
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.7712,
+          "probabilities": {
+            "Direct": 0.7712,
+            "Formal": 0,
+            "Friendly": 0.2288,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.956,
+          "probabilities": {
+            "Medium": 0.044,
+            "Short": 0.956
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.9458,
+          "probabilities": {
+            "No": 0.9458,
+            "Yes": 0.0542
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Sounds good, let's do it!\"",
+        "decision": "Accept",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 5,
+        "usage": {
+          "input_tokens": 913,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 27,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 940
+        }
+      },
+      "guided": {
+        "reply": "\"Maybe this weekend, I'll let you know.\"",
+        "decision": "Delay",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Short",
+        "word_count": 7,
+        "usage": {
+          "input_tokens": 935,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 28,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 963
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:24:29.213Z",
+      "id": "282",
+      "incoming": "\"Sean it has been a while, are you available this weekend, we can grab some food and catch up\"",
+      "actual": "\"Sure sounds good\"",
+      "gold": {
+        "decision": "Accept",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Delay",
+          "score": 0.3672,
+          "probabilities": {
+            "Accept": 0.3283,
+            "Delay": 0.3672,
+            "Reject": 0.3045
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.7712,
+          "probabilities": {
+            "Direct": 0.7712,
+            "Formal": 0,
+            "Friendly": 0.2288,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Short",
+          "score": 0.8582,
+          "probabilities": {
+            "Medium": 0.1418,
+            "Short": 0.8582
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.9223,
+          "probabilities": {
+            "No": 0.9223,
+            "Yes": 0.0777
+          }
+        }
+      }
+    },
+    {
+      "alone": {
+        "reply": "\"Man, I'm wiped today. Rain check?\"",
+        "decision": "Delay",
+        "style": "Friendly",
+        "continuation": "Yes",
+        "length": "Short",
+        "word_count": 6,
+        "usage": {
+          "input_tokens": 982,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 29,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1011
+        }
+      },
+      "guided": {
+        "reply": "\"I'm pretty wiped today, but I can push through. Let's hit it.\"",
+        "decision": "Accept",
+        "style": "Direct",
+        "continuation": "No",
+        "length": "Medium",
+        "word_count": 12,
+        "usage": {
+          "input_tokens": 1003,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 34,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1037
+        }
+      },
+      "model": "gpt-4.1-mini-2025-04-14",
+      "example_count": 8,
+      "created_at": "2026-12-01T21:24:30.446Z",
+      "id": "288",
+      "incoming": "workout?",
+      "actual": "\"Im tired asf bro, tmr\"",
+      "gold": {
+        "decision": "Delay",
+        "style": "Direct",
+        "length": "Short",
+        "continuation": "No"
+      },
+      "analytical": {
+        "decision": {
+          "label": "Accept",
+          "score": 0.6364,
+          "probabilities": {
+            "Accept": 0.6364,
+            "Delay": 0.2798,
+            "Reject": 0.0837
+          }
+        },
+        "style": {
+          "label": "Direct",
+          "score": 0.734,
+          "probabilities": {
+            "Direct": 0.734,
+            "Formal": 0,
+            "Friendly": 0.266,
+            "Playful": 0,
+            "Teasing": 0
+          }
+        },
+        "length": {
+          "label": "Medium",
+          "score": 0.5119,
+          "probabilities": {
+            "Medium": 0.5119,
+            "Short": 0.4881
+          }
+        },
+        "continuation": {
+          "label": "No",
+          "score": 0.5121,
+          "probabilities": {
+            "No": 0.5121,
+            "Yes": 0.4879
+          }
+        }
+      }
+    }
+  ]
+}
